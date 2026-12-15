@@ -47,7 +47,8 @@ site.config.ts                 # adres strony oraz przełączniki: indeksowanie,
 ```
 
 Menu boczne tworzy się samo: każdy podkatalog `poradniki/` z co najmniej jednym plikiem
-`.md`/`.mdx` staje się grupą (etykieta = pole `device` poradnika). Pusty katalog ani katalog z samymi szkicami (`draft: true`) nie tworzy grupy.
+`.md`/`.mdx` staje się grupą (etykieta = pole `device` poradnika). Katalogi zbierające różne urządzenia,
+np. `laptopy/`, mają stałą nazwę w `GROUP_LABELS` w `astro.config.mjs`. Pusty katalog ani katalog z samymi szkicami (`draft: true`) nie tworzy grupy.
 
 ## Jak dodać poradnik
 
@@ -62,7 +63,7 @@ Menu boczne tworzy się samo: każdy podkatalog `poradniki/` z co najmniej jedny
    description: Jedno–dwa zdania opisu (trafia też do wyników wyszukiwania).
    date: 2026-12-15          # data publikacji
    updated: 2026-12-20       # opcjonalnie: data ostatniej aktualizacji (nie wcześniejsza niż date)
-   device: Steam Deck        # nazwa urządzenia – to także etykieta grupy w menu
+   device: Steam Deck        # nazwa urządzenia – zwykle też etykieta grupy w menu
    difficulty: średni        # łatwy | średni | trudny
    time: 30–45 min
    cost: ok. 200 zł

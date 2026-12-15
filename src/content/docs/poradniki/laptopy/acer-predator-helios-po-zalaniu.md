@@ -115,7 +115,7 @@ Wszystkie pomiary rezystancji robiłem bez zasilacza i bez baterii.
 
 1. `+19V_VIN` ↔ `ACDRV_CHGR_R` (na padach PCB1): ok. 7 Ω w obie strony, a w sprawnym układzie powinno być setki kΩ lub więcej. Pierwsze odczyty (29 Ω w jedną stronę, OL w drugą) były błędne przez słaby kontakt sond na padach 0402.
 2. Po wylutowaniu PCB1: nadal 6,5 Ω między padami, przy czym każda strona do masy miała setki kΩ. Kondensator nie był więc przyczyną.
-3. Analiza schematu: między `ACDRV_CHGR_R` a bramką PQB11 jest rezystor PRB4 = 4,7 Ω (nadruk 4R7 na obudowie). 6,5 Ω = 4,7 Ω + ok. 1,8 Ω przewodów miernika. Zwarcie było więc za PRB4, w samym tranzystorze: dren PQB11 leży na `+19V_VIN`, a bramka idzie przez PRB4.
+3. Analiza schematu: między `ACDRV_CHGR_R` a bramką PQB11 jest rezystor PRB4 = 4,7 Ω (nadruk 4R7 na obudowie). 6,5 Ω ≈ 4,7 Ω rezystora PRB4 + ok. 2 Ω samego przebicia i styku sond na małych padach (moje sondy mają ok. 0,14 Ω). Zwarcie musiało więc być za PRB4, w tranzystorze: dren PQB11 leży na `+19V_VIN`, a bramka idzie przez PRB4.
 4. Pomiar na PQB11 (Niko-Sem PK5N2EA, N-MOSFET 30 V, obudowa 5×6): dren–bramka 0,5 Ω, dren–źródło 0,4 Ω. Tranzystor był całkowicie przebity.
 5. Test termiczny: na zasilaczu, bez obciążenia, tranzystor bardzo mocno się grzał.
 6. Po wylutowaniu PQB11: na pustych padach płyty pomiary były prawidłowe, a zwarcie zostało w wylutowanym tranzystorze.

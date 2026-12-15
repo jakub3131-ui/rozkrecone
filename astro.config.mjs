@@ -9,6 +9,9 @@ import { accessibleTables } from './src/markdown/accessible-tables.mjs';
 
 const GUIDES_DIR = 'src/content/docs/poradniki';
 
+/** Stałe nazwy grup w menu dla katalogów, które zbierają różne urządzenia. */
+const GROUP_LABELS = new Map([['laptopy', 'Laptopy']]);
+
 /** Czy plik ma `draft: true` we frontmatterze. @param {string} file */
 function isDraft(file) {
 	const frontmatter = readFileSync(file, 'utf8').match(/^---\r?\n([\s\S]*?)\r?\n---/)?.[1] ?? '';
@@ -19,8 +22,9 @@ function isDraft(file) {
  * Buduje grupy menu bocznego – jedna grupa na urządzenie (podkatalog
  * `poradniki/`). Szkice (`draft: true`) i katalogi bez opublikowanego pliku
  * .md/.mdx są pomijane, więc
- * puste kategorie nie powstają. Etykieta grupy pochodzi z pola `device`
- * pierwszego poradnika w katalogu (zapasowo: nazwa katalogu).
+ * puste kategorie nie powstają. Etykieta grupy pochodzi z `GROUP_LABELS`,
+ * a jeśli jej tam nie ma – z pola `device` pierwszego poradnika w katalogu
+ * (zapasowo: nazwa katalogu).
  */
 function deviceGroups() {
 	let dirs;
@@ -40,7 +44,7 @@ function deviceGroups() {
 			if (files.length === 0) return null;
 			const match = readFileSync(join(path, files[0]), 'utf8').match(/^device:\s*["']?(.+?)["']?\s*$/m);
 			return {
-				label: match?.[1] ?? dir.name,
+				label: GROUP_LABELS.get(dir.name) ?? match?.[1] ?? dir.name,
 				items: [{ autogenerate: { directory: `poradniki/${dir.name}` } }],
 			};
 		})
