@@ -2,6 +2,9 @@
 	"$schema": "./node_modules/wrangler/config-schema.json",
 	"name": "rozkrecone",
 	"compatibility_date": "2026-12-15",
+	// Strona dostępna pod adresem *.workers.dev, bez publicznych adresów podglądów.
+	"workers_dev": true,
+	"preview_urls": false,
 	// Tylko pliki statyczne (Workers Static Assets) – bez pola "main", bo nie ma kodu Workera.
 	"assets": {
 		"directory": "./dist",

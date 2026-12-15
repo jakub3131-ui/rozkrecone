@@ -3,6 +3,7 @@ import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { ALLOW_INDEXING, SITE_URL } from './site.config.ts';
 
 const GUIDES_DIR = 'src/content/docs/poradniki';
 
@@ -39,8 +40,7 @@ function deviceGroups() {
 
 // https://astro.build/config
 export default defineConfig({
-	// Docelowy adres ustaw przed wdrożeniem (potrzebny m.in. do sitemap i linków kanonicznych):
-	// site: 'https://example.pl',
+	site: SITE_URL,
 	output: 'static',
 	integrations: [
 		starlight({
@@ -50,6 +50,10 @@ export default defineConfig({
 			locales: {
 				root: { label: 'Polski', lang: 'pl' },
 			},
+			// Blokada indeksowania do czasu startu – przełącznik w site.config.ts.
+			head: ALLOW_INDEXING
+				? []
+				: [{ tag: 'meta', attrs: { name: 'robots', content: 'noindex, nofollow' } }],
 			routeMiddleware: './src/routeData.ts',
 			components: {
 				MarkdownContent: './src/components/MarkdownContent.astro',

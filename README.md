@@ -31,10 +31,12 @@ src/
 │   ├── GuideDisclaimer.astro  # ramka „na własne ryzyko” + informacja o linkach afiliacyjnych
 │   ├── GuideMeta.astro        # urządzenie, trudność, czas, koszt, daty, tagi
 │   └── LatestGuides.astro     # lista poradników sortowana po dacie
+├── pages/robots.txt.ts        # generuje robots.txt
 ├── lib/                       # funkcje pomocnicze i lista wymaganych pól
 ├── content.config.ts          # schemat frontmattera (rozszerzenie schematu Starlight)
 └── routeData.ts               # sprawdza, czy każdy poradnik ma komplet pól
 scripts/strip-exif.mjs         # czyszczenie metadanych ze zdjęć
+site.config.ts                 # adres strony i przełącznik indeksowania
 ```
 
 Menu boczne tworzy się samo: każdy podkatalog `poradniki/` z co najmniej jednym plikiem
@@ -140,8 +142,29 @@ npm run build && npx wrangler deploy --dry-run
 
 ### Adres strony
 
-Gdy znasz docelowy adres, ustaw `site` w `astro.config.mjs` – bez tego nie powstaje
-mapa strony (sitemap) ani linki kanoniczne.
+Aktualny adres: <https://rozkrecone.rozkrecone.workers.dev>. Po zmianie domeny popraw `SITE_URL`
+w `site.config.ts` – korzystają z niego sitemapa, linki kanoniczne i `robots.txt`.
+
+### Start strony: włączenie indeksowania
+
+Do czasu startu strona jest ukryta przed wyszukiwarkami. Steruje tym jedna stała
+`ALLOW_INDEXING` w `site.config.ts`:
+
+| | `false` (przed startem) | `true` (po starcie) |
+| --- | --- | --- |
+| `<meta name="robots" content="noindex, nofollow">` | na każdej stronie | brak |
+| `robots.txt` | wpuszcza crawlery, bez sitemapy | wpuszcza crawlery i wskazuje sitemapę |
+
+`robots.txt` celowo nie blokuje crawlerów: gdyby to robił, Google nie zobaczyłby znacznika
+`noindex` i mógłby mimo wszystko pokazać adres strony w wynikach.
+
+Przy starcie:
+
+1. Ustaw `ALLOW_INDEXING = true` w `site.config.ts`.
+2. Uruchom `npm run build` i sprawdź, że `dist/robots.txt` zawiera wiersz `Sitemap:`.
+3. Zrób commit i push na `main`.
+
+`noindex` nie jest zabezpieczeniem – każdy, kto zna adres, nadal może otworzyć stronę.
 
 ## Licencje
 
