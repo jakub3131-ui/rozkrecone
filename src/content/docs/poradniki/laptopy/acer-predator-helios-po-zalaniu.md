@@ -8,10 +8,7 @@ difficulty: trudny
 time: 2–3 dni
 cost: 200 zł za laptop i kilka zł za części
 tags: [laptop, acer, zalanie, zasilanie, mosfet, hot-air]
-draft: true
 ---
-
-<!-- TODO-JAKUB: wstęp do poprawienia po swojemu -->
 
 Tego Predatora kupiłem za 200 zł na giełdzie na Świebodzkim. Był zalany brązową, lepką cieczą i w ogóle się nie włączał. Naprawa zajęła mi dwa podejścia – i jeden błędny trop, który też tu opisuję, bo wiele mnie nauczył.
 
@@ -30,14 +27,14 @@ Zalany laptop najpierw nie startował, a po pierwszej naprawie wyłączał się 
 | Pozycja | Szczegóły |
 | --- | --- |
 | Laptop | Acer Predator Helios 300 PH315-53 (2020, i7 10. gen., RTX 2060, zasilacz 19,5 V / 11,8 A) |
-| Płyta główna | Compal, numer: TODO-JAKUB „LA-xxxxP” |
+| Płyta główna | Compal LA-J871P (FH51M) |
 | Płyta dawcy | MacBook Pro 15" A1398, płyta 820-00426-A |
 | Narzędzia | Multimetr (rezystancja, tryb diody, napięcie), stacja hot air z podgrzewaniem od spodu, topnik, lupa |
-| Data naprawy | Listopad 2026 (główna diagnostyka: 14.11.2026) |
+| Data naprawy | wrzesień–listopad 2026, łącznie ok. 2–3 dni pracy |
 
 ### Dokumentacja, z której korzystałem
 
-Nie miałem schematu dokładnie do swojej płyty. Korzystałem ze schematu pokrewnej płyty Compala (LA-J891P) i z boardview dla LA-J891P, przeglądanego w OpenBoardView. Oznaczenia i wartości elementów (PQB11, PRB4 „4R7”, PCB1) zweryfikowałem pomiarami na swojej płycie.
+Korzystałem ze schematu pokrewnej płyty Compala (LA-J891P) i z boardview dla LA-J891P, przeglądanego w OpenBoardView. Oznaczenia i wartości elementów (PQB11, PRB4 „4R7”, PCB1) zweryfikowałem pomiarami na swojej płycie.
 
 Jeśli masz inny model, musisz zrobić to samo: położenie, oznaczenia i wartości elementów mogą się różnić.
 
@@ -52,9 +49,13 @@ Laptop był zalany brązową, lepką cieczą i w ogóle się nie włączał. Po 
 - Wylutowałem UQ2, oczyściłem okolicę i wlutowałem ten sam układ z powrotem, bez wcześniejszych pomiarów.
 - Po tym laptop zaczął się włączać, ale pojawił się nowy objaw: wyłączanie pod dużym obciążeniem (etap 1).
 
-:::note[Zdjęcie wkrótce]
-UQ2 przed i po przelutowaniu, wypalony pad.
-:::
+![Zbliżenie płyty: puste pady po układzie UQ2 z zaznaczonym wypalonym padem, obok leży wylutowany układ](../../../../assets/poradniki/laptopy/acer-predator-helios-po-zalaniu/uq2-wylutowany.jpg)
+
+_UQ2 po wylutowaniu. Środkowy pad w górnym rzędzie jest wypalony._
+
+![Zbliżenie płyty: układ UQ2 wlutowany z powrotem obok zworki PJH1](../../../../assets/poradniki/laptopy/acer-predator-helios-po-zalaniu/uq2-po-wlutowaniu.jpg)
+
+_Ten sam układ UQ2 wlutowany z powrotem. Po lewej zworka PJH1._
 
 :::tip[Jak zrobić to lepiej]
 Przed lutowaniem zmierz rezystancję do masy na liniach `+1.05VALW`, `+1.05V_VCCST`, `+1.8VALW`, `+1.8VS` oraz `+VCCIO`. Pojedyncze omy oznaczają zwarcie. Wypalony pad zwykle znaczy, że gdzieś było zwarcie, a samo przelutowanie może nie usunąć przyczyny. Po naprawie sprawdź pod napięciem, czy te linie mają właściwe wartości.
@@ -64,9 +65,13 @@ Przed lutowaniem zmierz rezystancję do masy na liniach `+1.05VALW`, `+1.05V_VCC
 
 Płytę czyściłem alkoholem izopropylowym (IPA) i KT5, ze szczególną uwagą na okolice UQ2 i miejsca z osadem.
 
-:::note[Zdjęcie wkrótce]
-Płyta przed i po czyszczeniu.
-:::
+![Spód płyty przed czyszczeniem: brązowy osad wokół elementów przy złączu i przy układzie UQ2](../../../../assets/poradniki/laptopy/acer-predator-helios-po-zalaniu/plyta-przed-czyszczeniem.jpg)
+
+_Przed czyszczeniem: osad wokół elementów i przy układzie UQ2._
+
+![Ten sam fragment płyty po czyszczeniu, z wylutowanym układem UQ2](../../../../assets/poradniki/laptopy/acer-predator-helios-po-zalaniu/plyta-po-czyszczeniu.jpg)
+
+_Ten sam fragment po czyszczeniu, z wylutowanym UQ2._
 
 :::tip[Wskazówka]
 Osad po słodkich napojach zostaje też pod układami, gdzie korozja postępuje dalej. Dobrze sprawdza się myjka ultradźwiękowa z odpowiednim płynem, potem płukanie IPA i dokładne suszenie przed pierwszym uruchomieniem.
@@ -80,10 +85,6 @@ Oględziny sekcji zasilania pokazały dwie rzeczy:
 
 - brak kondensatora PCZ46: 10 µF, 25 V, X5R, obudowa 0603 (oznaczenie na schemacie `10U_0603_25V6M`), na wejściu przetwornicy CPU (`+19VB_CPU`),
 - pęknięty kondensator PCB1: 1 nF, 50 V, X7R, obudowa 0402 (`1000P_0402_50V7K`), w sekcji ładowarki BQ24781. Łączy `+19V_VIN` z linią sterowania tranzystorów wejściowych `ACDRV_CHGR_R` i spowalnia ich załączanie przy podłączaniu zasilacza.
-
-:::note[Zdjęcie wkrótce]
-Puste pady PCZ46 i pęknięty PCB1.
-:::
 
 Oba znaleziska okazały się drugorzędne. Prawdziwą przyczynę pokazały dopiero pomiary (etap 3).
 
@@ -120,9 +121,9 @@ Wszystkie pomiary rezystancji robiłem bez zasilacza i bez baterii.
 5. Test termiczny: na zasilaczu, bez obciążenia, tranzystor bardzo mocno się grzał.
 6. Po wylutowaniu PQB11: na pustych padach płyty pomiary były prawidłowe, a zwarcie zostało w wylutowanym tranzystorze.
 
-:::note[Zdjęcie wkrótce]
-PQB11 na płycie.
-:::
+![Fragment płyty z zaznaczonymi tranzystorami PQB11 i PQB12, obok kondensator PCZ65](../../../../assets/poradniki/laptopy/acer-predator-helios-po-zalaniu/pqb11-na-plycie.jpg)
+
+_PQB11 (Niko-Sem PK5N2EA) przed wylutowaniem, obok PQB12._
 
 ### Dlaczego laptop działał, ale pod obciążeniem się wyłączał
 
@@ -155,9 +156,9 @@ W trybie diody, bez schematu:
 2. Bramka ↔ dren, bramka ↔ źródło, dren → źródło (czerwona na drenie): wszędzie OL.
 3. Jeśli dren–źródło nagle pokaże niską wartość, ładunek z sondy otworzył tranzystor. Zewrzyj na chwilę pęsetą bramkę ze źródłem i zmierz ponownie.
 
-:::note[Zdjęcie wkrótce]
-4C06N na płycie MacBooka i od spodu po wylutowaniu.
-:::
+![Płyta MacBooka z zaznaczonymi tranzystorami 4C06N, 4C10N i 4951NF](../../../../assets/poradniki/laptopy/acer-predator-helios-po-zalaniu/plyta-dawcy-tranzystory.jpg)
+
+_Płyta dawcy: wybrany 4C06N oraz pozostałe tranzystory z tabeli._
 
 ## Etap 5: wymiana tranzystora i testy
 
@@ -171,10 +172,6 @@ Po wlutowaniu 4C06N w miejsce PQB11 laptop przeszedł benchmark bez wyłączania
 4. Oczyść pady, daj topnik i lekko pocynuj pad środkowy.
 5. Wlutuj 4C06N: strona źródło–bramka od strony PQB12 (źródła obu tranzystorów są połączone), duży pad drenu od strony gniazda zasilacza. Bramka musi trafić na pad połączony z PRB4.
 6. Usuń przypalony topnik alkoholem izopropylowym i pędzelkiem.
-
-:::note[Zdjęcie wkrótce]
-4C06N wlutowany w miejsce PQB11, z zaznaczonymi pinami.
-:::
 
 ### Kontrola montażu
 

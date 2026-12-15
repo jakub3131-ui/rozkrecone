@@ -131,6 +131,17 @@ starlight-theme-select label {
 	box-shadow: var(--rk-shadow);
 }
 
+/* Zdjęcia w treści; akapit kursywą tuż pod zdjęciem to jego podpis. */
+.sl-markdown-content p > img:only-child {
+	border-radius: var(--rk-radius);
+}
+
+.sl-markdown-content p:has(> img:only-child) + p:has(> em:only-child) {
+	margin-top: 0.625rem;
+	font-size: var(--sl-text-sm);
+	color: var(--sl-color-gray-3);
+}
+
 /* Kontener z `src/markdown/accessible-tables.mjs`: to on się przewija, nie sama tabela. */
 .sl-markdown-content .table-scroll {
 	overflow-x: auto;
