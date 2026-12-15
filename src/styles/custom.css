@@ -1,0 +1,217 @@
+/*
+ * Motyw Rozkręcone: miedziany akcent, ciepłe neutralne tła, duża typografia.
+ * Starlight trzyma swoje style w warstwach (@layer), więc te reguły mają pierwszeństwo.
+ */
+
+/* ---------- Kolory: tryb ciemny (domyślny) ---------- */
+:root,
+::backdrop {
+	--sl-font: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+	--sl-color-white: hsl(30, 20%, 97%);
+	--sl-color-gray-1: hsl(28, 12%, 91%);
+	--sl-color-gray-2: hsl(26, 8%, 78%);
+	--sl-color-gray-3: hsl(24, 6%, 62%);
+	--sl-color-gray-4: hsl(22, 6%, 38%);
+	--sl-color-gray-5: hsl(22, 7%, 20%);
+	--sl-color-gray-6: hsl(22, 8%, 12%);
+	--sl-color-black: hsl(22, 9%, 7%);
+
+	--sl-color-accent-low: hsl(20, 42%, 15%);
+	--sl-color-accent: hsl(22, 58%, 48%);
+	--sl-color-accent-high: hsl(25, 72%, 74%);
+
+	--sl-color-bg-nav: var(--sl-color-bg);
+	--sl-color-bg-sidebar: var(--sl-color-bg);
+	--sl-color-hairline-shade: var(--sl-color-gray-5);
+
+	--rk-surface: hsl(22, 8%, 10.5%);
+	--rk-trace: hsl(24, 60%, 58%);
+	--rk-trace-opacity: 0.3;
+	--rk-radius: 1rem;
+	--rk-radius-lg: 1.5rem;
+	--rk-shadow: 0 1px 2px hsl(20 20% 2% / 0.3), 0 8px 24px hsl(20 20% 2% / 0.22);
+	--rk-shadow-hover: 0 2px 4px hsl(20 20% 2% / 0.35), 0 18px 44px hsl(20 20% 2% / 0.42);
+	--rk-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+
+	--sl-text-h1: 2.25rem;
+	--sl-text-h2: 1.75rem;
+	--sl-text-h3: 1.375rem;
+	--sl-text-h4: 1.125rem;
+	--sl-line-height-headings: 1.15;
+	--sl-content-width: 47rem;
+	--sl-content-gap-y: 1.25rem;
+}
+
+/* ---------- Kolory: tryb jasny ---------- */
+:root[data-theme='light'],
+[data-theme='light'] ::backdrop {
+	--sl-color-white: hsl(22, 16%, 10%);
+	--sl-color-gray-1: hsl(22, 12%, 16%);
+	--sl-color-gray-2: hsl(22, 9%, 24%);
+	--sl-color-gray-3: hsl(22, 7%, 37%);
+	--sl-color-gray-4: hsl(24, 6%, 54%);
+	--sl-color-gray-5: hsl(26, 10%, 80%);
+	--sl-color-gray-6: hsl(28, 18%, 93%);
+	--sl-color-gray-7: hsl(30, 22%, 96%);
+	--sl-color-black: hsl(30, 30%, 98.5%);
+
+	--sl-color-accent-high: hsl(19, 66%, 23%);
+	--sl-color-accent: hsl(20, 66%, 35%);
+	--sl-color-accent-low: hsl(26, 62%, 90%);
+
+	--sl-color-bg-nav: var(--sl-color-bg);
+	--sl-color-hairline-shade: var(--sl-color-gray-6);
+
+	--rk-surface: hsl(0, 0%, 100%);
+	--rk-trace: hsl(21, 60%, 46%);
+	--rk-trace-opacity: 0.3;
+	--rk-shadow: 0 1px 2px hsl(22 30% 20% / 0.05), 0 8px 24px hsl(22 30% 20% / 0.06);
+	--rk-shadow-hover: 0 2px 4px hsl(22 30% 20% / 0.06), 0 18px 44px hsl(22 30% 20% / 0.12);
+}
+
+@media (min-width: 50em) {
+	:root {
+		--sl-text-h1: 3.25rem;
+		--sl-text-h2: 2.25rem;
+		--sl-text-h3: 1.625rem;
+		--sl-text-h4: 1.25rem;
+	}
+}
+
+/* ---------- Typografia i odstępy ---------- */
+h1,
+h2,
+h3 {
+	letter-spacing: -0.022em;
+	text-wrap: balance;
+}
+
+.sl-markdown-content .sl-heading-wrapper.level-h2:not(:first-child) {
+	margin-top: 4rem;
+}
+
+.sl-markdown-content .sl-heading-wrapper.level-h3:not(:first-child) {
+	margin-top: 2.5rem;
+}
+
+.sl-markdown-content .sl-heading-wrapper + :not(.sl-heading-wrapper) {
+	margin-top: 1rem;
+}
+
+/* Polskie nazwy motywów („Ciemny”, „Automatyczny”) nie mieszczą się w domyślnej szerokości. */
+starlight-theme-select label {
+	/* Starlight ustawia tę zmienną w atrybucie style. */
+	--sl-select-width: 7.5em !important;
+}
+
+/* ---------- Ramki, kod, tabele ---------- */
+.starlight-aside {
+	border: 1px solid color-mix(in srgb, var(--sl-color-asides-border) 45%, transparent);
+	border-radius: var(--rk-radius);
+	padding: 1.25rem 1.375rem;
+}
+
+.sl-markdown-content code:not(:where(.not-content *)) {
+	border-radius: 0.375rem;
+}
+
+/*
+ * Wygląd bloków kodu celowo tutaj, a nie w `expressiveCode` w astro.config.mjs:
+ * zmiana tamtej konfiguracji przy starej pamięci podręcznej builda psuje strony z kodem.
+ */
+.sl-markdown-content .expressive-code {
+	--ec-brdRad: 0.875rem;
+	--ec-brdCol: var(--sl-color-hairline-shade);
+	margin-block: 1.5rem;
+}
+
+.sl-markdown-content .expressive-code .frame {
+	border-radius: 0.9375rem;
+	box-shadow: var(--rk-shadow);
+}
+
+.sl-markdown-content table:not(:where(.not-content *)) {
+	font-size: var(--sl-text-sm);
+	line-height: 1.55;
+}
+
+/* ---------- Strona główna ---------- */
+/*
+ * Pojawianie się przy przewijaniu. Bez wsparcia przeglądarki treść jest po prostu widoczna.
+ * Oś czasu jest w osobnym bloku, bo minifikator skleja ją z `animation` w niepoprawny zapis.
+ */
+@supports (animation-timeline: view()) {
+	@media screen and (prefers-reduced-motion: no-preference) {
+		.rk-reveal {
+			animation: rk-reveal linear both;
+		}
+	}
+}
+
+@supports (animation-timeline: view()) and (animation-range: entry) {
+	.rk-reveal {
+		animation-timeline: view();
+		animation-range: entry 0% entry 45%;
+	}
+}
+
+@keyframes rk-reveal {
+	from {
+		opacity: 0;
+		transform: translateY(1.75rem);
+	}
+}
+
+/* Wspólny wygląd kart i kafelków. */
+.rk-card {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: 0.625rem;
+	padding: 1.75rem;
+	border: 1px solid var(--sl-color-hairline-shade);
+	border-radius: var(--rk-radius-lg);
+	background: var(--rk-surface);
+	box-shadow: var(--rk-shadow);
+}
+
+.rk-card a {
+	color: var(--sl-color-white);
+	text-decoration: none;
+}
+
+/* Cała karta jest klikalna, a czytnik ekranu widzi jeden link. */
+.rk-card a::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	border-radius: inherit;
+}
+
+.rk-card a:focus-visible {
+	outline: none;
+}
+
+.rk-card:has(a:focus-visible) {
+	outline: 2px solid var(--sl-color-text-accent);
+	outline-offset: 3px;
+}
+
+.rk-card:hover {
+	border-color: color-mix(in srgb, var(--rk-trace) 55%, transparent);
+	box-shadow: var(--rk-shadow-hover);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.rk-card {
+		transition:
+			translate 0.35s var(--rk-ease),
+			box-shadow 0.35s var(--rk-ease),
+			border-color 0.35s var(--rk-ease);
+	}
+
+	.rk-card:hover {
+		translate: 0 -4px;
+	}
+}

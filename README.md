@@ -30,7 +30,11 @@ src/
 │   ├── MarkdownContent.astro  # nadpisanie Starlight: metryczka (poradniki) + zastrzeżenie (poradniki i warsztat)
 │   ├── GuideDisclaimer.astro  # ramka „na własne ryzyko” + opcjonalna informacja o linkach afiliacyjnych
 │   ├── GuideMeta.astro        # urządzenie, trudność, czas, koszt, daty, tagi
-│   └── LatestGuides.astro     # lista poradników sortowana po dacie
+│   ├── Hero.astro             # nadpisanie Starlight: hero strony głównej
+│   ├── CircuitPattern.astro   # tło hero: ścieżki płytki drukowanej (SVG liczone przy buildzie)
+│   ├── Landing.astro          # sekcje strony głównej: poradniki i kafelki
+│   └── LatestGuides.astro     # karty poradników sortowane po dacie
+├── styles/custom.css          # motyw: kolory, typografia, karty, animacje
 ├── pages/robots.txt.ts        # generuje robots.txt
 ├── lib/                       # funkcje pomocnicze i lista wymaganych pól
 ├── content.config.ts          # schemat frontmattera (rozszerzenie schematu Starlight)

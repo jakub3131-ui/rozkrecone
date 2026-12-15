@@ -1,5 +1,5 @@
 ---
-/** Lista najnowszych poradników – generowana z kolekcji, sortowana po dacie. */
+/** Karty najnowszych poradników – generowane z kolekcji, sortowane po dacie. */
 import { formatDate, getGuides } from '../lib/guides';
 
 interface Props {
@@ -13,25 +13,23 @@ const guides = (await getGuides()).slice(0, limit);
 
 {
 	guides.length === 0 ? (
-		<p>
-			Pierwszy poradnik już wkrótce – na razie zajrzyj do <a href="/warsztat/">opisu mojego warsztatu</a>.
+		<p class="empty">
+			Pierwszy poradnik już wkrótce&nbsp;– na&nbsp;razie zajrzyj do <a href="/warsztat/">opisu mojego warsztatu</a>.
 		</p>
 	) : (
-		<ul class="latest-guides not-content">
+		<ul class="guides">
 			{guides.map((g) => (
-				<li>
-					<a href={`/${g.id}/`}>{g.data.title}</a>
-					<span class="latest-guides__meta">
-						{g.data.device}
-						{g.data.difficulty && ` · ${g.data.difficulty}`}
-						{g.data.date && (
-							<>
-								{' · '}
-								<time datetime={g.data.date.toISOString().slice(0, 10)}>{formatDate(g.data.date)}</time>
-							</>
-						)}
-					</span>
-					{g.data.description && <p>{g.data.description}</p>}
+				<li class="rk-card rk-reveal">
+					<p class="meta">
+						{[g.data.device, g.data.difficulty, g.data.time].filter(Boolean).join(' · ')}
+					</p>
+					<h3>
+						<a href={`/${g.id}/`}>{g.data.title}</a>
+					</h3>
+					{g.data.description && <p class="description">{g.data.description}</p>}
+					{g.data.date && (
+						<time datetime={g.data.date.toISOString().slice(0, 10)}>{formatDate(g.data.date)}</time>
+					)}
 				</li>
 			))}
 		</ul>
@@ -39,22 +37,47 @@ const guides = (await getGuides()).slice(0, limit);
 }
 
 <style>
-	.latest-guides {
-		list-style: none;
-		padding: 0;
+	.empty {
+		max-width: 32ch;
+		margin-inline: auto;
+		font-size: clamp(1.125rem, 1rem + 0.6vw, 1.375rem);
+		line-height: 1.5;
+		text-align: center;
+		text-wrap: balance;
+		color: var(--sl-color-gray-2);
+	}
+
+	.empty a {
+		color: var(--sl-color-text-accent);
+		text-underline-offset: 0.2em;
+	}
+
+	.guides {
 		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
 		gap: 1.25rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
 	}
-	.latest-guides a {
-		font-size: var(--sl-text-lg);
-		font-weight: 600;
-	}
-	.latest-guides__meta {
-		display: block;
+
+	.meta,
+	time {
 		font-size: var(--sl-text-sm);
 		color: var(--sl-color-gray-3);
 	}
-	.latest-guides p {
-		margin: 0.25rem 0 0;
+
+	.description {
+		color: var(--sl-color-gray-2);
+	}
+
+	h3 {
+		font-size: 1.375rem;
+		line-height: 1.25;
+	}
+
+	time {
+		margin-top: auto;
+		padding-top: 0.5rem;
 	}
 </style>

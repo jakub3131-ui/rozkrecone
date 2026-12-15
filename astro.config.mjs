@@ -71,8 +71,10 @@ export default defineConfig({
 				: [{ tag: 'meta', attrs: { name: 'robots', content: 'noindex, nofollow' } }],
 			routeMiddleware: './src/routeData.ts',
 			components: {
+				Hero: './src/components/Hero.astro',
 				MarkdownContent: './src/components/MarkdownContent.astro',
 			},
+			customCss: ['./src/styles/custom.css'],
 			sidebar: [
 				...deviceGroups(),
 				{ label: 'Warsztat', items: [{ autogenerate: { directory: 'warsztat' } }] },

@@ -1,0 +1,81 @@
+---
+/**
+ * Nadpisanie komponentu Starlight `Hero`: na stronie głównej dokłada tło
+ * ze ścieżkami i większą typografię. Inne strony (np. 404) mają standardowy hero.
+ */
+import Default from '@astrojs/starlight/components/Hero.astro';
+import CircuitPattern from './CircuitPattern.astro';
+
+const isHome = Astro.url.pathname === '/';
+---
+
+{
+	isHome ? (
+		<div class="landing-hero">
+			<CircuitPattern />
+			<Default />
+		</div>
+	) : (
+		<Default />
+	)
+}
+
+<style is:global>
+	/* Tło hero sięga krawędzi okna; `clip` zapobiega poziomemu przewijaniu. */
+	.main-frame:has(.landing-hero) {
+		overflow-x: clip;
+	}
+
+	.landing-hero {
+		position: relative;
+		display: grid;
+		align-items: center;
+		min-height: min(78svh, 46rem);
+	}
+
+	.landing-hero > .circuit {
+		inset-block: calc(var(--sl-content-gap-y) * -2) 0;
+		inset-inline: calc(50% - 50vw);
+	}
+
+	.landing-hero .hero {
+		position: relative;
+		grid-template-columns: 100%;
+		padding-block: 3rem;
+	}
+
+	.landing-hero .hero .stack {
+		gap: 2.5rem;
+		text-align: center;
+	}
+
+	.landing-hero .hero .copy {
+		align-items: center;
+		gap: 1.5rem;
+	}
+
+	.landing-hero .hero h1 {
+		font-size: clamp(3.25rem, 1.25rem + 8.6vw, 7.5rem);
+		font-weight: 700;
+		letter-spacing: -0.045em;
+		line-height: 1;
+	}
+
+	.landing-hero .hero .tagline {
+		max-width: 34ch;
+		font-size: clamp(1.1875rem, 1rem + 0.9vw, 1.625rem);
+		line-height: 1.4;
+		text-wrap: balance;
+	}
+
+	.landing-hero .hero .actions {
+		justify-content: center;
+		gap: 0.875rem;
+	}
+
+	.landing-hero .hero .sl-link-button {
+		margin: 0;
+		padding: 0.75rem 1.5rem;
+		font-weight: 600;
+	}
+</style>

@@ -3,16 +3,16 @@ title: Rozkręcone
 description: Polskie poradniki o naprawach i przeróbkach konsol oraz sprzętu.
 template: splash
 hero:
-  tagline: Polskie poradniki o naprawach i przeróbkach konsol oraz sprzętu – krok po kroku, ze zdjęciami.
+  tagline: Poradniki o naprawach konsol i sprzętu – z prawdziwych napraw, po polsku
+  actions:
+    - text: Zobacz warsztat
+      link: /warsztat/
+      variant: primary
+    - text: Zadaj pytanie
+      link: https://github.com/jakub3131-ui/rozkrecone/discussions
+      variant: secondary
 ---
 
-import LatestGuides from '../../components/LatestGuides.astro';
+import Landing from '../../components/Landing.astro';
 
-Cześć! Tu będą pojawiać się poradniki sprawdzone w praktyce: od prostych wymian części po poważniejsze przeróbki.
-Każdy opisuje narzędzia, koszty, poziom trudności i typowe problemy.
-
-## Najnowsze poradniki
-
-<LatestGuides limit={10} />
-
-Masz pytanie albo pomysł na poradnik? Napisz w [dyskusjach](https://github.com/jakub3131-ui/rozkrecone/discussions).
+<Landing />

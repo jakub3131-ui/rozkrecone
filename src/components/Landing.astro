@@ -1,0 +1,97 @@
+---
+/** Sekcje strony głównej pod hero: najnowsze poradniki i trzy kafelki. */
+import { Icon } from '@astrojs/starlight/components';
+import LatestGuides from './LatestGuides.astro';
+
+const tiles = [
+	{
+		icon: 'setting',
+		title: 'Warsztat',
+		href: '/warsztat/',
+		text: 'Raspberry Pi 3 B+ jako stacja serwisowa: UART, SPI, JTAG i I²C, schemat połączeń i konfiguracja.',
+	},
+	{
+		icon: 'comment',
+		title: 'Dyskusje',
+		href: 'https://github.com/jakub3131-ui/rozkrecone/discussions',
+		text: 'Masz pytanie albo pomysł na poradnik? Napisz w dyskusjach na GitHubie.',
+	},
+	{
+		icon: 'information',
+		title: 'O mnie',
+		href: '/o-mnie/',
+		text: 'Kim jestem, skąd wzięło się Rozkręcone i czym się zajmuję.',
+	},
+] as const;
+---
+
+<div class="landing not-content">
+	<section aria-labelledby="najnowsze-poradniki">
+		<h2 id="najnowsze-poradniki" class="rk-reveal">Najnowsze poradniki</h2>
+		<LatestGuides limit={6} />
+	</section>
+
+	<section aria-labelledby="zajrzyj-dalej">
+		<h2 id="zajrzyj-dalej" class="rk-reveal">Zajrzyj dalej</h2>
+		<ul class="tiles">
+			{
+				tiles.map(({ icon, title, href, text }) => (
+					<li class="rk-card rk-reveal">
+						<span class="icon">
+							<Icon name={icon} size="1.375rem" />
+						</span>
+						<h3>
+							<a href={href}>{title}</a>
+						</h3>
+						<p>{text}</p>
+					</li>
+				))
+			}
+		</ul>
+	</section>
+</div>
+
+<style>
+	.landing {
+		display: grid;
+		gap: clamp(5rem, 3rem + 7vw, 8.5rem);
+		padding-block: 2rem clamp(3rem, 6vw, 6rem);
+	}
+
+	h2 {
+		color: var(--sl-color-white);
+		margin-bottom: clamp(1.5rem, 1rem + 1.5vw, 2.75rem);
+		font-size: clamp(2rem, 1.5rem + 2.2vw, 3.25rem);
+		letter-spacing: -0.03em;
+		line-height: 1.1;
+		text-align: center;
+	}
+
+	.tiles {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+		gap: 1.25rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.tiles h3 {
+		font-size: 1.5rem;
+	}
+
+	.tiles p {
+		color: var(--sl-color-gray-2);
+	}
+
+	.icon {
+		display: grid;
+		place-items: center;
+		width: 2.75rem;
+		height: 2.75rem;
+		margin-bottom: 0.5rem;
+		border-radius: 0.875rem;
+		background: var(--sl-color-accent-low);
+		color: var(--sl-color-accent-high);
+	}
+</style>
