@@ -1,0 +1,106 @@
+# Rozkręcone
+
+Polskie poradniki o naprawach i przeróbkach konsol oraz sprzętu.
+Strona statyczna zbudowana na [Astro](https://astro.build) + [Starlight](https://starlight.astro.build) (TypeScript).
+Docelowo hostowana jako statyczne pliki (np. Cloudflare Pages) – bez SSR i bez adaptera.
+
+## Uruchomienie
+
+Wymagany Node.js (zalecana aktualna wersja LTS) i npm.
+
+```sh
+npm install        # instalacja zależności
+npm run dev        # serwer deweloperski: http://localhost:4321
+npm run build      # statyczny build do katalogu dist/
+npm run preview    # podgląd zbudowanej strony: http://localhost:4321
+```
+
+## Struktura
+
+```
+src/
+├── content/docs/              # wszystkie strony (Markdown / MDX)
+│   ├── index.mdx              # strona główna z listą najnowszych poradników
+│   ├── poradniki/<urządzenie>/<poradnik>.md
+│   ├── warsztat/
+│   ├── o-mnie.md
+│   └── informacje.md          # zastrzeżenia, prywatność, linki afiliacyjne
+├── assets/poradniki/...       # zdjęcia do poradników (optymalizowane przez Astro)
+├── components/
+│   ├── MarkdownContent.astro  # nadpisanie Starlight: metryczka + zastrzeżenie na stronach poradników
+│   ├── GuideDisclaimer.astro  # ramka „na własne ryzyko” + informacja o linkach afiliacyjnych
+│   ├── GuideMeta.astro        # urządzenie, trudność, czas, koszt, daty, tagi
+│   └── LatestGuides.astro     # lista poradników sortowana po dacie
+├── lib/                       # funkcje pomocnicze i lista wymaganych pól
+├── content.config.ts          # schemat frontmattera (rozszerzenie schematu Starlight)
+└── routeData.ts               # sprawdza, czy każdy poradnik ma komplet pól
+scripts/strip-exif.mjs         # czyszczenie metadanych ze zdjęć
+```
+
+Menu boczne tworzy się samo: każdy podkatalog `poradniki/` z co najmniej jednym plikiem
+`.md`/`.mdx` staje się grupą (etykieta = pole `device` poradnika). Pusty katalog nie tworzy grupy.
+
+## Jak dodać poradnik
+
+1. Utwórz plik `src/content/docs/poradniki/<urządzenie>/<nazwa-poradnika>.md`
+   (np. skopiuj `poradniki/steam-deck/wymiana-ssd-2230.md` jako szablon).
+   Nazwy plików i katalogów: małe litery, bez polskich znaków, słowa oddzielone `-`.
+2. Uzupełnij frontmatter – **wszystkie pola są wymagane**, inaczej build się nie uda:
+
+   ```yaml
+   ---
+   title: Tytuł poradnika
+   description: Jedno–dwa zdania opisu (trafia też do wyników wyszukiwania).
+   date: 2026-12-15          # data publikacji
+   updated: 2026-12-20       # opcjonalnie: data ostatniej aktualizacji (nie wcześniejsza niż date)
+   device: Steam Deck        # nazwa urządzenia – to także etykieta grupy w menu
+   difficulty: średni        # łatwy | średni | trudny
+   time: 30–45 min
+   cost: ok. 200 zł
+   tags: [steam-deck, ssd]
+   ---
+   ```
+
+3. Zachowaj sekcje szablonu: *W skrócie*, *Dla kogo / kiedy to ma sens*, *Narzędzia i części*,
+   *Zanim zaczniesz*, *Krok po kroku*, *Test po naprawie*, *Typowe problemy*,
+   *Źródła i dalsza lektura*, *Historia zmian*.
+4. Ramki z zastrzeżeniem **nie dopisuj** – wstawia się automatycznie na każdej stronie w `poradniki/`.
+5. Zdjęcia wrzuć do `src/assets/poradniki/<urządzenie>/<nazwa-poradnika>/` i wstaw ścieżką względną:
+
+   ```md
+   ![Opis zdjęcia](../../../../assets/poradniki/steam-deck/wymiana-ssd-2230/krok-1.jpg)
+   ```
+
+   Astro przy buildzie zmniejsza je i konwertuje do WebP. Nie wrzucaj zdjęć poradników do `public/` –
+   stamtąd pliki trafiają na stronę bez żadnej obróbki.
+6. Uruchom `npm run strip-exif`, potem `npm run build`.
+
+Szkic, który nie ma jeszcze trafić na stronę, oznacz `draft: true` – Starlight pominie go w buildzie produkcyjnym.
+
+## Zdjęcia i metadane EXIF (`strip-exif`)
+
+Zdjęcia z telefonu zawierają metadane EXIF, często z **lokalizacją GPS** miejsca wykonania zdjęcia.
+
+**Co robi build:** zdjęcia wstawione z `src/` przechodzą przez optymalizację obrazów Astro (sharp),
+która domyślnie nie zachowuje metadanych – sprawdzone: zdjęcie z GPS w źródle trafia do `dist/` jako
+WebP bez EXIF i XMP, a oryginał nie jest kopiowany. **Nie dotyczy to** plików z `public/`
+(kopiowanych bez zmian) – i w żadnym wypadku nie chroni zdjęć źródłowych zapisanych w repozytorium.
+
+Dlatego przed commitem czyść zdjęcia źródłowe:
+
+```sh
+npm run strip-exif             # usuwa EXIF/XMP/IPTC ze zdjęć w src/ i public/
+npm run strip-exif -- --check  # tylko sprawdza; kod wyjścia 1, jeśli coś ma metadane
+```
+
+- Obsługiwane formaty: JPG, PNG, WebP, AVIF, TIFF.
+- Jeśli zainstalowany jest [exiftool](https://exiftool.org) (`brew install exiftool`), skrypt używa go
+  i czyści pliki **bezstratnie** (zachowuje profil kolorów ICC).
+- Bez exiftool (albo gdy zdjęcie ma obrót zapisany w EXIF) używa `sharp`: obraca piksele zgodnie
+  z orientacją i zapisuje plik ponownie w wysokiej jakości (JPEG q95) – to minimalnie stratne.
+- Skrypt nadpisuje pliki w miejscu. Pliki bez metadanych pomija.
+
+## Hosting
+
+`npm run build` tworzy w `dist/` gotową stronę statyczną. Przed wdrożeniem ustaw `site`
+w `astro.config.mjs` (adres strony – potrzebny do mapy strony i linków kanonicznych).

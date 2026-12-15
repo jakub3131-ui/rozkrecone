@@ -1,0 +1,58 @@
+---
+/** Lista najnowszych poradników – generowana z kolekcji, sortowana po dacie. */
+import { formatDate, getGuides } from '../lib/guides';
+
+interface Props {
+	/** Ile poradników pokazać (domyślnie wszystkie). */
+	limit?: number;
+}
+
+const { limit } = Astro.props;
+const guides = (await getGuides()).slice(0, limit);
+---
+
+{
+	guides.length === 0 ? (
+		<p>Pierwsze poradniki już wkrótce.</p>
+	) : (
+		<ul class="latest-guides not-content">
+			{guides.map((g) => (
+				<li>
+					<a href={`/${g.id}/`}>{g.data.title}</a>
+					<span class="latest-guides__meta">
+						{g.data.device}
+						{g.data.difficulty && ` · ${g.data.difficulty}`}
+						{g.data.date && (
+							<>
+								{' · '}
+								<time datetime={g.data.date.toISOString().slice(0, 10)}>{formatDate(g.data.date)}</time>
+							</>
+						)}
+					</span>
+					{g.data.description && <p>{g.data.description}</p>}
+				</li>
+			))}
+		</ul>
+	)
+}
+
+<style>
+	.latest-guides {
+		list-style: none;
+		padding: 0;
+		display: grid;
+		gap: 1.25rem;
+	}
+	.latest-guides a {
+		font-size: var(--sl-text-lg);
+		font-weight: 600;
+	}
+	.latest-guides__meta {
+		display: block;
+		font-size: var(--sl-text-sm);
+		color: var(--sl-color-gray-3);
+	}
+	.latest-guides p {
+		margin: 0.25rem 0 0;
+	}
+</style>

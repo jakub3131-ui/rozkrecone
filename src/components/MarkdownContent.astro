@@ -1,0 +1,26 @@
+---
+/**
+ * Nadpisanie komponentu Starlight `MarkdownContent`.
+ * Na stronach z `poradniki/` dokleja przed treścią metryczkę poradnika
+ * oraz ramkę z zastrzeżeniem – nie trzeba nic kopiować do plików .md.
+ */
+import Default from '@astrojs/starlight/components/MarkdownContent.astro';
+import GuideDisclaimer from './GuideDisclaimer.astro';
+import GuideMeta from './GuideMeta.astro';
+import { isGuide } from '../lib/guides';
+
+const route = Astro.locals.starlightRoute;
+const guide = isGuide(route.id);
+---
+
+<Default>
+	{
+		guide && (
+			<>
+				<GuideMeta data={route.entry.data} />
+				<GuideDisclaimer />
+			</>
+		)
+	}
+	<slot />
+</Default>

@@ -1,0 +1,35 @@
+---
+/** Ramka z zastrzeżeniem wyświetlana automatycznie na każdej stronie poradnika. */
+---
+
+<aside class="guide-disclaimer not-content" aria-label="Zastrzeżenie">
+	<p class="guide-disclaimer__main">
+		<strong>Przeróbki wykonujesz na własne ryzyko.</strong>
+		Otwarcie urządzenia może oznaczać utratę gwarancji.
+	</p>
+	<p class="guide-disclaimer__note">
+		Linki do części mogą być linkami afiliacyjnymi – <a href="/informacje/#linki-afiliacyjne">więcej informacji</a>.
+	</p>
+</aside>
+
+<style>
+	.guide-disclaimer {
+		margin-block: 1rem 2rem;
+		padding: 0.875rem 1rem;
+		border: 1px solid var(--sl-color-orange);
+		border-inline-start-width: 4px;
+		background-color: var(--sl-color-orange-low);
+		color: var(--sl-color-white);
+	}
+	.guide-disclaimer p {
+		margin: 0;
+	}
+	.guide-disclaimer__note {
+		margin-top: 0.375rem !important;
+		font-size: var(--sl-text-xs);
+		color: var(--sl-color-gray-2);
+	}
+	.guide-disclaimer__note a {
+		color: inherit;
+	}
+</style>
