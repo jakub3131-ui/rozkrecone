@@ -54,6 +54,13 @@ export default defineConfig({
 		starlight({
 			title: 'Rozkręcone',
 			description: 'Polskie poradniki o naprawach i przeróbkach konsol oraz sprzętu.',
+			social: [
+				{
+					icon: 'github',
+					label: 'Dyskusje na GitHubie',
+					href: 'https://github.com/jakub3131-ui/rozkrecone/discussions',
+				},
+			],
 			// Jeden język, bez i18n: polski jako język główny (root).
 			locales: {
 				root: { label: 'Polski', lang: 'pl' },

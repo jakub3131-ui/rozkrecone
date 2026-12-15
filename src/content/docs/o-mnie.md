@@ -12,3 +12,5 @@ Rozkręcone powstało, bo po polsku trudno znaleźć porządne, aktualne poradni
 Czym się zajmuję: diagnostyką konsol, naprawami laptopów (od czyszczenia po płytę główną) oraz pracą z pamięciami i układami przez UART, SPI, JTAG i I²C. Swoje stanowisko opisałem w dziale [Warsztat](/warsztat/).
 
 Strona od kuchni: zbudowana w Astro i Starlight, hostowana na Cloudflare. Kod jest otwarty na [GitHubie](https://github.com/jakub3131-ui/rozkrecone).
+
+Masz pytanie albo pomysł na poradnik? Napisz w [dyskusjach](https://github.com/jakub3131-ui/rozkrecone/discussions).

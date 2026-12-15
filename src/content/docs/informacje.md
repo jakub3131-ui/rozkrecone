@@ -25,6 +25,10 @@ Strona nie używa ciasteczek, nie ma analityki ani formularzy i nie zbiera danyc
 
 Kod strony jest dostępny na licencji MIT. Teksty i zdjęcia są moje – wszelkie prawa zastrzeżone; linkowanie i krótkie cytaty ze wskazaniem źródła są mile widziane (szczegóły: [LICENSE-content.md](https://github.com/jakub3131-ui/rozkrecone/blob/main/LICENSE-content.md)). Materiały innych autorów (np. ConsoleMods, PSDevWiki) tylko linkuję, nie kopiuję.
 
+## Pytania i dyskusje
+
+Pytania i propozycje tematów zbieram w [dyskusjach na GitHubie](https://github.com/jakub3131-ui/rozkrecone/discussions). To zewnętrzny serwis: do pisania potrzebne jest konto GitHub i obowiązuje tam [polityka prywatności GitHuba](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement). Zanim napiszesz, przeczytaj [przypięte zasady](https://github.com/jakub3131-ui/rozkrecone/discussions/1).
+
 ## Kontakt
 
-Adres kontaktowy pojawi się wkrótce.
+Adres kontaktowy pojawi się wkrótce. Do tego czasu możesz pisać w [dyskusjach](https://github.com/jakub3131-ui/rozkrecone/discussions).
