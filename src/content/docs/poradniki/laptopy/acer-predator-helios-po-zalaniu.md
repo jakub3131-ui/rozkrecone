@@ -5,7 +5,7 @@ date: 2026-12-15
 updated: 2026-12-15
 device: Acer Predator Helios 300 PH315-53
 difficulty: trudny
-time: dwa podejścia # TODO-JAKUB: podaj czas w godzinach, w szkicu go nie ma
+time: 2–3 dni
 cost: 200 zł za laptop i kilka zł za części
 tags: [laptop, acer, zalanie, zasilanie, mosfet, hot-air]
 draft: true
@@ -200,7 +200,7 @@ Złe lutowanie nie musi oznaczać, że laptop nie ruszy. Nieprzylutowana bramka 
 
 ## Stan dziś
 
-Kondensatory PCB1 i PCZ46 są dolutowane, laptop działa.
+Kondensatory PCB1 i PCZ46 są dolutowane, laptop działa. Po ich dolutowaniu przeszedł test pod obciążeniem w benchmarku Unigine Valley bez wyłączeń.
 
 ## Wnioski
 
