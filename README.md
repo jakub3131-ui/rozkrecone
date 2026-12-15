@@ -104,3 +104,10 @@ npm run strip-exif -- --check  # tylko sprawdza; kod wyjścia 1, jeśli coś ma 
 
 `npm run build` tworzy w `dist/` gotową stronę statyczną. Przed wdrożeniem ustaw `site`
 w `astro.config.mjs` (adres strony – potrzebny do mapy strony i linków kanonicznych).
+
+## Licencje
+
+- **Kod** (komponenty, konfiguracja, skrypty) – licencja MIT, zob. [LICENSE](LICENSE).
+- **Treść i zdjęcia** (teksty w `src/content/`, zdjęcia w `src/assets/`) – wszelkie prawa zastrzeżone,
+  zob. [LICENSE-content.md](LICENSE-content.md). Kopiowanie wymaga zgody autora; można linkować
+  i przytaczać krótkie cytaty ze wskazaniem źródła.
