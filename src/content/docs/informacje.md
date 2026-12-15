@@ -1,23 +1,30 @@
 ---
 title: Informacje
-description: Zastrzeżenia, prywatność i informacja o linkach afiliacyjnych – szkic.
+description: Ryzyko i odpowiedzialność, linki do części, prywatność oraz prawa autorskie – zasady korzystania ze strony Rozkręcone.
+date: 2026-12-15
+updated: 2026-12-15
 ---
 
-_Szkic – treść do weryfikacji przed publikacją._
+## Ryzyko i odpowiedzialność
 
-## Zastrzeżenia
+Naprawy i przeróbki opisane na tej stronie wykonujesz na własne ryzyko. Otwarcie urządzenia może oznaczać utratę gwarancji, a błąd przy lutowaniu, podłączeniu zasilania lub zapisie pamięci – trwałe uszkodzenie sprzętu. Opisuję to, co zadziałało u mnie, ale nie gwarantuję, że zadziała u Ciebie. Jeśli nie masz pewności, co robisz, oddaj sprzęt do serwisu.
 
-Poradniki mają charakter informacyjny. Przeróbki i naprawy wykonujesz na własne ryzyko.
-Otwarcie urządzenia może oznaczać utratę gwarancji. Autor nie odpowiada za uszkodzenia
-sprzętu, utratę danych ani inne szkody powstałe w wyniku korzystania z poradników.
+## Czego tu nie znajdziesz
+
+Nie publikuję linków do gier, ROM-ów, kluczy, zcrackowanych programów ani plików firmware'u producentów konsol. Nie pomagam w piractwie.
+
+## Linki do części i wsparcie
+
+Na razie na stronie nie ma linków afiliacyjnych. Jeśli się pojawią, będą oznaczone, a ich obecność nie wpłynie na to, co polecam – opisuję tylko sprzęt, którego sam używam.
 
 ## Prywatność
 
-_Do uzupełnienia: jakie dane są zbierane (np. statystyki odwiedzin), przez kogo
-(hosting, narzędzia analityczne), w jakim celu i jak się z autorem skontaktować._
+Strona nie używa ciasteczek, nie ma analityki ani formularzy i nie zbiera danych osobowych. Hostingiem zajmuje się Cloudflare, którego serwery – jak każdy serwer WWW – technicznie przetwarzają adres IP i podstawowe dane o zapytaniu, żeby dostarczyć stronę i chronić ją przed atakami ([polityka prywatności Cloudflare](https://www.cloudflare.com/privacypolicy/)). Jeśli połączenie ze stroną się nie powiedzie, niektóre przeglądarki mogą wysłać do Cloudflare techniczny raport o błędzie. Przeglądarka może zapamiętać lokalnie wybrany motyw (jasny/ciemny), a do zamknięcia karty także stan menu bocznego – te informacje nie trafiają do mnie.
 
-## Linki afiliacyjne
+## Prawa autorskie
 
-Niektóre linki do części i narzędzi mogą być linkami afiliacyjnymi. Jeśli kupisz coś
-przez taki link, autor może otrzymać prowizję – bez dodatkowych kosztów po Twojej stronie.
-Nie wpływa to na treść poradników.
+Kod strony jest dostępny na licencji MIT. Teksty i zdjęcia są moje – wszelkie prawa zastrzeżone; linkowanie i krótkie cytaty ze wskazaniem źródła są mile widziane (szczegóły: [LICENSE-content.md](https://github.com/jakub3131-ui/rozkrecone/blob/main/LICENSE-content.md)). Materiały innych autorów (np. ConsoleMods, PSDevWiki) tylko linkuję, nie kopiuję.
+
+## Kontakt
+
+Adres kontaktowy pojawi się wkrótce.
