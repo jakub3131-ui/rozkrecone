@@ -50,6 +50,15 @@ Menu boczne tworzy się samo: każdy podkatalog `poradniki/` z co najmniej jedny
 `.md`/`.mdx` staje się grupą (etykieta = pole `device` poradnika). Katalogi zbierające różne urządzenia,
 np. `laptopy/`, mają stałą nazwę w `GROUP_LABELS` w `astro.config.mjs`. Pusty katalog ani katalog z samymi szkicami (`draft: true`) nie tworzy grupy.
 
+## Zasada: co trafia do repo
+
+To repo jest publiczne. Jest w nim **tylko to, co jest lub ma być opublikowane na stronie**.
+
+- Szkice, oryginały zdjęć, dokumenty i notatki trzymamy wyłącznie w katalogu `szkice/`.
+  Jest on w `.gitignore` i nigdy nie trafia do repo.
+- Nic nie trafia do repo bez przejrzenia i wyraźnej zgody autora strony.
+- `draft: true` ukrywa poradnik tylko na stronie. Jego tekst i zdjęcia w repo nadal widzi każdy.
+
 ## Jak dodać poradnik
 
 1. Utwórz plik `src/content/docs/poradniki/<urządzenie>/<nazwa-poradnika>.md`
@@ -87,7 +96,8 @@ np. `laptopy/`, mają stałą nazwę w `GROUP_LABELS` w `astro.config.mjs`. Pust
    stamtąd pliki trafiają na stronę bez żadnej obróbki.
 6. Uruchom `npm run strip-exif`, potem `npm run build`.
 
-Szkic, który nie ma jeszcze trafić na stronę, oznacz `draft: true` – Starlight pominie go w buildzie produkcyjnym.
+Poradnik przygotowuj w `szkice/` i przenieś do `src/` dopiero po akceptacji. Jeśli plik w `src/` ma chwilowo
+nie być widoczny na stronie, ustaw `draft: true` – Starlight pominie go w buildzie produkcyjnym.
 
 ## Zdjęcia i metadane EXIF (`strip-exif`)
 
