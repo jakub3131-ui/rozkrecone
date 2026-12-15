@@ -1,5 +1,6 @@
 ---
 /** Ramka z zastrzeżeniem wyświetlana automatycznie na stronach z `poradniki/` i `warsztat/`. */
+import { HAS_AFFILIATE_LINKS } from '../../site.config';
 ---
 
 <aside class="guide-disclaimer not-content" aria-label="Zastrzeżenie">
@@ -7,9 +8,13 @@
 		<strong>Przeróbki wykonujesz na własne ryzyko.</strong>
 		Otwarcie urządzenia może oznaczać utratę gwarancji.
 	</p>
-	<p class="guide-disclaimer__note">
-		Linki do części mogą być linkami afiliacyjnymi – <a href="/informacje/#linki-do-części-i-wsparcie">więcej informacji</a>.
-	</p>
+	{
+		HAS_AFFILIATE_LINKS && (
+			<p class="guide-disclaimer__note">
+				Linki do części mogą być linkami afiliacyjnymi – <a href="/informacje/#linki-do-części-i-wsparcie">więcej informacji</a>.
+			</p>
+		)
+	}
 </aside>
 
 <style>

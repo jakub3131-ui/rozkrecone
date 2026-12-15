@@ -28,7 +28,7 @@ src/
 ├── assets/poradniki/...       # zdjęcia do poradników (optymalizowane przez Astro)
 ├── components/
 │   ├── MarkdownContent.astro  # nadpisanie Starlight: metryczka (poradniki) + zastrzeżenie (poradniki i warsztat)
-│   ├── GuideDisclaimer.astro  # ramka „na własne ryzyko” + informacja o linkach afiliacyjnych
+│   ├── GuideDisclaimer.astro  # ramka „na własne ryzyko” + opcjonalna informacja o linkach afiliacyjnych
 │   ├── GuideMeta.astro        # urządzenie, trudność, czas, koszt, daty, tagi
 │   └── LatestGuides.astro     # lista poradników sortowana po dacie
 ├── pages/robots.txt.ts        # generuje robots.txt
@@ -38,7 +38,7 @@ src/
 scripts/strip-exif.mjs         # czyszczenie metadanych ze zdjęć
 scripts/check-exif.mjs         # sprawdzanie metadanych (prebuild i pre-commit)
 .githooks/pre-commit           # hook gita uruchamiający check-exif
-site.config.ts                 # adres strony i przełącznik indeksowania
+site.config.ts                 # adres strony oraz przełączniki: indeksowanie, linki afiliacyjne
 ```
 
 Menu boczne tworzy się samo: każdy podkatalog `poradniki/` z co najmniej jednym plikiem
@@ -186,6 +186,17 @@ Przy starcie:
 3. Zrób commit i push na `main`.
 
 `noindex` nie jest zabezpieczeniem – każdy, kto zna adres, nadal może otworzyć stronę.
+
+## Linki afiliacyjne
+
+Informacją o linkach afiliacyjnych w ramce zastrzeżenia steruje stała `HAS_AFFILIATE_LINKS`
+w `site.config.ts`:
+
+- `false` (teraz) – ramka zawiera tylko ostrzeżenie o ryzyku i gwarancji,
+- `true` – pod ostrzeżeniem pojawia się zdanie, że linki do części mogą być afiliacyjne.
+
+Gdy dodasz pierwszy taki link, ustaw `true`, oznacz link w treści i popraw sekcję „Linki do części
+i wsparcie” w `src/content/docs/informacje.md` – jej tekst nie zmienia się sam.
 
 ## Licencje
 

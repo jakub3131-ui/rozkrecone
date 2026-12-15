@@ -9,3 +9,9 @@ export const SITE_URL = 'https://rozkrecone.rozkrecone.workers.dev';
  * robots.txt nigdy nie blokuje crawlerów: muszą wejść na stronę, żeby zobaczyć noindex.
  */
 export const ALLOW_INDEXING: boolean = false;
+
+/**
+ * Czy na stronie są linki afiliacyjne. Przy `true` ramka z zastrzeżeniem
+ * (poradniki i warsztat) informuje, że linki do części mogą być afiliacyjne.
+ */
+export const HAS_AFFILIATE_LINKS: boolean = false;
