@@ -62,7 +62,7 @@ To repo jest publiczne. Jest w nim **tylko to, co jest lub ma być opublikowane 
 ## Jak dodać poradnik
 
 1. Utwórz plik `src/content/docs/poradniki/<urządzenie>/<nazwa-poradnika>.md`
-   (np. skopiuj `poradniki/steam-deck/wymiana-ssd-2230.md` jako szablon).
+   (frontmatter i sekcje – patrz punkty 2 i 3).
    Nazwy plików i katalogów: małe litery, bez polskich znaków, słowa oddzielone `-`.
 2. Uzupełnij frontmatter – **wszystkie pola są wymagane**, inaczej build się nie uda:
 
