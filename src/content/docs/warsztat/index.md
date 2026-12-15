@@ -15,17 +15,19 @@ Raspberry Pi 3 B+ postawione bez monitora (headless — dostęp po SSH i udział
 
 - **UART (`/dev/ttyAMA0`):** komunikacja szeregowa z bootloaderami, mikrokontrolerami i układami zarządzającymi (np. SYSCON w PS3).
 - **SPI (`/dev/spidev0.0`):** odczyt i zapis pamięci Flash (kości BIOS/UEFI, pamięci szeregowe serii 25xx).
-- **JTAG (`sysfsgpio`):** debugowanie mikrokontrolerów ARM (np. STM32 przez OpenOCD) i wgrywanie wsadów bez osobnego programatora.
+- **JTAG (`linuxgpiod`):** debugowanie mikrokontrolerów ARM (przez OpenOCD) i wgrywanie wsadów bez osobnego programatora.
 - **I²C (`/dev/i2c-1`):** odczyt i zapis pamięci EEPROM 24Cxx oraz sprawdzanie układów na szynie.
 
-## Do czego jej używam
+## Do czego służy
 
-Zamiast przepinać kilka różnych programatorów na USB i użerać się ze sterownikami, wpinam przewody DuPont prosto w GPIO, a zgrane wsady lądują od razu w udostępnionym folderze Samba na komputerze:
+Zamiast przepinać kilka różnych programatorów na USB i użerać się ze sterownikami, można wpiąć przewody DuPont prosto w GPIO, a zgrane wsady zapisywać od razu w udostępnionym folderze Samba na komputerze. Na takim stanowisku da się zrobić:
 
-- **Diagnostyka PS3 (YLOD) po UART:** Podpięcie pod układ SYSCON (płyty Mullion oraz Sherwood) i odczyt wewnętrznego rejestru błędów (`errlog`) oraz czasu pracy (`becount`). Widać od razu, czy problem leży po stronie RSX (3034), czy np. zasilania/kondensatorów (1001/1002), zanim w ogóle ruszy się płytę hot-airem.
-- **Odczyt i zapis kości BIOS/UEFI po SPI:** Zgrywanie wsadów z płyt głównych laptopów czy kart graficznych klipsem SOIC-8 przez `flashrom` — bez wylutowywania kości, o ile układ zasilania płyty na to pozwala.
-- **Debugowanie przez JTAG (OpenOCD):** Podgląd rejestrów, zatrzymywanie rdzenia i wgrywanie firmware'u do STM32 z poziomu konsoli.
-- **Odczyt pamięci EEPROM po I²C:** Skanowanie magistrali (`i2cdetect`) i zgrywanie zawartości małych pamięci 24Cxx.
+- **Diagnostykę PS3 (YLOD) po UART:** Podpięcie pod układ SYSCON (płyty Mullion oraz Sherwood) pozwala odczytać wewnętrzny rejestr błędów (`errlog`) oraz czas pracy (`becount`). Dzięki temu widać, czy problem leży po stronie RSX (3034), czy np. zasilania/kondensatorów (1001/1002), zanim w ogóle ruszy się płytę hot-airem.
+- **Odczyt i zapis kości BIOS/UEFI po SPI:** Wsady z płyt głównych laptopów czy kart graficznych można zgrać klipsem SOIC-8 przez `flashrom` — bez wylutowywania kości, o ile układ zasilania płyty na to pozwala.
+- **Debugowanie przez JTAG (OpenOCD):** Można podglądać rejestry, zatrzymywać rdzeń i wgrywać firmware do mikrokontrolerów z poziomu konsoli.
+- **Odczyt pamięci EEPROM po I²C:** Można przeskanować magistralę (`i2cdetect`) i zgrać zawartość małych pamięci 24Cxx.
+
+Opisy konkretnych napraw dodaję po kolei, gdy je wykonam.
 
 ## Sprzęt i koszt
 
@@ -34,7 +36,7 @@ Większość drobnicy pewnie masz już w szufladzie. Orientacyjny koszt złożen
 | Element | Do czego | Szacunkowy koszt | Link / Uwagi |
 | --- | --- | --- | --- |
 | Raspberry Pi 3 Model B+ | Jednostka główna (Wi-Fi 5 GHz, pełny UART PL011) | ~160–200 zł | |
-| Zasilacz 5 V / 2.5 A (microUSB) | Stabilne zasilanie bez przysiadania napięcia przy zapisie SPI | ~35–45 zł | |
+| Zasilacz 5 V / 2,5 A (microUSB) | Stabilne zasilanie bez przysiadania napięcia przy zapisie SPI | ~35–45 zł | |
 | Karta microSD 16–32 GB (klasa A1) | Raspberry Pi OS Lite + miejsce na zrzuty | ~25–35 zł | |
 | Przewody DuPont (F-F, F-M) | Wpinanie w listwę GPIO (najlepiej krótkie, 10–15 cm) | ~10–15 zł | |
 | Klips pomiarowy SOIC-8 z taśmą | Odczyt kości BIOS/EEPROM w obudowach SOP8/SOIC8 w układzie | ~20–35 zł | |
@@ -57,8 +59,8 @@ Rozkład pinów jest dobrany tak, żeby magistrale nie wchodziły sobie w drogę
 | UART | TXD | 8 | GPIO 14 | RX urządzenia docelowego (na krzyż) |
 | UART | RXD | 10 | GPIO 15 | TX urządzenia docelowego (na krzyż) |
 | UART (tylko płyty Mullion) | DIAG | 6 (lub inny GND) | GND | DIAG na płycie PS3 zwarte do GND |
-| I²C | SDA | 3 | GPIO 2 | SDA (linia danych, na RPi jest pull-up 1.8 kΩ) |
-| I²C | SCL | 5 | GPIO 3 | SCL (linia zegara, na RPi jest pull-up 1.8 kΩ) |
+| I²C | SDA | 3 | GPIO 2 | SDA (linia danych, na RPi jest pull-up 1,8 kΩ) |
+| I²C | SCL | 5 | GPIO 3 | SCL (linia zegara, na RPi jest pull-up 1,8 kΩ) |
 | SPI0 (SOIC-8) | CE0 (/CS) | 24 | GPIO 8 | Pin 1 kości SPI 25xx (/CS) |
 | SPI0 (SOIC-8) | MISO | 21 | GPIO 9 | Pin 2 kości SPI 25xx (DO / SO) |
 | SPI0 (SOIC-8) | /WP | — | — | Pin 3 (/WP) — na płycie zwykle już podciągnięty. W podstawce ZIF: przez rezystor 4,7–10 kΩ do VCC kości |
@@ -70,7 +72,7 @@ Rozkład pinów jest dobrany tak, żeby magistrale nie wchodziły sobie w drogę
 | JTAG (OpenOCD) | TCK | 11 | GPIO 17 | TCK (zegar JTAG) |
 | JTAG (OpenOCD) | TMS | 13 | GPIO 27 | TMS (wybór trybu maszyny stanów JTAG) |
 | JTAG (OpenOCD) | TDI | 15 | GPIO 22 | TDI (wejście danych) |
-| JTAG (OpenOCD) | TDO | 16 | GPIO 23 | TDO (wyjście danych) |
+| JTAG (OpenOCD) | TDO | 22 | GPIO 25 | TDO (wyjście danych) |
 
 (Uwaga przy SPI SOIC-8: jeśli kość siedzi w podstawce ZIF, nie zostawiaj pinów 3 (/WP) i 7 (/HOLD) wiszących. Podciągnij je przez rezystor do VCC, bo inaczej `flashrom` może nie wykryć kości).
 
@@ -124,10 +126,10 @@ Komenda:
 
 (Po połączeniu wpisuję `AUTH`, a potem `errlog`).
 
-Wynik z mojej naprawy:
+Wynik:
 
 :::note
-Log z mojej naprawy – wkrótce
+Przykład pojawi się po pierwszej naprawie z użyciem tego interfejsu.
 :::
 
 ### 2. SPI – zrzut pamięci BIOS/UEFI przez flashrom
@@ -138,27 +140,40 @@ Komenda:
 sudo flashrom -p linux_spi:dev=/dev/spidev0.0,spispeed=2000 -r ~/workbench/dumps/laptop_bios.bin
 ```
 
-Wynik z mojego zrzutu:
+Wynik:
 
 :::note
-Log z mojej naprawy – wkrótce
+Przykład pojawi się po pierwszej naprawie z użyciem tego interfejsu.
 :::
 
-### 3. JTAG – połączenie z STM32 przez OpenOCD (sysfsgpio)
+### 3. JTAG – test łańcucha przez OpenOCD (linuxgpiod)
+
+Konfiguracja w pliku `~/workbench/jtag.cfg`:
+
+```text title="~/workbench/jtag.cfg"
+adapter driver linuxgpiod
+adapter gpio tck 17 -chip 0
+adapter gpio tms 27 -chip 0
+adapter gpio tdi 22 -chip 0
+adapter gpio tdo 25 -chip 0
+transport select jtag
+adapter speed 100
+```
 
 Komenda:
 
 ```bash
-sudo openocd -f interface/sysfsgpio-raspberrypi.cfg \
-  -c "transport select jtag" \
-  -c "sysfsgpio_jtag_nums 17 27 22 23" \
-  -f target/stm32f1x.cfg
+openocd -f ~/workbench/jtag.cfg -c "init; scan_chain; shutdown"
 ```
+
+:::note
+Sterownik `linuxgpiod` nie obsługuje ustawiania prędkości. OpenOCD wypisze o tym informację – to normalne.
+:::
 
 Wynik z połączenia:
 
 :::note
-Log z mojej naprawy – wkrótce
+Przykład pojawi się po pierwszej naprawie z użyciem tego interfejsu.
 :::
 
 ### 4. I²C – skanowanie magistrali i wykrycie EEPROM
@@ -172,8 +187,19 @@ sudo i2cdetect -y 1
 Wynik skanowania magistrali:
 
 :::note
-Log z mojej naprawy – wkrótce
+Przykład pojawi się po pierwszej naprawie z użyciem tego interfejsu.
 :::
+
+## Jak pracuję
+
+- **Dwa identyczne odczyty przed zapisem:** porównuję je sumą `sha256`, zanim cokolwiek zapiszę. Po zapisie robię odczyt kontrolny.
+- **Zapis tylko po świadomej decyzji:** nigdy „na próbę”.
+- **Zdjęcie okablowania** przed i po każdej zmianie. Kable nazywam kolorami (np. żółty = MOSI, pin 19).
+- **Najpierw pomiar, potem podłączenie:** sprawdzam napięcia multimetrem, dopiero później podłączam Pi.
+- **Jedna zmiana naraz.**
+- **Właściwy plik do właściwego układu:** przed wgraniem sprawdzam, czy plik jest dla tego układu (IDCODE / oznaczenie kości).
+- **Zwalnianie pinów:** po użyciu narzędzia, które steruje pinami, zwalniam je: `pinctrl set <piny> ip`.
+- **Test wielokrotny, nie jednorazowy.**
 
 ## Bezpieczeństwo sprzętu
 
@@ -191,8 +217,12 @@ Log z mojej naprawy – wkrótce
 | `flashrom` wywala `No EEPROM/flash device found` | Wiszące piny /WP (pin 3) lub /HOLD (pin 7), krzywo zapięty klips SOIC-8 albo mostek PCH trzyma szynę SPI. | W podstawce ZIF podciągnij piny 3 i 7 przez rezystor do VCC, popraw klips, zejdź z taktowaniem (`spispeed=500`), a jak nie ruszy — wylutuj kość. |
 | Inne sumy MD5/SHA256 przy dwóch kolejnych zrzutach SPI | Za długie przewody, zakłócenia na liniach lub za szybki zegar SPI. | Skróć przewody DuPont do max. 10–15 cm, skręć masę z SCLK i obniż `spispeed`. |
 | Krzaki na UART albo brak odpowiedzi z PS3 SYSCON | Aktywna konsola szeregowa Linuxa, zamienione TX z RX albo niezwarte DIAG do GND (na płytach Mullion). | Sprawdź brak `console=serial0` w `cmdline.txt`, zamień TX/RX miejscami i upewnij się, że lecisz po `/dev/ttyAMA0`. Na płytach Mullion zewrzyj DIAG do GND. |
-| OpenOCD zwraca `all zeroes` / `all ones` na łańcuchu JTAG | Brak 3,3 V na mikrokontrolerze, brak masy albo pomylone linie TCK/TMS/TDI/TDO. | Sprawdź multimetrem 3,3 V na VDD celu względem masy RPi i kolejność pinów w `sysfsgpio_jtag_nums`. |
+| OpenOCD zwraca `all zeroes` / `all ones` na łańcuchu JTAG | Brak 3,3 V na mikrokontrolerze, brak masy albo pomylone linie TCK/TMS/TDI/TDO. | Sprawdź multimetrem 3,3 V na VDD celu względem masy RPi i numery GPIO w `jtag.cfg`. |
 | Brak `/dev/i2c-1` mimo wpisu w `config.txt` | Niezaładowany moduł `i2c-dev`. | Odpal `sudo raspi-config nonint do_i2c 0` albo dopisz `i2c-dev` do `/etc/modules`. |
+| `flashrom` nie widzi kości albo odczyt to same zera | Zamienione MOSI i MISO (najczęstszy błąd). | Sprawdź piny 19 i 21. |
+| Dwa narzędzia używają tego samego GPIO | Konflikt przypisania pinów. | Przypisz jedno z nich na inny pin; zwalniaj piny po użyciu (`pinctrl`). |
+| Brak pakietu `pigpio` w systemie | Debian Trixie nie ma tego pakietu. | Skompiluj ze źródeł: [github.com/joan2937/pigpio](https://github.com/joan2937/pigpio). |
+| Windows nie widzi udziału Samby | Wyłączone odnajdowanie sieci. | Włącz odnajdowanie sieci albo połącz się po adresie IP. |
 
 ## Źródła i historia zmian
 
@@ -200,9 +230,10 @@ Log z mojej naprawy – wkrótce
 
 - **PS3 SYSCON UART:** Wyprowadzenia sprzętowe i dokumentacja błędów na PSDevWiki – Syscon Hardware.
 - **SPI Flash:** Dokumentacja flashrom.org (sterownik `linux_spi`).
-- **JTAG:** Dokumentacja OpenOCD (interfejs `sysfsgpio`).
+- **JTAG:** Dokumentacja OpenOCD (sterownik `linuxgpiod`).
 - **I²C:** Dokumentacja pakietu i2c-tools (`i2cdetect`, `i2cdump`).
 
 ### Historia zmian strony
 
+- **2026-12-15:** Aktualizacja: JTAG na sterowniku `linuxgpiod` (nowy plik `jtag.cfg`, TDO na GPIO 25), nowa sekcja „Jak pracuję”, więcej typowych problemów, opis możliwości stanowiska zamiast wykonanych napraw.
 - **2026-12-15:** Pierwsza publikacja opisu stanowiska warsztatowego na bazie Raspberry Pi 3 B+ (UART PL011, SPI0 z pełnym pinoutem SOIC-8, OpenOCD JTAG, I²C).
