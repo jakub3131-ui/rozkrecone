@@ -7,9 +7,16 @@ import { ALLOW_INDEXING, SITE_URL } from './site.config.ts';
 
 const GUIDES_DIR = 'src/content/docs/poradniki';
 
+/** Czy plik ma `draft: true` we frontmatterze. @param {string} file */
+function isDraft(file) {
+	const frontmatter = readFileSync(file, 'utf8').match(/^---\r?\n([\s\S]*?)\r?\n---/)?.[1] ?? '';
+	return /^draft:\s*true\s*$/m.test(frontmatter);
+}
+
 /**
  * Buduje grupy menu bocznego – jedna grupa na urządzenie (podkatalog
- * `poradniki/`). Katalogi bez żadnego pliku .md/.mdx są pomijane, więc
+ * `poradniki/`). Szkice (`draft: true`) i katalogi bez opublikowanego pliku
+ * .md/.mdx są pomijane, więc
  * puste kategorie nie powstają. Etykieta grupy pochodzi z pola `device`
  * pierwszego poradnika w katalogu (zapasowo: nazwa katalogu).
  */
@@ -26,6 +33,7 @@ function deviceGroups() {
 			const files = readdirSync(path, { recursive: true })
 				.map(String)
 				.filter((f) => /\.mdx?$/.test(f))
+				.filter((f) => !isDraft(join(path, f)))
 				.sort();
 			if (files.length === 0) return null;
 			const match = readFileSync(join(path, files[0]), 'utf8').match(/^device:\s*["']?(.+?)["']?\s*$/m);

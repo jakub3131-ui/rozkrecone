@@ -40,7 +40,7 @@ site.config.ts                 # adres strony i przełącznik indeksowania
 ```
 
 Menu boczne tworzy się samo: każdy podkatalog `poradniki/` z co najmniej jednym plikiem
-`.md`/`.mdx` staje się grupą (etykieta = pole `device` poradnika). Pusty katalog nie tworzy grupy.
+`.md`/`.mdx` staje się grupą (etykieta = pole `device` poradnika). Pusty katalog ani katalog z samymi szkicami (`draft: true`) nie tworzy grupy.
 
 ## Jak dodać poradnik
 
@@ -86,7 +86,8 @@ Zdjęcia z telefonu zawierają metadane EXIF, często z **lokalizacją GPS** mie
 **Co robi build:** zdjęcia wstawione z `src/` przechodzą przez optymalizację obrazów Astro (sharp),
 która domyślnie nie zachowuje metadanych – sprawdzone: zdjęcie z GPS w źródle trafia do `dist/` jako
 WebP bez EXIF i XMP, a oryginał nie jest kopiowany. **Nie dotyczy to** plików z `public/`
-(kopiowanych bez zmian) – i w żadnym wypadku nie chroni zdjęć źródłowych zapisanych w repozytorium.
+(kopiowanych bez zmian) ani zdjęć użytych tylko w szkicach (`draft: true`) – te trafiają do `dist/`
+jako oryginały, razem z metadanymi. Build nie chroni też zdjęć źródłowych zapisanych w repozytorium.
 
 Dlatego przed commitem czyść zdjęcia źródłowe:
 

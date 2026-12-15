@@ -214,12 +214,11 @@ Przykład pojawi się po pierwszej naprawie z użyciem tego interfejsu.
 
 | Objaw | Przyczyna | Co zrobić |
 | --- | --- | --- |
-| `flashrom` wywala `No EEPROM/flash device found` | Wiszące piny /WP (pin 3) lub /HOLD (pin 7), krzywo zapięty klips SOIC-8 albo mostek PCH trzyma szynę SPI. | W podstawce ZIF podciągnij piny 3 i 7 przez rezystor do VCC, popraw klips, zejdź z taktowaniem (`spispeed=500`), a jak nie ruszy — wylutuj kość. |
+| `flashrom` wywala `No EEPROM/flash device found` albo odczyt to same zera | Zamienione MOSI i MISO (najczęstsze), słaby styk klipsa SOIC-8, wiszące /WP (pin 3) i /HOLD (pin 7) w podstawce ZIF albo mostek PCH trzymający szynę SPI. | Sprawdź piny 19 i 21, popraw klips, w podstawce ZIF podciągnij piny 3 i 7 przez rezystor do VCC, zejdź z taktowaniem (`spispeed=500`), a jak nie ruszy — wylutuj kość. |
 | Inne sumy MD5/SHA256 przy dwóch kolejnych zrzutach SPI | Za długie przewody, zakłócenia na liniach lub za szybki zegar SPI. | Skróć przewody DuPont do max. 10–15 cm, skręć masę z SCLK i obniż `spispeed`. |
 | Krzaki na UART albo brak odpowiedzi z PS3 SYSCON | Aktywna konsola szeregowa Linuxa, zamienione TX z RX albo niezwarte DIAG do GND (na płytach Mullion). | Sprawdź brak `console=serial0` w `cmdline.txt`, zamień TX/RX miejscami i upewnij się, że lecisz po `/dev/ttyAMA0`. Na płytach Mullion zewrzyj DIAG do GND. |
 | OpenOCD zwraca `all zeroes` / `all ones` na łańcuchu JTAG | Brak 3,3 V na mikrokontrolerze, brak masy albo pomylone linie TCK/TMS/TDI/TDO. | Sprawdź multimetrem 3,3 V na VDD celu względem masy RPi i numery GPIO w `jtag.cfg`. |
 | Brak `/dev/i2c-1` mimo wpisu w `config.txt` | Niezaładowany moduł `i2c-dev`. | Odpal `sudo raspi-config nonint do_i2c 0` albo dopisz `i2c-dev` do `/etc/modules`. |
-| `flashrom` nie widzi kości albo odczyt to same zera | Zamienione MOSI i MISO (najczęstszy błąd). | Sprawdź piny 19 i 21. |
 | Dwa narzędzia używają tego samego GPIO | Konflikt przypisania pinów. | Przypisz jedno z nich na inny pin; zwalniaj piny po użyciu (`pinctrl`). |
 | Brak pakietu `pigpio` w systemie | Debian Trixie nie ma tego pakietu. | Skompiluj ze źródeł: [github.com/joan2937/pigpio](https://github.com/joan2937/pigpio). |
 | Windows nie widzi udziału Samby | Wyłączone odnajdowanie sieci. | Włącz odnajdowanie sieci albo połącz się po adresie IP. |

@@ -10,6 +10,7 @@ tags:
   - steam-deck
   - ssd
   - m2-2230
+draft: true
 ---
 
 <!--

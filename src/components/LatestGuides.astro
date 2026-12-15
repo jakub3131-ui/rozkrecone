@@ -13,7 +13,9 @@ const guides = (await getGuides()).slice(0, limit);
 
 {
 	guides.length === 0 ? (
-		<p>Pierwsze poradniki już wkrótce.</p>
+		<p>
+			Pierwszy poradnik już wkrótce – na razie zajrzyj do <a href="/warsztat/">opisu mojego warsztatu</a>.
+		</p>
 	) : (
 		<ul class="latest-guides not-content">
 			{guides.map((g) => (
