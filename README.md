@@ -35,6 +35,7 @@ src/
 │   ├── Landing.astro          # sekcje strony głównej: poradniki i kafelki
 │   └── LatestGuides.astro     # karty poradników sortowane po dacie
 ├── styles/custom.css          # motyw: kolory, typografia, karty, animacje
+├── markdown/accessible-tables.mjs  # tabele przewijane w bok, dostępne z klawiatury
 ├── pages/robots.txt.ts        # generuje robots.txt
 ├── lib/                       # funkcje pomocnicze i lista wymaganych pól
 ├── content.config.ts          # schemat frontmattera (rozszerzenie schematu Starlight)
@@ -72,6 +73,8 @@ Menu boczne tworzy się samo: każdy podkatalog `poradniki/` z co najmniej jedny
 3. Zachowaj sekcje szablonu: *W skrócie*, *Dla kogo / kiedy to ma sens*, *Narzędzia i części*,
    *Zanim zaczniesz*, *Krok po kroku*, *Test po naprawie*, *Typowe problemy*,
    *Źródła i dalsza lektura*, *Historia zmian*.
+   Tabele pisz zwykłym Markdownem. Na wąskim ekranie same przewijają się w bok, także z klawiatury,
+   a ich nazwa dla czytników ekranu pochodzi z najbliższego nagłówka powyżej.
 4. Ramki z zastrzeżeniem **nie dopisuj** – wstawia się automatycznie na każdej stronie w `poradniki/` i `warsztat/`.
 5. Zdjęcia wrzuć do `src/assets/poradniki/<urządzenie>/<nazwa-poradnika>/` i wstaw ścieżką względną:
 

@@ -1,9 +1,11 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
+import { satteri } from '@astrojs/markdown-satteri';
 import starlight from '@astrojs/starlight';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ALLOW_INDEXING, SITE_URL } from './site.config.ts';
+import { accessibleTables } from './src/markdown/accessible-tables.mjs';
 
 const GUIDES_DIR = 'src/content/docs/poradniki';
 
@@ -50,6 +52,9 @@ function deviceGroups() {
 export default defineConfig({
 	site: SITE_URL,
 	output: 'static',
+	markdown: {
+		processor: satteri({ hastPlugins: [accessibleTables] }),
+	},
 	integrations: [
 		starlight({
 			title: 'Rozkręcone',

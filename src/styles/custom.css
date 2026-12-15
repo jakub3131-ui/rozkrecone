@@ -131,9 +131,28 @@ starlight-theme-select label {
 	box-shadow: var(--rk-shadow);
 }
 
-.sl-markdown-content table:not(:where(.not-content *)) {
+/* Kontener z `src/markdown/accessible-tables.mjs`: to on się przewija, nie sama tabela. */
+.sl-markdown-content .table-scroll {
+	overflow-x: auto;
+	border-radius: 0.375rem;
+}
+
+.sl-markdown-content .table-scroll:focus-visible {
+	outline: 2px solid var(--sl-color-text-accent);
+	outline-offset: 4px;
+}
+
+.sl-markdown-content .table-scroll > table {
+	display: table;
+	overflow: visible;
 	font-size: var(--sl-text-sm);
 	line-height: 1.55;
+}
+
+@media print {
+	.sl-markdown-content .table-scroll {
+		overflow: visible;
+	}
 }
 
 /* ---------- Strona główna ---------- */
