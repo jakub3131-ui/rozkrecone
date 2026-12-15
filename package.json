@@ -9,7 +9,10 @@
     "preview": "astro preview",
     "astro": "astro",
     "strip-exif": "node scripts/strip-exif.mjs",
-    "deploy": "npm run build && wrangler deploy"
+    "deploy": "npm run build && wrangler deploy",
+    "check-exif": "node scripts/check-exif.mjs",
+    "prebuild": "npm run check-exif",
+    "prepare": "git config core.hooksPath .githooks || exit 0"
   },
   "dependencies": {
     "@astrojs/starlight": "^0.43.3",
@@ -17,6 +20,7 @@
     "sharp": "^0.35.3"
   },
   "devDependencies": {
+    "exif-reader": "^2.0.3",
     "wrangler": "^4.173.1"
   }
 }

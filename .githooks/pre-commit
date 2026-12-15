@@ -1,0 +1,8 @@
+#!/bin/sh
+# Nie wpuszcza do commita zdjęć z metadanymi (GPS, EXIF, XMP, IPTC).
+# Włączane przez: git config core.hooksPath .githooks (robi to `npm install`).
+if ! command -v node >/dev/null 2>&1; then
+	echo "pre-commit: nie znaleziono node, nie można sprawdzić metadanych zdjęć." >&2
+	exit 1
+fi
+exec node scripts/check-exif.mjs --staged

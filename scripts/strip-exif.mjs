@@ -2,8 +2,9 @@
 /**
  * Usuwa metadane (EXIF, w tym GPS, oraz XMP/IPTC) ze zdjęć źródłowych w `src/` i `public/`.
  *
- *   npm run strip-exif            – czyści zdjęcia
- *   npm run strip-exif -- --check – tylko sprawdza; kod wyjścia 1, jeśli coś zawiera metadane
+ *   npm run strip-exif
+ *
+ * Samo sprawdzenie, bez zmian w plikach: npm run check-exif.
  *
  * Jeśli w systemie jest `exiftool`, używa go (bezstratnie, bez ponownej kompresji,
  * zachowuje profil ICC). Zdjęcia z obrotem zapisanym w EXIF (Orientation ≠ 1) oraz
@@ -11,27 +12,10 @@
  * zgodnie z orientacją i zapisuje plik ponownie w wysokiej jakości, bez metadanych.
  */
 import { execFileSync } from 'node:child_process';
-import { readdir, rename, rm } from 'node:fs/promises';
-import { extname, join, relative } from 'node:path';
+import { rename, rm } from 'node:fs/promises';
+import { extname, relative } from 'node:path';
 import sharp from 'sharp';
-
-const ROOTS = ['src', 'public'];
-const EXTENSIONS = new Set(['.jpg', '.jpeg', '.png', '.webp', '.avif', '.tif', '.tiff']);
-const checkOnly = process.argv.includes('--check');
-
-async function* walk(dir) {
-	let entries;
-	try {
-		entries = await readdir(dir, { withFileTypes: true });
-	} catch {
-		return;
-	}
-	for (const entry of entries) {
-		const path = join(dir, entry.name);
-		if (entry.isDirectory()) yield* walk(path);
-		else if (EXTENSIONS.has(extname(entry.name).toLowerCase())) yield path;
-	}
-}
+import { isImage, ROOTS, walk } from './images.mjs';
 
 function hasExiftool() {
 	try {
@@ -66,7 +50,7 @@ async function stripWithSharp(file) {
 }
 
 const files = [];
-for (const root of ROOTS) for await (const f of walk(root)) files.push(f);
+for (const root of ROOTS) for await (const f of walk(root)) if (isImage(f)) files.push(f);
 
 const dirty = [];
 for (const f of files) {
@@ -80,13 +64,6 @@ for (const f of files) {
 if (dirty.length === 0) {
 	console.log(`✓ Sprawdzono ${files.length} zdjęć – żadne nie zawiera metadanych.`);
 	process.exit(0);
-}
-
-if (checkOnly) {
-	console.error(`✗ Metadane znalezione w ${dirty.length} z ${files.length} zdjęć:`);
-	for (const f of dirty) console.error(`  - ${relative('.', f)}`);
-	console.error('Uruchom: npm run strip-exif');
-	process.exit(1);
 }
 
 const useExiftool = hasExiftool();

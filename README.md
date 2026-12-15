@@ -36,6 +36,8 @@ src/
 ├── content.config.ts          # schemat frontmattera (rozszerzenie schematu Starlight)
 └── routeData.ts               # sprawdza, czy każdy poradnik ma komplet pól
 scripts/strip-exif.mjs         # czyszczenie metadanych ze zdjęć
+scripts/check-exif.mjs         # sprawdzanie metadanych (prebuild i pre-commit)
+.githooks/pre-commit           # hook gita uruchamiający check-exif
 site.config.ts                 # adres strony i przełącznik indeksowania
 ```
 
@@ -92,9 +94,27 @@ jako oryginały, razem z metadanymi. Build nie chroni też zdjęć źródłowych
 Dlatego przed commitem czyść zdjęcia źródłowe:
 
 ```sh
-npm run strip-exif             # usuwa EXIF/XMP/IPTC ze zdjęć w src/ i public/
-npm run strip-exif -- --check  # tylko sprawdza; kod wyjścia 1, jeśli coś ma metadane
+npm run strip-exif   # usuwa EXIF/XMP/IPTC ze zdjęć w src/ i public/
+npm run check-exif   # tylko sprawdza, niczego nie zmienia
 ```
+
+### Automatyczne zabezpieczenie
+
+To samo sprawdzenie (`scripts/check-exif.mjs`) działa w dwóch miejscach:
+
+- **Przed każdym buildem** (`prebuild`), także na Cloudflare – zdjęcie z metadanymi w `src/` lub
+  `public/` przerywa build.
+- **Przed każdym commitem** (hook `.githooks/pre-commit`) – sprawdza zdjęcia w wersji dodanej do
+  commita. Po `npm run strip-exif` trzeba więc ponownie zrobić `git add`.
+
+Błąd podaje nazwę pliku i znalezione dane. Dozwolona jest tylko orientacja zdjęcia i techniczne pola
+zapisywane razem z nią (rozdzielczość, przestrzeń barw, wymiary). Zdjęcia HEIC z iPhone'a są
+odrzucane – przekonwertuj je na JPG.
+
+Hook włącza się sam przy `npm install`. Ręcznie: `git config core.hooksPath .githooks`.
+`git commit --no-verify` go pomija, ale wtedy zdjęcie z GPS trafia do historii repo – nie rób tego.
+
+### Jak działa `strip-exif`
 
 - Obsługiwane formaty: JPG, PNG, WebP, AVIF, TIFF.
 - Jeśli zainstalowany jest [exiftool](https://exiftool.org) (`brew install exiftool`), skrypt używa go
