@@ -7,6 +7,14 @@ export function isGuide(id: string): boolean {
 	return id.startsWith(`${GUIDES_DIR}/`);
 }
 
+/** Katalogi, na których stronach pojawia się ramka z zastrzeżeniem. */
+const DISCLAIMER_DIRS = [GUIDES_DIR, 'warsztat'];
+
+/** Czy na stronie o danym id pokazać zastrzeżenie (`warsztat/index.md` ma id `warsztat`). */
+export function needsDisclaimer(id: string): boolean {
+	return DISCLAIMER_DIRS.some((dir) => id === dir || id.startsWith(`${dir}/`));
+}
+
 /** Wszystkie poradniki (bez szkiców w buildzie produkcyjnym), od najnowszego. */
 export async function getGuides(): Promise<CollectionEntry<'docs'>[]> {
 	const entries = await getCollection(

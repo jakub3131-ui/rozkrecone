@@ -27,7 +27,7 @@ src/
 │   └── informacje.md          # zastrzeżenia, prywatność, linki afiliacyjne
 ├── assets/poradniki/...       # zdjęcia do poradników (optymalizowane przez Astro)
 ├── components/
-│   ├── MarkdownContent.astro  # nadpisanie Starlight: metryczka + zastrzeżenie na stronach poradników
+│   ├── MarkdownContent.astro  # nadpisanie Starlight: metryczka (poradniki) + zastrzeżenie (poradniki i warsztat)
 │   ├── GuideDisclaimer.astro  # ramka „na własne ryzyko” + informacja o linkach afiliacyjnych
 │   ├── GuideMeta.astro        # urządzenie, trudność, czas, koszt, daty, tagi
 │   └── LatestGuides.astro     # lista poradników sortowana po dacie
@@ -66,7 +66,7 @@ Menu boczne tworzy się samo: każdy podkatalog `poradniki/` z co najmniej jedny
 3. Zachowaj sekcje szablonu: *W skrócie*, *Dla kogo / kiedy to ma sens*, *Narzędzia i części*,
    *Zanim zaczniesz*, *Krok po kroku*, *Test po naprawie*, *Typowe problemy*,
    *Źródła i dalsza lektura*, *Historia zmian*.
-4. Ramki z zastrzeżeniem **nie dopisuj** – wstawia się automatycznie na każdej stronie w `poradniki/`.
+4. Ramki z zastrzeżeniem **nie dopisuj** – wstawia się automatycznie na każdej stronie w `poradniki/` i `warsztat/`.
 5. Zdjęcia wrzuć do `src/assets/poradniki/<urządzenie>/<nazwa-poradnika>/` i wstaw ścieżką względną:
 
    ```md
