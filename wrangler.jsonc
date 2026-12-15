@@ -1,0 +1,10 @@
+{
+	"$schema": "./node_modules/wrangler/config-schema.json",
+	"name": "rozkrecone",
+	"compatibility_date": "2026-12-15",
+	// Tylko pliki statyczne (Workers Static Assets) – bez pola "main", bo nie ma kodu Workera.
+	"assets": {
+		"directory": "./dist",
+		"not_found_handling": "404-page"
+	}
+}

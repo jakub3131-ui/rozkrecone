@@ -5,10 +5,14 @@ node_modules/
 dist/
 .astro/
 
+# pliki robocze wranglera (Cloudflare)
+.wrangler/
+
 # zmienne środowiskowe / sekrety
 .env
 .env.*
 !.env.example
+.dev.vars*
 
 # logi
 npm-debug.log*

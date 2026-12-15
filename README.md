@@ -2,7 +2,7 @@
 
 Polskie poradniki o naprawach i przeróbkach konsol oraz sprzętu.
 Strona statyczna zbudowana na [Astro](https://astro.build) + [Starlight](https://starlight.astro.build) (TypeScript).
-Docelowo hostowana jako statyczne pliki (np. Cloudflare Pages) – bez SSR i bez adaptera.
+Hostowana jako statyczne pliki na Cloudflare Workers – bez SSR i bez adaptera.
 
 ## Uruchomienie
 
@@ -100,10 +100,48 @@ npm run strip-exif -- --check  # tylko sprawdza; kod wyjścia 1, jeśli coś ma 
   z orientacją i zapisuje plik ponownie w wysokiej jakości (JPEG q95) – to minimalnie stratne.
 - Skrypt nadpisuje pliki w miejscu. Pliki bez metadanych pomija.
 
-## Hosting
+## Wdrożenie
 
-`npm run build` tworzy w `dist/` gotową stronę statyczną. Przed wdrożeniem ustaw `site`
-w `astro.config.mjs` (adres strony – potrzebny do mapy strony i linków kanonicznych).
+Strona działa na Cloudflare Workers jako zestaw plików statycznych
+([Workers Static Assets](https://developers.cloudflare.com/workers/static-assets/)).
+Nie ma kodu Workera – konfiguracja w `wrangler.jsonc` wskazuje katalog `dist/`,
+a dla nieistniejących adresów serwowana jest strona `404.html` generowana przez Starlight.
+
+### Automatycznie z GitHuba (zalecane)
+
+Jednorazowa konfiguracja w panelu Cloudflare:
+
+1. **Workers & Pages** → utwórz aplikację, importując repozytorium z GitHuba, i wybierz to repo.
+2. Nazwa Workera: `rozkrecone` (musi być taka sama jak `name` w `wrangler.jsonc`).
+3. Ustawienia builda:
+
+   | Ustawienie | Wartość |
+   | --- | --- |
+   | Gałąź produkcyjna | `main` |
+   | Build command | `npm run build` |
+   | Deploy command | `npx wrangler deploy` |
+   | Root directory | puste (główny katalog repo) |
+
+Od tej pory każdy push na `main` buduje i publikuje stronę. Jako deploy command nie ustawiaj
+`npm run deploy` – strona budowałaby się dwa razy. Kluczy ani tokenów nie trzymaj w repo.
+
+### Ręcznie
+
+```sh
+npx wrangler login               # jednorazowo, logowanie do Cloudflare
+npm run deploy                   # build + publikacja
+```
+
+Sprawdzenie konfiguracji bez publikowania i bez logowania:
+
+```sh
+npm run build && npx wrangler deploy --dry-run
+```
+
+### Adres strony
+
+Gdy znasz docelowy adres, ustaw `site` w `astro.config.mjs` – bez tego nie powstaje
+mapa strony (sitemap) ani linki kanoniczne.
 
 ## Licencje
 
