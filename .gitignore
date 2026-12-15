@@ -26,3 +26,6 @@ pnpm-debug.log*
 # system / edytory
 .DS_Store
 Thumbs.db
+
+# robocze szkice i oryginały zdjęć (gwiazdka obejmuje też nazwę ze spacją na końcu)
+/szkice*/
