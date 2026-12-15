@@ -1,6 +1,6 @@
 ---
 title: "Warsztat: Raspberry Pi 3 B+ jako stacja serwisowa i programator"
-description: "Raspberry Pi 3 B+ jako warsztatowy interfejs UART, SPI, JTAG/SWD i I²C: sprzęt i koszt, schemat połączeń GPIO, konfiguracja i przykłady użycia."
+description: "Raspberry Pi 3 B+ jako warsztatowy interfejs UART, SPI, JTAG i I²C: sprzęt i koszt, schemat połączeń GPIO, konfiguracja i przykłady użycia."
 date: 2026-12-15
 updated: 2026-12-15
 ---
@@ -11,11 +11,11 @@ Piny GPIO w Raspberry Pi nie mają żadnego bufora zabezpieczającego i pracują
 
 ## W skrócie
 
-Raspberry Pi 3 B+ postawione bez monitora (headless — dostęp po SSH i udział sieciowy Samba) robi u mnie na biurku za uniwersalny interfejs sprzętowy. Piny GPIO działają natywnie w logice 3,3 V i obsługują sprzętowe magistrale komunikacyjne, więc jedna płytka zastępuje osobne przejściówki USB-UART, programatory SPI, interfejsy JTAG/SWD i I²C:
+Raspberry Pi 3 B+ postawione bez monitora (headless — dostęp po SSH i udział sieciowy Samba) robi u mnie na biurku za uniwersalny interfejs sprzętowy. Piny GPIO działają natywnie w logice 3,3 V i obsługują sprzętowe magistrale komunikacyjne, więc jedna płytka zastępuje osobne przejściówki USB-UART, programatory SPI, interfejsy JTAG i I²C:
 
 - **UART (`/dev/ttyAMA0`):** komunikacja szeregowa z bootloaderami, mikrokontrolerami i układami zarządzającymi (np. SYSCON w PS3).
 - **SPI (`/dev/spidev0.0`):** odczyt i zapis pamięci Flash (kości BIOS/UEFI, pamięci szeregowe serii 25xx).
-- **JTAG / SWD (`sysfsgpio`):** debugowanie mikrokontrolerów ARM (np. STM32 przez OpenOCD) i wgrywanie wsadów bez osobnego programatora.
+- **JTAG (`sysfsgpio`):** debugowanie mikrokontrolerów ARM (np. STM32 przez OpenOCD) i wgrywanie wsadów bez osobnego programatora.
 - **I²C (`/dev/i2c-1`):** odczyt i zapis pamięci EEPROM 24Cxx oraz sprawdzanie układów na szynie.
 
 ## Do czego jej używam
@@ -24,7 +24,7 @@ Zamiast przepinać kilka różnych programatorów na USB i użerać się ze ster
 
 - **Diagnostyka PS3 (YLOD) po UART:** Podpięcie pod układ SYSCON (płyty Mullion oraz Sherwood) i odczyt wewnętrznego rejestru błędów (`errlog`) oraz czasu pracy (`becount`). Widać od razu, czy problem leży po stronie RSX (3034), czy np. zasilania/kondensatorów (1001/1002), zanim w ogóle ruszy się płytę hot-airem.
 - **Odczyt i zapis kości BIOS/UEFI po SPI:** Zgrywanie wsadów z płyt głównych laptopów czy kart graficznych klipsem SOIC-8 przez `flashrom` — bez wylutowywania kości, o ile układ zasilania płyty na to pozwala.
-- **Debugowanie przez JTAG/SWD (OpenOCD):** Podgląd rejestrów, zatrzymywanie rdzenia i wgrywanie firmware'u do STM32 z poziomu konsoli.
+- **Debugowanie przez JTAG (OpenOCD):** Podgląd rejestrów, zatrzymywanie rdzenia i wgrywanie firmware'u do STM32 z poziomu konsoli.
 - **Odczyt pamięci EEPROM po I²C:** Skanowanie magistrali (`i2cdetect`) i zgrywanie zawartości małych pamięci 24Cxx.
 
 ## Sprzęt i koszt
@@ -38,7 +38,7 @@ Większość drobnicy pewnie masz już w szufladzie. Orientacyjny koszt złożen
 | Karta microSD 16–32 GB (klasa A1) | Raspberry Pi OS Lite + miejsce na zrzuty | ~25–35 zł | |
 | Przewody DuPont (F-F, F-M) | Wpinanie w listwę GPIO (najlepiej krótkie, 10–15 cm) | ~10–15 zł | |
 | Klips pomiarowy SOIC-8 z taśmą | Odczyt kości BIOS/EEPROM w obudowach SOP8/SOIC8 w układzie | ~20–35 zł | |
-| Konwerter poziomów logicznych 3.3 V ↔ 5 V | Do starszych układów pracujących na 5 V | ~8–15 zł | |
+| Konwerter poziomów logicznych 3,3 V ↔ 5 V | Do starszych układów pracujących na 5 V | ~8–15 zł | |
 | Podstawka ZIF SOIC-8 / WSON-8 (opcjonalnie) | Pod wylutowane kości SPI | ~15–30 zł | |
 
 Koszt całości:
@@ -53,9 +53,10 @@ Rozkład pinów jest dobrany tak, żeby magistrale nie wchodziły sobie w drogę
 | Interfejs | Sygnał | Pin fizyczny (Header 40-pin) | Numer BCM | Podłączenie po stronie celu |
 | --- | --- | --- | --- | --- |
 | Wspólny | GND | 6, 9, 14, 20, 25, 30, 34, 39 | GND | Masa płyty głównej (podpinana zawsze jako pierwsza) |
-| Zasilanie | 3.3V | 1 lub 17 | 3V3 | Tylko gdy układ nie ma własnego zasilania (ograniczona wydajność — nie zasilaj z tego całej płyty) |
+| Zasilanie | 3,3 V | 1 lub 17 | 3V3 | Tylko gdy układ nie ma własnego zasilania (ograniczona wydajność — nie zasilaj z tego całej płyty) |
 | UART | TXD | 8 | GPIO 14 | RX urządzenia docelowego (na krzyż) |
 | UART | RXD | 10 | GPIO 15 | TX urządzenia docelowego (na krzyż) |
+| UART (tylko płyty Mullion) | DIAG | 6 (lub inny GND) | GND | DIAG na płycie PS3 zwarte do GND |
 | I²C | SDA | 3 | GPIO 2 | SDA (linia danych, na RPi jest pull-up 1.8 kΩ) |
 | I²C | SCL | 5 | GPIO 3 | SCL (linia zegara, na RPi jest pull-up 1.8 kΩ) |
 | SPI0 (SOIC-8) | CE0 (/CS) | 24 | GPIO 8 | Pin 1 kości SPI 25xx (/CS) |
@@ -65,13 +66,15 @@ Rozkład pinów jest dobrany tak, żeby magistrale nie wchodziły sobie w drogę
 | SPI0 (SOIC-8) | MOSI | 19 | GPIO 10 | Pin 5 kości SPI 25xx (DI / SI) |
 | SPI0 (SOIC-8) | SCLK | 23 | GPIO 11 | Pin 6 kości SPI 25xx (CLK / SCK) |
 | SPI0 (SOIC-8) | /HOLD | — | — | Pin 7 (/HOLD) — na płycie zwykle już podciągnięty. W podstawce ZIF: przez rezystor 4,7–10 kΩ do VCC kości |
-| SPI0 (SOIC-8) | 3.3V (Zasilanie) | 1 lub 17 | 3V3 | Pin 8 (VCC) kości SPI 25xx (tylko gdy kość nie jest zasilana z płyty) |
+| SPI0 (SOIC-8) | 3,3 V (Zasilanie) | 1 lub 17 | 3V3 | Pin 8 (VCC) kości SPI 25xx (tylko gdy kość nie jest zasilana z płyty) |
 | JTAG (OpenOCD) | TCK | 11 | GPIO 17 | TCK (zegar JTAG) |
 | JTAG (OpenOCD) | TMS | 13 | GPIO 27 | TMS (wybór trybu maszyny stanów JTAG) |
 | JTAG (OpenOCD) | TDI | 15 | GPIO 22 | TDI (wejście danych) |
 | JTAG (OpenOCD) | TDO | 16 | GPIO 23 | TDO (wyjście danych) |
 
 (Uwaga przy SPI SOIC-8: jeśli kość siedzi w podstawce ZIF, nie zostawiaj pinów 3 (/WP) i 7 (/HOLD) wiszących. Podciągnij je przez rezystor do VCC, bo inaczej `flashrom` może nie wykryć kości).
+
+**Kości SPI 1,8 V:** schemat powyżej dotyczy kości zasilanych napięciem 3,3 V. Przed podłączeniem sprawdź napięcie w karcie katalogowej po oznaczeniu kości — do kości 1,8 V potrzebny jest adapter 1,8 V (zobacz [Bezpieczeństwo sprzętu](#bezpieczeństwo-sprzętu)).
 
 ## Konfiguracja systemu
 
@@ -175,9 +178,10 @@ Log z mojej naprawy – wkrótce
 ## Bezpieczeństwo sprzętu
 
 - **Tylko 3,3 V:** Piny GPIO w RPi nie tolerują 5 V. Podanie 5 V na RXD, MISO czy TDO upali kontroler GPIO w SoC. Przy układach 5 V obowiązkowo dajesz konwerter poziomów logicznych.
+- **Uwaga na kości SPI 1,8 V:** Nie każda kość BIOS/UEFI pracuje na 3,3 V — są też wersje 1,8 V i podanie na nie 3,3 V może je uszkodzić. Przed podłączeniem odczytaj oznaczenie z obudowy kości i sprawdź napięcie w jej karcie katalogowej. Do kości 1,8 V potrzebny jest adapter 1,8 V, który obniża zarówno zasilanie, jak i poziomy linii sygnałowych.
 - **Masa (GND) zawsze pierwsza:** Najpierw spinasz masę Malinki z masą badanej płyty, dopiero potem linie sygnałowe.
-- **Zero dublowania zasilania 3,3 V:** Jeśli płyta ma podpięty własny zasilacz (np. tryb Standby w konsoli albo napięcie czuwania na płycie laptopa), nie podpinasz pinu 3.3V (Pin 1) z Malinki, żeby nie zwierać dwóch różnych stabilizatorów.
-- **Ograniczona wydajność linii 3,3 V:** Pin 3.3V nadaje się do zasilenia samej wylutowanej kości pamięci, nie całej płyty. Przy klipsie SOIC-8 na wlutowanej kości BIOS napięcie z RPi często zasila przy okazji mostek PCH/EC — jeśli napięcie przysiada i `flashrom` nie widzi kości, trzeba ją wylutować do podstawki ZIF.
+- **Zero dublowania zasilania 3,3 V:** Jeśli płyta ma podpięty własny zasilacz (np. tryb Standby w konsoli albo napięcie czuwania na płycie laptopa), nie podpinasz żadnego z pinów 3,3 V (piny 1 i 17) z Malinki, żeby nie zwierać dwóch różnych stabilizatorów.
+- **Ograniczona wydajność linii 3,3 V:** Pin 3,3 V nadaje się do zasilenia samej wylutowanej kości pamięci, nie całej płyty. Przy klipsie SOIC-8 na wlutowanej kości BIOS napięcie z RPi często zasila przy okazji mostek PCH/EC — jeśli napięcie przysiada i `flashrom` nie widzi kości, trzeba ją wylutować do podstawki ZIF.
 - **Nie przepinaj kabli pod napięciem:** Przed zmianą przewodów SPI/JTAG odłącz zasilanie celu.
 
 ## Typowe problemy
@@ -186,7 +190,7 @@ Log z mojej naprawy – wkrótce
 | --- | --- | --- |
 | `flashrom` wywala `No EEPROM/flash device found` | Wiszące piny /WP (pin 3) lub /HOLD (pin 7), krzywo zapięty klips SOIC-8 albo mostek PCH trzyma szynę SPI. | W podstawce ZIF podciągnij piny 3 i 7 przez rezystor do VCC, popraw klips, zejdź z taktowaniem (`spispeed=500`), a jak nie ruszy — wylutuj kość. |
 | Inne sumy MD5/SHA256 przy dwóch kolejnych zrzutach SPI | Za długie przewody, zakłócenia na liniach lub za szybki zegar SPI. | Skróć przewody DuPont do max. 10–15 cm, skręć masę z SCLK i obniż `spispeed`. |
-| Krzaki na UART albo brak odpowiedzi z PS3 SYSCON | Aktywna konsola szeregowa Linuxa, zamienione TX z RX albo niezwarte DIAG do GND (na płytach Mullion). | Sprawdź brak `console=serial0` w `cmdline.txt`, zamień TX/RX miejscami i upewnij się, że lecisz po `/dev/ttyAMA0`. |
+| Krzaki na UART albo brak odpowiedzi z PS3 SYSCON | Aktywna konsola szeregowa Linuxa, zamienione TX z RX albo niezwarte DIAG do GND (na płytach Mullion). | Sprawdź brak `console=serial0` w `cmdline.txt`, zamień TX/RX miejscami i upewnij się, że lecisz po `/dev/ttyAMA0`. Na płytach Mullion zewrzyj DIAG do GND. |
 | OpenOCD zwraca `all zeroes` / `all ones` na łańcuchu JTAG | Brak 3,3 V na mikrokontrolerze, brak masy albo pomylone linie TCK/TMS/TDI/TDO. | Sprawdź multimetrem 3,3 V na VDD celu względem masy RPi i kolejność pinów w `sysfsgpio_jtag_nums`. |
 | Brak `/dev/i2c-1` mimo wpisu w `config.txt` | Niezaładowany moduł `i2c-dev`. | Odpal `sudo raspi-config nonint do_i2c 0` albo dopisz `i2c-dev` do `/etc/modules`. |
 
@@ -196,9 +200,9 @@ Log z mojej naprawy – wkrótce
 
 - **PS3 SYSCON UART:** Wyprowadzenia sprzętowe i dokumentacja błędów na PSDevWiki – Syscon Hardware.
 - **SPI Flash:** Dokumentacja flashrom.org (sterownik `linux_spi`).
-- **JTAG / SWD:** Dokumentacja OpenOCD (interfejs `sysfsgpio`).
+- **JTAG:** Dokumentacja OpenOCD (interfejs `sysfsgpio`).
 - **I²C:** Dokumentacja pakietu i2c-tools (`i2cdetect`, `i2cdump`).
 
 ### Historia zmian strony
 
-- **2026-12-15:** Pierwsza publikacja opisu stanowiska warsztatowego na bazie Raspberry Pi 3 B+ (UART PL011, SPI0 z pełnym pinoutem SOIC-8, OpenOCD JTAG/SWD, I²C).
+- **2026-12-15:** Pierwsza publikacja opisu stanowiska warsztatowego na bazie Raspberry Pi 3 B+ (UART PL011, SPI0 z pełnym pinoutem SOIC-8, OpenOCD JTAG, I²C).
