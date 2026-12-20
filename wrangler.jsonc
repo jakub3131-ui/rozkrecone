@@ -2,12 +2,22 @@
 	"$schema": "./node_modules/wrangler/config-schema.json",
 	"name": "rozkrecone",
 	"compatibility_date": "2026-12-15",
-	// Strona dostępna pod adresem *.workers.dev, bez publicznych adresów podglądów.
+	// Mały Worker przed plikami statycznymi: przekierowuje www i *.workers.dev na rozkrecone.pl.
+	"main": "worker/index.js",
+	// Adres *.workers.dev zostaje włączony, żeby stare linki trafiały na przekierowanie.
+	// Bez publicznych adresów podglądów.
 	"workers_dev": true,
 	"preview_urls": false,
-	// Tylko pliki statyczne (Workers Static Assets) – bez pola "main", bo nie ma kodu Workera.
+	// Własna domena: Cloudflare sam tworzy rekordy DNS i certyfikaty (strefa musi być aktywna na koncie).
+	"routes": [
+		{ "pattern": "rozkrecone.pl", "custom_domain": true },
+		{ "pattern": "www.rozkrecone.pl", "custom_domain": true }
+	],
 	"assets": {
 		"directory": "./dist",
-		"not_found_handling": "404-page"
+		"binding": "ASSETS",
+		"not_found_handling": "404-page",
+		// Worker uruchamia się przy każdym żądaniu, także do istniejących plików – inaczej nie przekierowałby workers.dev.
+		"run_worker_first": true
 	}
 }

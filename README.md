@@ -45,7 +45,8 @@ src/
 ├── lib/entries.ts             # pobieranie wpisów, kategoria z id, formatowanie dat
 ├── content.config.ts          # schemat frontmattera (rozszerzenie schematu Starlight)
 └── routeData.ts               # sprawdza, czy każdy wpis leży w kategorii i ma komplet pól
-public/_redirects              # przekierowania 301 ze starych adresów
+public/_redirects              # przekierowania 301 ze starych adresów (ścieżki)
+worker/index.js                # przekierowanie www i *.workers.dev na rozkrecone.pl
 public/og.png                  # domyślny obrazek podglądu linku (og:image), 1200×630
 scripts/og-image.mjs           # generuje public/og.png (npm run og-image) – po zmianie nazwy, hasła albo kolorów
 scripts/images.mjs             # wspólne dla strip-exif i check-exif: gdzie są zdjęcia i jak je znaleźć
@@ -168,9 +169,12 @@ Hook włącza się sam przy `npm install`. Ręcznie: `git config core.hooksPath 
 ## Wdrożenie
 
 Strona działa na Cloudflare Workers jako zestaw plików statycznych
-([Workers Static Assets](https://developers.cloudflare.com/workers/static-assets/)).
-Nie ma kodu Workera – konfiguracja w `wrangler.jsonc` wskazuje katalog `dist/`,
+([Workers Static Assets](https://developers.cloudflare.com/workers/static-assets/)) z katalogu `dist/`,
 a dla nieistniejących adresów serwowana jest strona `404.html` generowana przez Starlight.
+Przed plikami działa mały Worker (`worker/index.js`, `run_worker_first` w `wrangler.jsonc`): przekierowuje
+`www.rozkrecone.pl` i `rozkrecone.rozkrecone.workers.dev` na `https://rozkrecone.pl` z zachowaniem ścieżki.
+Przekierowania ze starych adresów z `public/_redirects` działają dalej. Każde żądanie uruchamia Workera,
+więc wlicza się do limitu zapytań Workers.
 
 ### Automatycznie z GitHuba (zalecane)
 
@@ -205,8 +209,13 @@ npm run build && npx wrangler deploy --dry-run
 
 ### Adres strony
 
-Aktualny adres: <https://rozkrecone.rozkrecone.workers.dev>. Po zmianie domeny popraw `SITE_URL`
-w `site.config.ts` – korzystają z niego sitemapa, linki kanoniczne i `robots.txt`.
+Adres: <https://rozkrecone.pl> (domena w Cloudflare, podpięta do Workera jako Custom Domain –
+`routes` w `wrangler.jsonc`). `SITE_URL` w `site.config.ts` musi się z nim zgadzać – korzystają z niego
+sitemapa, linki kanoniczne, `og:image` i `robots.txt`. Przy zmianie domeny popraw też listę adresów
+w `worker/index.js`.
+
+Poczta: `kontakt@rozkrecone.pl` przekierowuje Cloudflare Email Routing (panel Cloudflare, nie repo).
+Adres docelowy jest ustawiony tylko w panelu i nie trafia do repo.
 
 ### Start strony: włączenie indeksowania
 

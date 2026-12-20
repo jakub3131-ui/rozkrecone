@@ -1,5 +1,5 @@
 /** Adres strony (bez ukośnika na końcu). Używany w sitemapie, linkach kanonicznych i robots.txt. */
-export const SITE_URL = 'https://rozkrecone.rozkrecone.workers.dev';
+export const SITE_URL = 'https://rozkrecone.pl';
 
 /**
  * Czy wyszukiwarki mogą indeksować stronę. Jedyny przełącznik – steruje wszystkim:
