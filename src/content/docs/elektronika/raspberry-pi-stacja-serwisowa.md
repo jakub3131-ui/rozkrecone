@@ -3,6 +3,9 @@ title: "Warsztat: Raspberry Pi 3 B+ jako stacja serwisowa i programator"
 description: "Raspberry Pi 3 B+ jako warsztatowy interfejs UART, SPI, JTAG i I²C: sprzęt i koszt, schemat połączeń GPIO, konfiguracja i przykłady użycia."
 date: 2026-12-15
 updated: 2026-12-15
+tags: [raspberry-pi, warsztat, uart, spi, jtag, i2c]
+status: w toku
+format: opis
 ---
 
 :::caution[Uwaga (ryzyko sprzętowe)]

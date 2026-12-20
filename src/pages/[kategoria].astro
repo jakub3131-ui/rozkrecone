@@ -1,0 +1,27 @@
+---
+/**
+ * Strona kategorii (np. /naprawy/): wszystkie wpisy z kategorii od najnowszego.
+ * Powstaje tylko dla kategorii, która ma co najmniej jeden opublikowany wpis.
+ */
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import LatestEntries from '../components/LatestEntries.astro';
+import { CATEGORIES, CATEGORY_LABELS, type Category } from '../lib/entry-fields';
+import { getEntries } from '../lib/entries';
+
+export async function getStaticPaths() {
+	const paths = [];
+	for (const kategoria of CATEGORIES) {
+		if ((await getEntries(kategoria)).length > 0) paths.push({ params: { kategoria } });
+	}
+	return paths;
+}
+
+const category = Astro.params.kategoria as Category;
+const label = CATEGORY_LABELS[category];
+---
+
+<StarlightPage frontmatter={{ title: label, description: `Wszystkie wpisy z kategorii ${label}, od najnowszego.` }}>
+	<div class="not-content">
+		<LatestEntries category={category} />
+	</div>
+</StarlightPage>

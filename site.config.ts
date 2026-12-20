@@ -12,6 +12,6 @@ export const ALLOW_INDEXING: boolean = false;
 
 /**
  * Czy na stronie są linki afiliacyjne. Przy `true` ramka z zastrzeżeniem
- * (poradniki i warsztat) informuje, że linki do części mogą być afiliacyjne.
+ * (wpisy z Napraw) informuje, że linki do części mogą być afiliacyjne.
  */
 export const HAS_AFFILIATE_LINKS: boolean = false;

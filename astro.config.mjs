@@ -5,51 +5,46 @@ import starlight from '@astrojs/starlight';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ALLOW_INDEXING, SITE_URL } from './site.config.ts';
+import { CATEGORIES, CATEGORY_LABELS } from './src/lib/entry-fields.ts';
 import { accessibleTables } from './src/markdown/accessible-tables.mjs';
 
-const GUIDES_DIR = 'src/content/docs/poradniki';
+const DOCS_DIR = 'src/content/docs';
 
-/** Stałe nazwy grup w menu dla katalogów, które zbierają różne urządzenia. */
-const GROUP_LABELS = new Map([['laptopy', 'Laptopy']]);
-
-/** Czy plik ma `draft: true` we frontmatterze. @param {string} file */
-function isDraft(file) {
-	const frontmatter = readFileSync(file, 'utf8').match(/^---\r?\n([\s\S]*?)\r?\n---/)?.[1] ?? '';
-	return /^draft:\s*true\s*$/m.test(frontmatter);
+/** Frontmatter pliku jako tekst. @param {string} file */
+function frontmatter(file) {
+	return readFileSync(file, 'utf8').match(/^---\r?\n([\s\S]*?)\r?\n---/)?.[1] ?? '';
 }
 
 /**
- * Buduje grupy menu bocznego – jedna grupa na urządzenie (podkatalog
- * `poradniki/`). Szkice (`draft: true`) i katalogi bez opublikowanego pliku
- * .md/.mdx są pomijane, więc
- * puste kategorie nie powstają. Etykieta grupy pochodzi z `GROUP_LABELS`,
- * a jeśli jej tam nie ma – z pola `device` pierwszego poradnika w katalogu
- * (zapasowo: nazwa katalogu).
+ * Buduje grupy menu bocznego – jedna grupa na kategorię, wpisy od najnowszego
+ * (po polu `date`). Szkice (`draft: true`) są pomijane, a kategoria bez
+ * opublikowanego wpisu nie tworzy grupy. Na początku grupy jest link do strony
+ * kategorii z pełną listą.
  */
-function deviceGroups() {
-	let dirs;
-	try {
-		dirs = readdirSync(GUIDES_DIR, { withFileTypes: true }).filter((d) => d.isDirectory());
-	} catch {
-		return [];
-	}
-	return dirs
-		.map((dir) => {
-			const path = join(GUIDES_DIR, dir.name);
-			const files = readdirSync(path, { recursive: true })
-				.map(String)
-				.filter((f) => /\.mdx?$/.test(f))
-				.filter((f) => !isDraft(join(path, f)))
-				.sort();
-			if (files.length === 0) return null;
-			const match = readFileSync(join(path, files[0]), 'utf8').match(/^device:\s*["']?(.+?)["']?\s*$/m);
-			return {
-				label: GROUP_LABELS.get(dir.name) ?? match?.[1] ?? dir.name,
-				items: [{ autogenerate: { directory: `poradniki/${dir.name}` } }],
-			};
-		})
-		.filter((g) => g !== null)
-		.sort((a, b) => a.label.localeCompare(b.label, 'pl'));
+function categoryGroups() {
+	return CATEGORIES.map((dir) => {
+		let files;
+		try {
+			files = readdirSync(join(DOCS_DIR, dir)).filter((f) => /\.mdx?$/.test(f));
+		} catch {
+			return null;
+		}
+		if (files.some((f) => /^index\.mdx?$/.test(f))) {
+			throw new Error(
+				`${DOCS_DIR}/${dir}/ nie może mieć pliku index – listę wpisów kategorii generuje src/pages/[kategoria].astro.`,
+			);
+		}
+		const entries = files
+			.map((f) => ({ slug: `${dir}/${f.replace(/\.mdx?$/, '')}`, fm: frontmatter(join(DOCS_DIR, dir, f)) }))
+			.filter(({ fm }) => !/^draft:\s*true\s*$/m.test(fm))
+			.map(({ slug, fm }) => ({ slug, date: fm.match(/^date:\s*["']?([\d-]+)/m)?.[1] ?? '' }))
+			.sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug));
+		if (entries.length === 0) return null;
+		return {
+			label: CATEGORY_LABELS[dir],
+			items: [{ label: 'Wszystkie wpisy', link: `/${dir}/` }, ...entries.map(({ slug }) => ({ slug }))],
+		};
+	}).filter((g) => g !== null);
 }
 
 // https://astro.build/config
@@ -85,8 +80,7 @@ export default defineConfig({
 			},
 			customCss: ['./src/styles/custom.css'],
 			sidebar: [
-				...deviceGroups(),
-				{ label: 'Warsztat', items: [{ autogenerate: { directory: 'warsztat' } }] },
+				...categoryGroups(),
 				{ label: 'O mnie', slug: 'o-mnie' },
 				{ label: 'Informacje', slug: 'informacje' },
 			],

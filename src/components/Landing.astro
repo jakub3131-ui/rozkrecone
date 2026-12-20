@@ -1,13 +1,13 @@
 ---
 /** Sekcje strony głównej pod hero: najnowsze poradniki i trzy kafelki. */
 import { Icon } from '@astrojs/starlight/components';
-import LatestGuides from './LatestGuides.astro';
+import LatestEntries from './LatestEntries.astro';
 
 const tiles = [
 	{
 		icon: 'setting',
 		title: 'Warsztat',
-		href: '/warsztat/',
+		href: '/elektronika/raspberry-pi-stacja-serwisowa/',
 		text: 'Raspberry Pi 3 B+ jako stacja serwisowa: UART, SPI, JTAG i I²C, schemat połączeń i konfiguracja.',
 	},
 	{
@@ -28,7 +28,7 @@ const tiles = [
 <div class="landing not-content">
 	<section aria-labelledby="najnowsze-poradniki">
 		<h2 id="najnowsze-poradniki" class="rk-reveal">Najnowsze poradniki</h2>
-		<LatestGuides limit={6} />
+		<LatestEntries limit={6} />
 	</section>
 
 	<section aria-labelledby="zajrzyj-dalej">

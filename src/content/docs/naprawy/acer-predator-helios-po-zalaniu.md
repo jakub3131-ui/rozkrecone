@@ -8,6 +8,8 @@ difficulty: trudny
 time: 2–3 dni
 cost: 200 zł za laptop i kilka zł za części
 tags: [laptop, acer, zalanie, zasilanie, mosfet, hot-air]
+status: zakończony
+format: opis
 ---
 
 Tego Predatora kupiłem za 200 zł na giełdzie na Świebodzkim. Był zalany brązową, lepką cieczą i w ogóle się nie włączał. Naprawa zajęła mi dwa podejścia – i jeden błędny trop, który też tu opisuję, bo wiele mnie nauczył.
@@ -74,11 +76,11 @@ Laptop był zalany brązową, lepką cieczą i w ogóle się nie włączał. Po 
 - Wylutowałem UQ2, oczyściłem okolicę i wlutowałem ten sam układ z powrotem, bez wcześniejszych pomiarów.
 - Po tym laptop zaczął się włączać, ale pojawił się nowy objaw: wyłączanie pod dużym obciążeniem (etap 1).
 
-![Zbliżenie płyty: puste pady po układzie UQ2 z zaznaczonym wypalonym padem, obok leży wylutowany układ](../../../../assets/poradniki/laptopy/acer-predator-helios-po-zalaniu/uq2-wylutowany.jpg)
+![Zbliżenie płyty: puste pady po układzie UQ2 z zaznaczonym wypalonym padem, obok leży wylutowany układ](../../../assets/naprawy/acer-predator-helios-po-zalaniu/uq2-wylutowany.jpg)
 
 _UQ2 po wylutowaniu. Środkowy pad w górnym rzędzie jest wypalony._
 
-![Zbliżenie płyty: układ UQ2 wlutowany z powrotem obok zworki PJH1](../../../../assets/poradniki/laptopy/acer-predator-helios-po-zalaniu/uq2-po-wlutowaniu.jpg)
+![Zbliżenie płyty: układ UQ2 wlutowany z powrotem obok zworki PJH1](../../../assets/naprawy/acer-predator-helios-po-zalaniu/uq2-po-wlutowaniu.jpg)
 
 _Ten sam układ UQ2 wlutowany z powrotem. Po lewej zworka PJH1._
 
@@ -90,11 +92,11 @@ Przed lutowaniem zmierz rezystancję do masy na liniach `+1.05VALW`, `+1.05V_VCC
 
 Płytę czyściłem alkoholem izopropylowym (IPA) i KT5, ze szczególną uwagą na okolice UQ2 i miejsca z osadem.
 
-![Spód płyty przed czyszczeniem: brązowy osad wokół elementów przy złączu i przy układzie UQ2](../../../../assets/poradniki/laptopy/acer-predator-helios-po-zalaniu/plyta-przed-czyszczeniem.jpg)
+![Spód płyty przed czyszczeniem: brązowy osad wokół elementów przy złączu i przy układzie UQ2](../../../assets/naprawy/acer-predator-helios-po-zalaniu/plyta-przed-czyszczeniem.jpg)
 
 _Przed czyszczeniem: osad wokół elementów i przy układzie UQ2._
 
-![Ten sam fragment płyty po czyszczeniu, z wylutowanym układem UQ2](../../../../assets/poradniki/laptopy/acer-predator-helios-po-zalaniu/plyta-po-czyszczeniu.jpg)
+![Ten sam fragment płyty po czyszczeniu, z wylutowanym układem UQ2](../../../assets/naprawy/acer-predator-helios-po-zalaniu/plyta-po-czyszczeniu.jpg)
 
 _Ten sam fragment po czyszczeniu, z wylutowanym UQ2._
 
@@ -146,7 +148,7 @@ Wszystkie pomiary rezystancji robiłem bez zasilacza i bez baterii.
 5. Test termiczny: na zasilaczu, bez obciążenia, oba tranzystory, PQB11 i PQB12, bardzo mocno się grzały. Taki test rób najwyżej przez kilka sekund: przebity tranzystor wejściowy nie odcina już zasilania od płyty, a drugi tranzystor szybko się przegrzewa.
 6. Po wylutowaniu PQB11: na pustych padach płyty pomiary były prawidłowe, a zwarcie zostało w wylutowanym tranzystorze.
 
-![Fragment płyty z zaznaczonymi tranzystorami PQB11 i PQB12, obok kondensator PCZ65](../../../../assets/poradniki/laptopy/acer-predator-helios-po-zalaniu/pqb11-na-plycie.jpg)
+![Fragment płyty z zaznaczonymi tranzystorami PQB11 i PQB12, obok kondensator PCZ65](../../../assets/naprawy/acer-predator-helios-po-zalaniu/pqb11-na-plycie.jpg)
 
 _PQB11 (Niko-Sem PK5N2EA) przed wylutowaniem, obok PQB12._
 
@@ -183,7 +185,7 @@ W trybie diody, bez schematu:
 2. Bramka ↔ dren, bramka ↔ źródło, dren → źródło (czerwona na drenie): wszędzie OL.
 3. Jeśli dren–źródło nagle pokaże niską wartość, ładunek z sondy otworzył tranzystor. Zewrzyj na chwilę pęsetą bramkę ze źródłem i zmierz ponownie.
 
-![Płyta MacBooka z zaznaczonymi tranzystorami 4C06N, 4C10N i 4951NF](../../../../assets/poradniki/laptopy/acer-predator-helios-po-zalaniu/plyta-dawcy-tranzystory.jpg)
+![Płyta MacBooka z zaznaczonymi tranzystorami 4C06N, 4C10N i 4951NF](../../../assets/naprawy/acer-predator-helios-po-zalaniu/plyta-dawcy-tranzystory.jpg)
 
 _Płyta dawcy: wybrany 4C06N oraz pozostałe tranzystory z tabeli._
 

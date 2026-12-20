@@ -1,24 +1,37 @@
 import { defineRouteMiddleware } from '@astrojs/starlight/route-data';
-import { REQUIRED_GUIDE_FIELDS } from './lib/guide-fields';
-import { isGuide } from './lib/guides';
+import { CATEGORIES, REQUIRED_ENTRY_FIELDS, REQUIRED_REPAIR_FIELDS } from './lib/entry-fields';
+import { categoryOf } from './lib/entries';
+
+/** Czy pole frontmattera jest puste (brak, pusty tekst albo pusta lista). */
+function isEmpty(value: unknown): boolean {
+	return value === undefined || value === '' || (Array.isArray(value) && value.length === 0);
+}
 
 /**
- * Pilnuje, żeby każdy poradnik (strona w `poradniki/`) miał komplet pól
- * frontmattera. Brak pola = błąd builda z nazwą pliku.
+ * Pilnuje struktury archiwum (zakaz `index.md` w folderze kategorii sprawdza `astro.config.mjs`). Build kończy się błędem z nazwą pliku, gdy:
+ * - strona leży w folderze, który nie jest kategorią (dozwolone: naprawy, elektronika, studia, kod),
+ * - wpisowi brakuje wspólnych pól albo – w Naprawach – pól naprawy.
  */
 export const onRequest = defineRouteMiddleware((context) => {
 	const route = context.locals.starlightRoute;
-	if (!isGuide(route.id)) return;
+	const file = route.entry.filePath ?? route.id;
+	const id = route.id;
+
+	const category = categoryOf(id);
+	if (!category) {
+		if (id.includes('/')) {
+			throw new Error(
+				`„${file}” leży poza folderami kategorii. Wpisy muszą być w jednym z folderów: ${CATEGORIES.join(', ')}.`,
+			);
+		}
+		return; // strona główna, „O mnie”, „Informacje”
+	}
 
 	const data = route.entry.data as Record<string, unknown>;
-	const missing = REQUIRED_GUIDE_FIELDS.filter((key) => {
-		const value = data[key];
-		return value === undefined || value === '' || (Array.isArray(value) && value.length === 0);
-	});
+	const required = category === 'naprawy' ? [...REQUIRED_ENTRY_FIELDS, ...REQUIRED_REPAIR_FIELDS] : REQUIRED_ENTRY_FIELDS;
+	const missing = required.filter((key) => isEmpty(data[key]));
 
 	if (missing.length > 0) {
-		throw new Error(
-			`Poradnik „${route.entry.filePath ?? route.id}” nie ma wymaganych pól frontmattera: ${missing.join(', ')}.`,
-		);
+		throw new Error(`Wpis „${file}” nie ma wymaganych pól frontmattera: ${missing.join(', ')}.`);
 	}
 });

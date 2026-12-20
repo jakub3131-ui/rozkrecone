@@ -1,19 +1,20 @@
 ---
 /**
  * Nadpisanie komponentu Starlight `MarkdownContent`.
- * Przed treścią dokleja metryczkę (tylko `poradniki/`) oraz ramkę
- * z zastrzeżeniem (`poradniki/` i `warsztat/`) – nie trzeba nic kopiować do plików .md.
+ * Przed treścią wpisu dokleja metryczkę (każdy wpis archiwum) oraz ramkę
+ * z zastrzeżeniem (tylko Naprawy) – nie trzeba nic kopiować do plików .md.
  */
 import Default from '@astrojs/starlight/components/MarkdownContent.astro';
-import GuideDisclaimer from './GuideDisclaimer.astro';
-import GuideMeta from './GuideMeta.astro';
-import { isGuide, needsDisclaimer } from '../lib/guides';
+import EntryMeta from './EntryMeta.astro';
+import RepairDisclaimer from './RepairDisclaimer.astro';
+import { categoryOf } from '../lib/entries';
 
 const route = Astro.locals.starlightRoute;
+const category = categoryOf(route.id);
 ---
 
 <Default>
-	{isGuide(route.id) && <GuideMeta data={route.entry.data} />}
-	{needsDisclaimer(route.id) && <GuideDisclaimer />}
+	{category && <EntryMeta data={route.entry.data} category={category} />}
+	{category === 'naprawy' && <RepairDisclaimer />}
 	<slot />
 </Default>

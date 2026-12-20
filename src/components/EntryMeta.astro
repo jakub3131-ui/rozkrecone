@@ -1,25 +1,34 @@
 ---
-/** Metryczka poradnika: urządzenie, trudność, czas, koszt, daty. Dane z frontmattera. */
+/**
+ * Metryczka wpisu: kategoria, status, forma, daty i tagi, a we wpisach z Napraw
+ * także urządzenie, trudność, czas i koszt. Dane z frontmattera.
+ */
 import type { CollectionEntry } from 'astro:content';
-import { formatDate } from '../lib/guides';
+import { CATEGORY_LABELS, type Category } from '../lib/entry-fields';
+import { formatDate } from '../lib/entries';
 
 interface Props {
 	data: CollectionEntry<'docs'>['data'];
+	category: Category;
 }
 
-const { data } = Astro.props;
+const { data, category } = Astro.props;
+const isRepair = category === 'naprawy';
 
 const rows = [
-	['Urządzenie', data.device],
-	['Trudność', data.difficulty],
-	['Czas', data.time],
-	['Koszt', data.cost],
-	['Opublikowano', data.date && formatDate(data.date)],
+	['Kategoria', CATEGORY_LABELS[category]],
+	['Status', data.status],
+	['Forma', data.format],
+	['Urządzenie', isRepair && data.device],
+	['Trudność', isRepair && data.difficulty],
+	['Czas', isRepair && data.time],
+	['Koszt', isRepair && data.cost],
+	['Data', data.date && formatDate(data.date)],
 	['Zaktualizowano', data.updated && formatDate(data.updated)],
 ].filter((row): row is [string, string] => Boolean(row[1]));
 ---
 
-<dl class="guide-meta not-content">
+<dl class="entry-meta not-content">
 	{
 		rows.map(([label, value]) => (
 			<div>
@@ -31,31 +40,31 @@ const rows = [
 </dl>
 {
 	data.tags && data.tags.length > 0 && (
-		<ul class="guide-tags not-content" aria-label="Tagi">
+		<ul class="entry-tags not-content" aria-label="Tagi">
 			{data.tags.map((tag) => <li>#{tag}</li>)}
 		</ul>
 	)
 }
 
 <style>
-	.guide-meta {
+	.entry-meta {
 		display: grid;
 		grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
 		gap: 0.75rem 1.5rem;
 		margin: 0;
 	}
-	.guide-meta dt {
+	.entry-meta dt {
 		font-size: var(--sl-text-xs);
 		color: var(--sl-color-gray-3);
 		text-transform: uppercase;
 		letter-spacing: 0.04em;
 	}
-	.guide-meta dd {
+	.entry-meta dd {
 		margin: 0;
 		font-weight: 600;
 		color: var(--sl-color-white);
 	}
-	.guide-tags {
+	.entry-tags {
 		display: flex;
 		flex-wrap: wrap;
 		gap: 0.5rem;

@@ -1,16 +1,16 @@
 ---
-/** Ramka z zastrzeżeniem wyświetlana automatycznie na stronach z `poradniki/` i `warsztat/`. */
+/** Ramka z zastrzeżeniem wyświetlana automatycznie na wpisach z Napraw (`naprawy/`). */
 import { HAS_AFFILIATE_LINKS } from '../../site.config';
 ---
 
-<aside class="guide-disclaimer not-content" aria-label="Zastrzeżenie">
-	<p class="guide-disclaimer__main">
+<aside class="repair-disclaimer not-content" aria-label="Zastrzeżenie">
+	<p class="repair-disclaimer__main">
 		<strong>Przeróbki wykonujesz na własne ryzyko.</strong>{' '}
 		Otwarcie urządzenia może oznaczać utratę gwarancji.
 	</p>
 	{
 		HAS_AFFILIATE_LINKS && (
-			<p class="guide-disclaimer__note">
+			<p class="repair-disclaimer__note">
 				Linki do części mogą być linkami afiliacyjnymi – <a href="/informacje/#linki-do-części-i-wsparcie">więcej informacji</a>.
 			</p>
 		)
@@ -18,7 +18,7 @@ import { HAS_AFFILIATE_LINKS } from '../../site.config';
 </aside>
 
 <style>
-	.guide-disclaimer {
+	.repair-disclaimer {
 		margin-block: 1rem 2rem;
 		padding: 1.125rem 1.375rem;
 		border: 1px solid var(--sl-color-orange);
@@ -27,15 +27,15 @@ import { HAS_AFFILIATE_LINKS } from '../../site.config';
 		background-color: var(--sl-color-orange-low);
 		color: var(--sl-color-white);
 	}
-	.guide-disclaimer p {
+	.repair-disclaimer p {
 		margin: 0;
 	}
-	.guide-disclaimer__note {
+	.repair-disclaimer__note {
 		margin-top: 0.375rem !important;
 		font-size: var(--sl-text-xs);
 		color: var(--sl-color-gray-2);
 	}
-	.guide-disclaimer__note a {
+	.repair-disclaimer__note a {
 		color: inherit;
 	}
 </style>

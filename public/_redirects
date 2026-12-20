@@ -1,0 +1,6 @@
+# Przekierowania 301 ze starych adresów (Cloudflare Workers Static Assets).
+# Stare poradniki → archiwum
+/poradniki/laptopy/acer-predator-helios-po-zalaniu/ /naprawy/acer-predator-helios-po-zalaniu/ 301
+/poradniki/laptopy/acer-predator-helios-po-zalaniu /naprawy/acer-predator-helios-po-zalaniu/ 301
+/warsztat/ /elektronika/raspberry-pi-stacja-serwisowa/ 301
+/warsztat /elektronika/raspberry-pi-stacja-serwisowa/ 301
