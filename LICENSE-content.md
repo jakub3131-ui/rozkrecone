@@ -5,7 +5,7 @@ Copyright © 2026 Jakub. Wszelkie prawa zastrzeżone.
 ## Czego dotyczy
 
 - tekstów w katalogu `src/content/`,
-- zdjęć i grafik używanych w poradnikach, w szczególności w katalogu `src/assets/`.
+- zdjęć i grafik używanych we wpisach, w szczególności w katalogu `src/assets/`.
 
 Te materiały **nie są** objęte licencją MIT z pliku [LICENSE](LICENSE), która dotyczy wyłącznie kodu.
 
@@ -17,7 +17,7 @@ ich opracowań (np. tłumaczeń).
 
 ## Co wolno
 
-- linkować do strony i poszczególnych poradników,
+- linkować do strony i poszczególnych wpisów,
 - przytaczać krótkie cytaty ze wskazaniem źródła (nazwa „Rozkręcone” i link do cytowanej strony).
 
 Niniejszy dokument nie ogranicza dozwolonego użytku wynikającego z przepisów prawa.
