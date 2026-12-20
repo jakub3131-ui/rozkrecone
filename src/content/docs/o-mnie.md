@@ -12,7 +12,7 @@ Rozkręcone to moje archiwum: zapisuję tu, co robię i co już zrobiłem. Wpisy
 - **[Naprawy](/naprawy/)** – konsole i laptopy, od czyszczenia po płytę główną, razem z pomiarami i błędnymi tropami.
 - **[Elektronika](/elektronika/)** – moje stanowisko warsztatowe oraz praca z pamięciami i układami przez UART, SPI, JTAG i I²C.
 - **Studia** – to, czym zajmuję się na Elektronice i Fotonice.
-- **Kod** – skrypty i narzędzia, które piszę, łącznie z tą stroną.
+- **[Kod](/kod/)** – skrypty i narzędzia, które piszę, łącznie z tą stroną.
 
 Jedne wpisy to krótkie notatki, inne dłuższe opisy. Przy każdym widać, czy sprawa jest zakończona, czy wciąż w toku. Zapisuję też rzeczy niedokończone i to, co nie wyszło, bo na błędach uczę się najwięcej. Opisuję tylko to, co sam zrobiłem.
 
