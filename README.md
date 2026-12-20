@@ -24,8 +24,8 @@ src/
 │   ├── index.mdx              # strona główna z listą najnowszych wpisów
 │   ├── naprawy/<wpis>.md      # wpisy archiwum – po jednym folderze na kategorię
 │   ├── elektronika/<wpis>.md
-│   ├── studia/<wpis>.md
-│   ├── kod/<wpis>.md
+│   ├── studia/<wpis>.md       # (folder powstaje przy pierwszym wpisie)
+│   ├── kod/<wpis>.md          # (folder powstaje przy pierwszym wpisie)
 │   ├── o-mnie.md
 │   └── informacje.md          # zastrzeżenia, prywatność, linki afiliacyjne
 ├── assets/<kategoria>/<wpis>/ # zdjęcia do wpisów (optymalizowane przez Astro)
@@ -46,6 +46,7 @@ src/
 ├── content.config.ts          # schemat frontmattera (rozszerzenie schematu Starlight)
 └── routeData.ts               # sprawdza, czy każdy wpis leży w kategorii i ma komplet pól
 public/_redirects              # przekierowania 301 ze starych adresów
+scripts/images.mjs             # wspólne dla strip-exif i check-exif: gdzie są zdjęcia i jak je znaleźć
 scripts/strip-exif.mjs         # czyszczenie metadanych ze zdjęć
 scripts/check-exif.mjs         # sprawdzanie metadanych (prebuild i pre-commit)
 .githooks/pre-commit           # hook gita uruchamiający check-exif
