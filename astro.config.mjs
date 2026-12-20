@@ -10,6 +10,9 @@ import { accessibleTables } from './src/markdown/accessible-tables.mjs';
 
 const DOCS_DIR = 'src/content/docs';
 
+/** Tekst alternatywny obrazka public/og.png – zmień razem z hasłem w scripts/og-image.mjs. */
+const OG_IMAGE_ALT = 'Rozkręcone – archiwum napraw, elektroniki, studiów i kodu';
+
 /** Frontmatter pliku jako tekst. @param {string} file */
 function frontmatter(file) {
 	return readFileSync(file, 'utf8').match(/^---\r?\n([\s\S]*?)\r?\n---/)?.[1] ?? '';
@@ -69,10 +72,19 @@ export default defineConfig({
 			locales: {
 				root: { label: 'Polski', lang: 'pl' },
 			},
-			// Blokada indeksowania do czasu startu – przełącznik w site.config.ts.
-			head: ALLOW_INDEXING
-				? []
-				: [{ tag: 'meta', attrs: { name: 'robots', content: 'noindex, nofollow' } }],
+			head: [
+				// Domyślny obrazek podglądu linku dla wszystkich stron (generuje: npm run og-image).
+				{ tag: 'meta', attrs: { property: 'og:image', content: `${SITE_URL}/og.png` } },
+				{ tag: 'meta', attrs: { property: 'og:image:width', content: '1200' } },
+				{ tag: 'meta', attrs: { property: 'og:image:height', content: '630' } },
+				{ tag: 'meta', attrs: { property: 'og:image:alt', content: OG_IMAGE_ALT } },
+				{ tag: 'meta', attrs: { name: 'twitter:image', content: `${SITE_URL}/og.png` } },
+				{ tag: 'meta', attrs: { name: 'twitter:image:alt', content: OG_IMAGE_ALT } },
+				// Blokada indeksowania do czasu startu – przełącznik w site.config.ts.
+				...(ALLOW_INDEXING
+					? []
+					: [/** @type {const} */ ({ tag: 'meta', attrs: { name: 'robots', content: 'noindex, nofollow' } })]),
+			],
 			routeMiddleware: './src/routeData.ts',
 			components: {
 				Hero: './src/components/Hero.astro',

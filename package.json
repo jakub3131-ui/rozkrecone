@@ -11,6 +11,7 @@
     "strip-exif": "node scripts/strip-exif.mjs",
     "deploy": "npm run build && wrangler deploy",
     "check-exif": "node scripts/check-exif.mjs",
+    "og-image": "node scripts/og-image.mjs",
     "prebuild": "npm run check-exif",
     "prepare": "git config core.hooksPath .githooks || exit 0",
     "check": "astro check"

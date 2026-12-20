@@ -46,6 +46,8 @@ src/
 ├── content.config.ts          # schemat frontmattera (rozszerzenie schematu Starlight)
 └── routeData.ts               # sprawdza, czy każdy wpis leży w kategorii i ma komplet pól
 public/_redirects              # przekierowania 301 ze starych adresów
+public/og.png                  # domyślny obrazek podglądu linku (og:image), 1200×630
+scripts/og-image.mjs           # generuje public/og.png (npm run og-image) – po zmianie nazwy, hasła albo kolorów
 scripts/images.mjs             # wspólne dla strip-exif i check-exif: gdzie są zdjęcia i jak je znaleźć
 scripts/strip-exif.mjs         # czyszczenie metadanych ze zdjęć
 scripts/check-exif.mjs         # sprawdzanie metadanych (prebuild i pre-commit)
