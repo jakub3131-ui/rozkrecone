@@ -171,6 +171,8 @@ Wymagania według schematu płyty pokrewnej LA-J891P: N-MOSFET, Vds 30 V, Vgs ±
 | 4C10N | onsemi NTMFS4C10N, pojedynczy N-MOSFET 30 V, 46 A | 6,95 mΩ | ±20 V | Tak, ale grzałby się bardziej |
 | 4951NF | onsemi NTMFD4951NF, podwójny N-MOSFET | — | — | Nie: dwa tranzystory w obudowie, inny układ pinów |
 
+Według karty katalogowej NTMFS4C06N ma Rds(on) maksymalnie 4,0 mΩ (typowo 3,2 mΩ) przy Vgs = 10 V, czyli mniej niż wymagane ok. 4,2–5 mΩ. Niższa Rds(on) oznacza mniejsze straty, więc to zapas, a nie niezgodność.
+
 Różnica w obudowie: 4C06N (SO-8FL) ma po jednej stronie 4 osobne nóżki (3× źródło, 1× bramka), a po drugiej 2 szersze wyprowadzenia drenu połączone z dużym padem pod spodem. Oryginał ma po stronie drenu 4 osobne nóżki, ale wszystkie są drenem, więc footprint pasuje.
 
 ### Sprawdzenie tranzystora po wylutowaniu z MacBooka
