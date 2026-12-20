@@ -57,7 +57,7 @@ export default defineConfig({
 	integrations: [
 		starlight({
 			title: 'Rozkręcone',
-			description: 'Polskie poradniki o naprawach i przeróbkach konsol oraz sprzętu.',
+			description: 'Osobiste archiwum: naprawy, elektronika, studia i kod – to, co robię i co już zrobiłem.',
 			social: [
 				{
 					icon: 'github',

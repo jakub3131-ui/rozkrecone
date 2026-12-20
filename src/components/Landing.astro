@@ -1,5 +1,5 @@
 ---
-/** Sekcje strony głównej pod hero: najnowsze poradniki i trzy kafelki. */
+/** Sekcje strony głównej pod hero: najnowsze wpisy ze wszystkich kategorii i trzy kafelki. */
 import { Icon } from '@astrojs/starlight/components';
 import LatestEntries from './LatestEntries.astro';
 
@@ -14,20 +14,20 @@ const tiles = [
 		icon: 'comment',
 		title: 'Dyskusje',
 		href: 'https://github.com/jakub3131-ui/rozkrecone/discussions',
-		text: 'Masz pytanie albo pomysł na poradnik? Napisz w dyskusjach na GitHubie.',
+		text: 'Masz pytanie albo uwagę do któregoś wpisu? Napisz w dyskusjach na GitHubie.',
 	},
 	{
 		icon: 'information',
 		title: 'O mnie',
 		href: '/o-mnie/',
-		text: 'Kim jestem, skąd wzięło się Rozkręcone i czym się zajmuję.',
+		text: 'Kim jestem i co trafia do tego archiwum.',
 	},
 ] as const;
 ---
 
 <div class="landing not-content">
-	<section aria-labelledby="najnowsze-poradniki">
-		<h2 id="najnowsze-poradniki" class="rk-reveal">Najnowsze poradniki</h2>
+	<section aria-labelledby="najnowsze-wpisy">
+		<h2 id="najnowsze-wpisy" class="rk-reveal">Najnowsze wpisy</h2>
 		<LatestEntries limit={6} />
 	</section>
 

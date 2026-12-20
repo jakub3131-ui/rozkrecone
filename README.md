@@ -1,6 +1,6 @@
 # Rozkręcone
 
-Polskie poradniki o naprawach i przeróbkach konsol oraz sprzętu.
+Osobiste archiwum: naprawy, elektronika, studia i kod – to, co robię i co już zrobiłem.
 Strona statyczna zbudowana na [Astro](https://astro.build) + [Starlight](https://starlight.astro.build) (TypeScript).
 Hostowana jako statyczne pliki na Cloudflare Workers – bez SSR i bez adaptera.
 
@@ -12,6 +12,7 @@ Wymagany Node.js (zalecana aktualna wersja LTS) i npm.
 npm install        # instalacja zależności
 npm run dev        # serwer deweloperski: http://localhost:4321
 npm run build      # statyczny build do katalogu dist/
+npm run check      # sprawdzenie typów (astro check)
 npm run preview    # podgląd zbudowanej strony: http://localhost:4321
 ```
 
@@ -20,35 +21,41 @@ npm run preview    # podgląd zbudowanej strony: http://localhost:4321
 ```
 src/
 ├── content/docs/              # wszystkie strony (Markdown / MDX)
-│   ├── index.mdx              # strona główna z listą najnowszych poradników
-│   ├── poradniki/<urządzenie>/<poradnik>.md
-│   ├── warsztat/
+│   ├── index.mdx              # strona główna z listą najnowszych wpisów
+│   ├── naprawy/<wpis>.md      # wpisy archiwum – po jednym folderze na kategorię
+│   ├── elektronika/<wpis>.md
+│   ├── studia/<wpis>.md
+│   ├── kod/<wpis>.md
 │   ├── o-mnie.md
 │   └── informacje.md          # zastrzeżenia, prywatność, linki afiliacyjne
-├── assets/poradniki/...       # zdjęcia do poradników (optymalizowane przez Astro)
+├── assets/<kategoria>/<wpis>/ # zdjęcia do wpisów (optymalizowane przez Astro)
 ├── components/
-│   ├── MarkdownContent.astro  # nadpisanie Starlight: metryczka (poradniki) + zastrzeżenie (poradniki i warsztat)
-│   ├── GuideDisclaimer.astro  # ramka „na własne ryzyko” + opcjonalna informacja o linkach afiliacyjnych
-│   ├── GuideMeta.astro        # urządzenie, trudność, czas, koszt, daty, tagi
+│   ├── MarkdownContent.astro  # nadpisanie Starlight: metryczka (każdy wpis) + zastrzeżenie (tylko Naprawy)
+│   ├── RepairDisclaimer.astro # ramka „na własne ryzyko” + opcjonalna informacja o linkach afiliacyjnych
+│   ├── EntryMeta.astro        # kategoria, status, forma, daty, tagi; w Naprawach też urządzenie, trudność, czas, koszt
 │   ├── Hero.astro             # nadpisanie Starlight: hero strony głównej
 │   ├── CircuitPattern.astro   # tło hero: ścieżki płytki drukowanej (SVG liczone przy buildzie)
-│   ├── Landing.astro          # sekcje strony głównej: poradniki i kafelki
-│   └── LatestGuides.astro     # karty poradników sortowane po dacie
+│   ├── Landing.astro          # sekcje strony głównej: najnowsze wpisy i kafelki
+│   └── LatestEntries.astro    # karty wpisów od najnowszego (wszystkie albo z jednej kategorii)
 ├── styles/custom.css          # motyw: kolory, typografia, karty, animacje
 ├── markdown/accessible-tables.mjs  # tabele przewijane w bok, dostępne z klawiatury
+├── pages/[kategoria].astro    # strony kategorii, np. /naprawy/ – lista wpisów od najnowszego
 ├── pages/robots.txt.ts        # generuje robots.txt
-├── lib/                       # funkcje pomocnicze i lista wymaganych pól
+├── lib/entry-fields.ts        # kategorie, statusy, formy, pola wymagane
+├── lib/entries.ts             # pobieranie wpisów, kategoria z id, formatowanie dat
 ├── content.config.ts          # schemat frontmattera (rozszerzenie schematu Starlight)
-└── routeData.ts               # sprawdza, czy każdy poradnik ma komplet pól
+└── routeData.ts               # sprawdza, czy każdy wpis leży w kategorii i ma komplet pól
+public/_redirects              # przekierowania 301 ze starych adresów
 scripts/strip-exif.mjs         # czyszczenie metadanych ze zdjęć
 scripts/check-exif.mjs         # sprawdzanie metadanych (prebuild i pre-commit)
 .githooks/pre-commit           # hook gita uruchamiający check-exif
 site.config.ts                 # adres strony oraz przełączniki: indeksowanie, linki afiliacyjne
 ```
 
-Menu boczne tworzy się samo: każdy podkatalog `poradniki/` z co najmniej jednym plikiem
-`.md`/`.mdx` staje się grupą (etykieta = pole `device` poradnika). Katalogi zbierające różne urządzenia,
-np. `laptopy/`, mają stałą nazwę w `GROUP_LABELS` w `astro.config.mjs`. Pusty katalog ani katalog z samymi szkicami (`draft: true`) nie tworzy grupy.
+Menu boczne tworzy się samo w `astro.config.mjs`: jedna grupa na kategorię, na górze link
+„Wszystkie wpisy” do strony kategorii, pod nim wpisy od najnowszego (po polu `date`). Kategoria
+bez opublikowanego wpisu (pusta albo z samymi szkicami `draft: true`) nie tworzy grupy ani strony kategorii.
+Folder kategorii nie może mieć własnego `index.md` – stronę kategorii generuje `src/pages/[kategoria].astro`.
 
 ## Zasada: co trafia do repo
 
@@ -57,46 +64,60 @@ To repo jest publiczne. Jest w nim **tylko to, co jest lub ma być opublikowane 
 - Szkice, oryginały zdjęć, dokumenty i notatki trzymamy wyłącznie w katalogu `szkice/`.
   Jest on w `.gitignore` i nigdy nie trafia do repo.
 - Nic nie trafia do repo bez przejrzenia i wyraźnej zgody autora strony.
-- `draft: true` ukrywa poradnik tylko na stronie. Jego tekst i zdjęcia w repo nadal widzi każdy.
+- `draft: true` ukrywa wpis tylko na stronie. Jego tekst i zdjęcia w repo nadal widzi każdy.
 
-## Jak dodać poradnik
+## Jak dodać wpis
 
-1. Utwórz plik `src/content/docs/poradniki/<urządzenie>/<nazwa-poradnika>.md`
-   (frontmatter i sekcje – patrz punkty 2 i 3).
-   Nazwy plików i katalogów: małe litery, bez polskich znaków, słowa oddzielone `-`.
-2. Uzupełnij frontmatter – **wszystkie pola są wymagane**, inaczej build się nie uda:
+1. Wybierz kategorię – `naprawy`, `elektronika`, `studia` albo `kod` – i utwórz plik
+   `src/content/docs/<kategoria>/<nazwa-wpisu>.md`. Kategoria wynika z folderu, nie wpisuje się jej do frontmattera.
+   Nazwy plików: małe litery, bez polskich znaków, słowa oddzielone `-`. Wpisy leżą bezpośrednio w folderze
+   kategorii, bez podkatalogów – urządzenie albo temat dopisz w tagach.
+2. Uzupełnij frontmatter. Bez wymaganych pól build się nie uda.
+
+   Każdy wpis:
 
    ```yaml
    ---
-   title: Tytuł poradnika
-   description: Jedno–dwa zdania opisu (trafia też do wyników wyszukiwania).
-   date: 2026-12-15          # data publikacji
+   title: Tytuł wpisu
+   description: Jedno–dwa zdania opisu, do 160 znaków (trafia też do wyników wyszukiwania).
+   date: 2026-12-15          # data wpisu
    updated: 2026-12-20       # opcjonalnie: data ostatniej aktualizacji (nie wcześniejsza niż date)
-   device: Steam Deck        # nazwa urządzenia – zwykle też etykieta grupy w menu
-   difficulty: średni        # łatwy | średni | trudny
-   time: 30–45 min
-   cost: ok. 200 zł
-   tags: [steam-deck, ssd]
+   status: w toku            # w toku | zakończony
+   format: notatka           # notatka (kilka akapitów) | opis (dłuższy, z sekcjami)
+   tags: [raspberry-pi, uart]
    ---
    ```
 
-3. Zachowaj sekcje szablonu: *W skrócie*, *Dla kogo / kiedy to ma sens*, *Narzędzia i części*,
-   *Zanim zaczniesz*, *Krok po kroku*, *Test po naprawie*, *Typowe problemy*,
-   *Źródła i dalsza lektura*, *Historia zmian*.
-   Tabele pisz zwykłym Markdownem. Na wąskim ekranie same przewijają się w bok, także z klawiatury,
-   a ich nazwa dla czytników ekranu pochodzi z najbliższego nagłówka powyżej.
-4. Ramki z zastrzeżeniem **nie dopisuj** – wstawia się automatycznie na każdej stronie w `poradniki/` i `warsztat/`.
-5. Zdjęcia wrzuć do `src/assets/poradniki/<urządzenie>/<nazwa-poradnika>/` i wstaw ścieżką względną:
+   W `naprawy/` dodatkowo:
 
-   ```md
-   ![Opis zdjęcia](../../../../assets/poradniki/steam-deck/wymiana-ssd-2230/krok-1.jpg)
+   ```yaml
+   device: Steam Deck        # wymagane
+   difficulty: średni        # wymagane: łatwy | średni | trudny
+   time: 30–45 min           # opcjonalne
+   cost: ok. 200 zł          # opcjonalne
    ```
 
-   Astro przy buildzie zmniejsza je i konwertuje do WebP. Nie wrzucaj zdjęć poradników do `public/` –
-   stamtąd pliki trafiają na stronę bez żadnej obróbki.
-6. Uruchom `npm run strip-exif`, potem `npm run build`.
+   W innych kategoriach tych pól nie dodawaj – nie są wyświetlane.
+3. Notatka nie ma ustalonych sekcji. Dłuższy opis w Naprawach trzyma się szablonu poradnika: *W skrócie*,
+   *Dla kogo / kiedy to ma sens*, *Narzędzia i części*, *Zanim zaczniesz*, *Krok po kroku*, *Test po naprawie*,
+   *Typowe problemy*, *Źródła i dalsza lektura*, *Historia zmian*. W pozostałych kategoriach dłuższy opis
+   nie ma narzuconego szablonu.
+   Tabele pisz zwykłym Markdownem. Na wąskim ekranie same przewijają się w bok, także z klawiatury,
+   a ich nazwa dla czytników ekranu pochodzi z najbliższego nagłówka powyżej.
+4. Ramki z zastrzeżeniem **nie dopisuj** – wstawia się automatycznie na każdym wpisie w `naprawy/`.
+5. Zdjęcia wrzuć do `src/assets/<kategoria>/<nazwa-wpisu>/` i wstaw ścieżką względną:
 
-Poradnik przygotowuj w `szkice/` i przenieś do `src/` dopiero po akceptacji. Jeśli plik w `src/` ma chwilowo
+   ```md
+   ![Opis zdjęcia](../../../assets/naprawy/wymiana-ssd-steam-deck/krok-1.jpg)
+   ```
+
+   Astro przy buildzie zmniejsza je i konwertuje do WebP. Nie wrzucaj zdjęć wpisów do `public/` –
+   stamtąd pliki trafiają na stronę bez żadnej obróbki.
+6. Uruchom `npm run strip-exif`, potem `npm run check` i `npm run build`.
+7. Jeśli zmieniasz adres opublikowanego wpisu (nazwę pliku albo kategorię), dopisz przekierowanie
+   w `public/_redirects` – z ukośnikiem na końcu i bez niego.
+
+Wpis przygotowuj w `szkice/` i przenieś do `src/` dopiero po akceptacji. Jeśli plik w `src/` ma chwilowo
 nie być widoczny na stronie, ustaw `draft: true` – Starlight pominie go w buildzie produkcyjnym.
 
 ## Zdjęcia i metadane EXIF (`strip-exif`)
