@@ -8,7 +8,7 @@ export const SITE_URL = 'https://rozkrecone.pl';
  *   true  – bez tego znacznika, a robots.txt wskazuje sitemapę.
  * robots.txt nigdy nie blokuje crawlerów: muszą wejść na stronę, żeby zobaczyć noindex.
  */
-export const ALLOW_INDEXING: boolean = false;
+export const ALLOW_INDEXING: boolean = true;
 
 /**
  * Czy na stronie są linki afiliacyjne. Przy `true` ramka z zastrzeżeniem
