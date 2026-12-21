@@ -35,6 +35,27 @@ export async function getEntries(category?: Category): Promise<CollectionEntry<'
 	return entries.sort((a, b) => time(b) - time(a));
 }
 
+/**
+ * Wpisy do „Zobacz też”: najpierw te z największą liczbą wspólnych tagów, przy remisie z tej samej
+ * kategorii, potem najnowsze. Do trzech wpisów ze wspólnym tagiem; gdy jest ich mniej niż dwa,
+ * listę do dwóch uzupełniają wpisy bez wspólnych tagów, w tej samej kolejności.
+ */
+export async function getRelatedEntries(id: string): Promise<CollectionEntry<'docs'>[]> {
+	const entries = await getEntries();
+	const tags = new Set(entries.find((e) => e.id === id)?.data.tags);
+	const ranked = entries
+		.filter((e) => e.id !== id)
+		.map((entry) => ({
+			entry,
+			shared: new Set(entry.data.tags?.filter((tag) => tags.has(tag))).size,
+			sameCategory: Number(categoryOf(entry.id) === categoryOf(id)),
+		}))
+		// `getEntries` zwraca wpisy od najnowszego, a sortowanie jest stabilne, więc data rozstrzyga ostatnia.
+		.sort((a, b) => b.shared - a.shared || b.sameCategory - a.sameCategory);
+	const withSharedTag = ranked.filter(({ shared }) => shared > 0).length;
+	return ranked.slice(0, Math.min(3, Math.max(2, withSharedTag))).map(({ entry }) => entry);
+}
+
 const dateFormatter = new Intl.DateTimeFormat('pl-PL', { dateStyle: 'long', timeZone: 'UTC' });
 
 export function formatDate(date: Date): string {

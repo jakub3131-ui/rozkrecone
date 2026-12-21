@@ -5,7 +5,7 @@ date: 2026-12-21
 status: zakończony
 format: opis
 risk: true
-tags: [motocykl, przetwornica, ne555, pcb, eagle, ltspice, pomiary, studia]
+tags: [motocykl, przetwornica, zasilanie, ne555, pcb, eagle, ltspice, pomiary, studia]
 ---
 
 Zrobiłem przetwornicę, która z instalacji motocykla robi 5 V do ładowania telefonu. Zaczęło się jako projekt na Open Labie na Politechnice Wrocławskiej, a skończyło w moim motocyklu, gdzie działa do dziś.

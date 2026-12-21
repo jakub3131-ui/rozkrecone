@@ -1,0 +1,68 @@
+---
+/** „Zobacz też” pod wpisem: wpisy z największą liczbą wspólnych tagów. */
+import { CATEGORY_LABELS } from '../lib/entry-fields';
+import { categoryOf, getRelatedEntries } from '../lib/entries';
+
+interface Props {
+	/** Id bieżącego wpisu, np. `naprawy/acer-predator-helios-po-zalaniu`. */
+	id: string;
+}
+
+const related = await getRelatedEntries(Astro.props.id);
+---
+
+{
+	related.length > 0 && (
+		<section class="related not-content" aria-labelledby="zobacz-tez" data-pagefind-ignore>
+			<h2 id="zobacz-tez">Zobacz też</h2>
+			<ul>
+				{related.map((e) => (
+					<li class="rk-card">
+						<p>{CATEGORY_LABELS[categoryOf(e.id)!]}</p>
+						<h3>
+							<a href={`/${e.id}/`}>{e.data.title}</a>
+						</h3>
+					</li>
+				))}
+			</ul>
+		</section>
+	)
+}
+
+<style>
+	.related {
+		margin-top: 3rem;
+	}
+
+	h2 {
+		margin-bottom: 1rem;
+		font-size: var(--sl-text-h3);
+		color: var(--sl-color-white);
+	}
+
+	ul {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+		gap: 0.75rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.rk-card {
+		gap: 0.25rem;
+		padding: 1rem 1.25rem;
+		border-radius: var(--rk-radius);
+	}
+
+	p {
+		font-size: var(--sl-text-sm);
+		color: var(--sl-color-gray-3);
+	}
+
+	h3 {
+		font-size: 1.0625rem;
+		line-height: 1.35;
+		letter-spacing: -0.01em;
+	}
+</style>

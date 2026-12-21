@@ -2,11 +2,15 @@
 /**
  * Nadpisanie komponentu Starlight `MarkdownContent`.
  * Przed treścią wpisu dokleja metryczkę (każdy wpis archiwum) oraz ramkę
- * z zastrzeżeniem (Naprawy oraz wpisy z `risk: true`) – nie trzeba nic kopiować do plików .md.
+ * z zastrzeżeniem (Naprawy oraz wpisy z `risk: true`).
+ * Pod treścią dodaje ramkę „Masz podobny problem?” (Naprawy i Elektronika)
+ * oraz „Zobacz też” (każdy wpis). Nie trzeba nic kopiować do plików .md.
  */
 import Default from '@astrojs/starlight/components/MarkdownContent.astro';
 import EntryMeta from './EntryMeta.astro';
+import RelatedEntries from './RelatedEntries.astro';
 import RepairDisclaimer from './RepairDisclaimer.astro';
+import RepairHelp from './RepairHelp.astro';
 import { categoryOf } from '../lib/entries';
 
 const route = Astro.locals.starlightRoute;
@@ -17,4 +21,6 @@ const category = categoryOf(route.id);
 	{category && <EntryMeta data={route.entry.data} category={category} />}
 	{(category === 'naprawy' || (category && route.entry.data.risk)) && <RepairDisclaimer />}
 	<slot />
+	{(category === 'naprawy' || category === 'elektronika') && <RepairHelp />}
+	{category && <RelatedEntries id={route.id} />}
 </Default>

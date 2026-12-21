@@ -34,6 +34,8 @@ src/
 ├── components/
 │   ├── MarkdownContent.astro  # nadpisanie Starlight: metryczka (każdy wpis) + zastrzeżenie (Naprawy i wpisy z risk: true)
 │   ├── RepairDisclaimer.astro # ramka „na własne ryzyko” + opcjonalna informacja o linkach afiliacyjnych
+│   ├── RepairHelp.astro       # ramka „Masz podobny problem?” pod wpisami z Napraw i Elektroniki
+│   ├── RelatedEntries.astro   # „Zobacz też” pod każdym wpisem: 2–3 wpisy z najwięcej wspólnymi tagami
 │   ├── EntryMeta.astro        # kategoria, status, forma, daty, tagi; w Naprawach też urządzenie, trudność, czas, koszt
 │   ├── Hero.astro             # nadpisanie Starlight: hero strony głównej
 │   ├── CircuitPattern.astro   # tło hero: ścieżki płytki drukowanej (SVG liczone przy buildzie)
@@ -121,7 +123,7 @@ To repo jest publiczne. Jest w nim **tylko to, co jest lub ma być opublikowane 
    Tabele pisz zwykłym Markdownem. Na wąskim ekranie same przewijają się w bok, także z klawiatury,
    a ich nazwa dla czytników ekranu pochodzi z najbliższego nagłówka powyżej.
    Tagi: małe litery, słowa z `-`, najpierw te już używane w innych wpisach (np. `diagnostyka`, `raspberry-pi`,
-   `claude-code`). Bez nazw własnych skryptów i bez powtarzania nazwy kategorii.
+   `claude-code`). Według wspólnych tagów dobierane jest „Zobacz też”. Bez nazw własnych skryptów i bez powtarzania nazwy kategorii.
 4. Ramki z zastrzeżeniem **nie dopisuj** – wstawia się automatycznie na każdym wpisie w `naprawy/`.
    W innych kategoriach włącza ją `risk: true` we frontmatterze. Dodaj to pole, gdy wpis opisuje podłączenia
    albo przeróbki, które mogą uszkodzić sprzęt. W Naprawach nie jest potrzebne.
