@@ -16,7 +16,7 @@ export function isEntry(id: string): boolean {
 	return categoryOf(id) !== undefined;
 }
 
-/** Czy wpis należy do Napraw (pola poradnikowe i ramka z zastrzeżeniem). */
+/** Czy wpis należy do Napraw (pola poradnikowe i zawsze ramka z zastrzeżeniem). */
 export function isRepair(id: string): boolean {
 	return categoryOf(id) === 'naprawy';
 }

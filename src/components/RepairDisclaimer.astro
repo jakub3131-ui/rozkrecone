@@ -1,12 +1,12 @@
 ---
-/** Ramka z zastrzeżeniem wyświetlana automatycznie na wpisach z Napraw (`naprawy/`). */
+/** Ramka z zastrzeżeniem wyświetlana automatycznie na wpisach z Napraw (`naprawy/`) i na wpisach z `risk: true` w innych kategoriach. */
 import { HAS_AFFILIATE_LINKS } from '../../site.config';
 ---
 
 <aside class="repair-disclaimer not-content" aria-label="Zastrzeżenie">
 	<p class="repair-disclaimer__main">
-		<strong>Przeróbki wykonujesz na własne ryzyko.</strong>{' '}
-		Otwarcie urządzenia może oznaczać utratę gwarancji.
+		<strong>Naprawy, przeróbki i podłączenia wykonujesz na własne ryzyko.</strong>{' '}
+		Możesz uszkodzić sprzęt i stracić gwarancję.
 	</p>
 	{
 		HAS_AFFILIATE_LINKS && (

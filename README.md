@@ -30,7 +30,7 @@ src/
 │   └── informacje.md          # zastrzeżenia, prywatność, linki afiliacyjne
 ├── assets/<kategoria>/<wpis>/ # zdjęcia do wpisów (optymalizowane przez Astro)
 ├── components/
-│   ├── MarkdownContent.astro  # nadpisanie Starlight: metryczka (każdy wpis) + zastrzeżenie (tylko Naprawy)
+│   ├── MarkdownContent.astro  # nadpisanie Starlight: metryczka (każdy wpis) + zastrzeżenie (Naprawy i wpisy z risk: true)
 │   ├── RepairDisclaimer.astro # ramka „na własne ryzyko” + opcjonalna informacja o linkach afiliacyjnych
 │   ├── EntryMeta.astro        # kategoria, status, forma, daty, tagi; w Naprawach też urządzenie, trudność, czas, koszt
 │   ├── Hero.astro             # nadpisanie Starlight: hero strony głównej
@@ -90,6 +90,7 @@ To repo jest publiczne. Jest w nim **tylko to, co jest lub ma być opublikowane 
    status: w toku            # w toku | zakończony
    format: notatka           # notatka (kilka akapitów) | opis (dłuższy, z sekcjami)
    tags: [raspberry-pi, uart]
+   risk: true                # opcjonalnie: ramka z zastrzeżeniem poza Naprawami (ryzykowne podłączenia, przeróbki)
    ---
    ```
 
@@ -110,6 +111,8 @@ To repo jest publiczne. Jest w nim **tylko to, co jest lub ma być opublikowane 
    Tabele pisz zwykłym Markdownem. Na wąskim ekranie same przewijają się w bok, także z klawiatury,
    a ich nazwa dla czytników ekranu pochodzi z najbliższego nagłówka powyżej.
 4. Ramki z zastrzeżeniem **nie dopisuj** – wstawia się automatycznie na każdym wpisie w `naprawy/`.
+   W innych kategoriach włącza ją `risk: true` we frontmatterze. Dodaj to pole, gdy wpis opisuje podłączenia
+   albo przeróbki, które mogą uszkodzić sprzęt. W Naprawach nie jest potrzebne.
 5. Zdjęcia wrzuć do `src/assets/<kategoria>/<nazwa-wpisu>/` i wstaw ścieżką względną:
 
    ```md

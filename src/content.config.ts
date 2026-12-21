@@ -19,6 +19,8 @@ const entryFields = {
 	/** Forma: „notatka” (krótka) albo „opis” (dłuższy). */
 	format: z.enum(FORMATS).optional(),
 	tags: z.array(z.string().min(1)).optional(),
+	/** Ryzykowne podłączenia lub przeróbki: `true` pokazuje ramkę z zastrzeżeniem poza Naprawami (w Naprawach jest zawsze). */
+	risk: z.boolean().optional(),
 	// Pola tylko dla Napraw:
 	device: z.string().min(1).optional(),
 	difficulty: z.enum(DIFFICULTIES).optional(),

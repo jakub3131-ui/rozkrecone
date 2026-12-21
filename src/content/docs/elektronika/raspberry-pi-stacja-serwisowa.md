@@ -6,6 +6,7 @@ updated: 2026-12-15
 tags: [raspberry-pi, warsztat, uart, spi, jtag, i2c]
 status: w toku
 format: opis
+risk: true
 ---
 
 :::caution[Uwaga (ryzyko sprzętowe)]

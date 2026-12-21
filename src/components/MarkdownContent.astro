@@ -2,7 +2,7 @@
 /**
  * Nadpisanie komponentu Starlight `MarkdownContent`.
  * Przed treścią wpisu dokleja metryczkę (każdy wpis archiwum) oraz ramkę
- * z zastrzeżeniem (tylko Naprawy) – nie trzeba nic kopiować do plików .md.
+ * z zastrzeżeniem (Naprawy oraz wpisy z `risk: true`) – nie trzeba nic kopiować do plików .md.
  */
 import Default from '@astrojs/starlight/components/MarkdownContent.astro';
 import EntryMeta from './EntryMeta.astro';
@@ -15,6 +15,6 @@ const category = categoryOf(route.id);
 
 <Default>
 	{category && <EntryMeta data={route.entry.data} category={category} />}
-	{category === 'naprawy' && <RepairDisclaimer />}
+	{(category === 'naprawy' || (category && route.entry.data.risk)) && <RepairDisclaimer />}
 	<slot />
 </Default>
