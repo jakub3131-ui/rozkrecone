@@ -19,3 +19,7 @@ Jedne wpisy to krótkie notatki, inne dłuższe opisy. Przy każdym widać, czy 
 Strona od kuchni: zbudowana w Astro i Starlight, hostowana na Cloudflare. Kod jest otwarty na [GitHubie](https://github.com/jakub3131-ui/rozkrecone).
 
 Masz pytanie albo uwagę do któregoś wpisu? Napisz na [kontakt@rozkrecone.pl](mailto:kontakt@rozkrecone.pl) albo w [dyskusjach](https://github.com/jakub3131-ui/rozkrecone/discussions).
+
+## Naprawy i pomoc
+
+Przyjmuję zlecenia na naprawy laptopów (m.in. po zalaniu i z problemami z zasilaniem), konsol i drobnej elektroniki, a także diagnostykę płyt głównych. Czyszczę też i konserwuję laptopy i konsole: pasty, pady termiczne, wentylatory. Możesz też po prostu napisać z pytaniem, a podpowiem, co sprawdzić. Naprawę wyceniam po diagnozie i zanim ją zacznę, zawsze ustalamy koszt, a sposób przekazania sprzętu dogadujemy indywidualnie. Napisz na [kontakt@rozkrecone.pl](mailto:kontakt@rozkrecone.pl) albo zajrzyj do sekcji [Kontakt](/informacje/#kontakt).
