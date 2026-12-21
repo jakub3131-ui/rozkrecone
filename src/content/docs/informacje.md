@@ -2,7 +2,7 @@
 title: Informacje
 description: Ryzyko i odpowiedzialność, linki do części, prywatność oraz prawa autorskie – zasady korzystania ze strony Rozkręcone.
 date: 2026-12-15
-updated: 2026-12-15
+updated: 2026-12-21
 ---
 
 ## Ryzyko i odpowiedzialność
@@ -31,4 +31,4 @@ Pytania i propozycje tematów zbieram w [dyskusjach na GitHubie](https://github.
 
 ## Kontakt
 
-Adres kontaktowy pojawi się wkrótce. Do tego czasu możesz pisać w [dyskusjach](https://github.com/jakub3131-ui/rozkrecone/discussions).
+Napisz na [kontakt@rozkrecone.pl](mailto:kontakt@rozkrecone.pl). Możesz też pisać w [dyskusjach](https://github.com/jakub3131-ui/rozkrecone/discussions).
