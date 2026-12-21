@@ -54,6 +54,8 @@ function categoryGroups() {
 export default defineConfig({
 	site: SITE_URL,
 	output: 'static',
+	// Zdjęcia we wpisach w kilku szerokościach (srcset), żeby telefon nie pobierał pełnego rozmiaru.
+	image: { layout: 'constrained' },
 	markdown: {
 		processor: satteri({ hastPlugins: [accessibleTables] }),
 	},

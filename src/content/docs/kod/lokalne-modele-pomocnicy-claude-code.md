@@ -6,6 +6,9 @@ updated: 2026-12-21
 tags: [claude-code, ollama, local-llm, local-search, llm]
 status: w toku
 format: opis
+head:
+  - tag: title
+    content: "Lokalne modele z Claude Code: co się opłaca | Rozkręcone"
 ---
 
 ## W skrócie
@@ -33,6 +36,14 @@ Najważniejszy wniosek: lokalny model ma wskazywać, gdzie patrzeć, a nie podaw
 
 _Statystyki `local-llm stats` z 21 grudnia 2026._
 
+| Co | Razem |
+| --- | --- |
+| Wywołania | 50 |
+| Tokeny wejściowe | 599 906 |
+| Tokeny wyjściowe | 45 782 |
+| Czas | 110,6 min |
+| Obrazy przejrzane lokalnie | 7 |
+
 ## Modele i szybkość
 
 Pomiary dla modelu Qwen3.8-27B w dwóch wersjach:
@@ -59,7 +70,7 @@ Dwie pułapki, na które wpadłem:
 | Rozprawa doktorska, 134 strony skanu, po poprawkach | ok. 13 min (wersja MLX), ok. 40 punktów, 3 odrzucone; wszystkie liczby, które przeszły weryfikację, były poprawne; znalazł dane procesowe, których nie było w moich notatkach |
 | `local-search`: „warunki bondingu anodowego” | w ułamku sekundy trafił w stronę 47 rozprawy (450 °C, 1000 V, 2×10⁻³ hPa) i mój rozdział 5 |
 | `local-search` na schemacie MacBooka A1398 | „układ ładowania baterii” trafił w stronę 56, czyli sekcję ładowarki, choć słowo „ładowanie” nie występuje w schemacie |
-| Indeksowanie | praca inżynierska: 255 plików, 3368 fragmentów, 412 s; dwa schematy: 703 fragmenty, 94 s; blog: 32 pliki, 8 s |
+| Indeksowanie | praca inżynierska: 255 plików (indeksowane są tylko teksty, kod, PDF-y i pliki Worda), 3368 fragmentów, 412 s; dwa schematy: 703 fragmenty, 94 s; blog: 32 pliki, 8 s |
 
 Przy literaturze do pracy część winy leżała po stronie przygotowania danych: filtr słów kluczowych uciął ważne strony, a jeden PDF miał uszkodzony tekst.
 

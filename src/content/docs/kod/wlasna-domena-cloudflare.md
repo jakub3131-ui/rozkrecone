@@ -22,7 +22,7 @@ Cel: własny adres rozkrecone.pl, mail kontaktowy w tej domenie, statystyki odwi
 ## 2. Przeniesienie DNS do Cloudflare
 
 1. Dodałem domenę w Cloudflare (plan Free). Cloudflare podał dwa serwery nazw (nameservers).
-2. DNSSEC w Hostido był wyłączony. To ważne, bo włączony DNSSEC przy zmianie serwerów nazw może zablokować domenę.
+2. DNSSEC w Hostido był wyłączony. To ważne, bo włączony DNSSEC przy zmianie serwerów nazw może zablokować domenę. DNSSEC to podpisywanie rekordów DNS, dzięki któremu można sprawdzić, że nikt ich nie podmienił.
 3. W panelu Hostido zmieniłem serwery nazw na te z Cloudflare.
 
 Cloudflare przez chwilę pokazywał „Invalid nameservers” / „checking”. To normalne. Strefa stała się aktywna po kilkunastu minutach, a nie po zapowiadanych nawet 24 h.

@@ -8,9 +8,11 @@ interface Props {
 	limit?: number;
 	/** Tylko wpisy z tej kategorii (domyślnie wszystkie kategorie). */
 	category?: Category;
+	/** Poziom nagłówka z tytułem wpisu, kolejny po nagłówku nad listą (domyślnie h3). */
+	headingLevel?: 'h2' | 'h3';
 }
 
-const { limit, category } = Astro.props;
+const { limit, category, headingLevel: Heading = 'h3' } = Astro.props;
 const entries = (await getEntries(category)).slice(0, limit);
 
 /** Linia nad tytułem: kategoria (na liście wszystkich), forma, status, w Naprawach urządzenie. */
@@ -35,9 +37,9 @@ function metaLine(entry: (typeof entries)[number]): string {
 			{entries.map((e) => (
 				<li class="rk-card rk-reveal">
 					<p class="meta">{metaLine(e)}</p>
-					<h3>
+					<Heading class="title">
 						<a href={`/${e.id}/`}>{e.data.title}</a>
-					</h3>
+					</Heading>
 					{e.data.description && <p class="description">{e.data.description}</p>}
 					{e.data.date && (
 						<time datetime={e.data.date.toISOString().slice(0, 10)}>{formatDate(e.data.date)}</time>
@@ -78,7 +80,7 @@ function metaLine(entry: (typeof entries)[number]): string {
 		color: var(--sl-color-gray-2);
 	}
 
-	h3 {
+	.title {
 		font-size: 1.375rem;
 		line-height: 1.25;
 	}

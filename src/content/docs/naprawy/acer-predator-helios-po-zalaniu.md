@@ -10,6 +10,9 @@ cost: 200 zł za laptop i kilka zł za części
 tags: [laptop, acer, zalanie, zasilanie, mosfet, hot-air]
 status: zakończony
 format: opis
+head:
+  - tag: title
+    content: "Acer Predator Helios 300 po zalaniu: naprawa | Rozkręcone"
 ---
 
 Tego Predatora kupiłem za 200 zł na giełdzie na Świebodzkim. Był zalany brązową, lepką cieczą i w ogóle się nie włączał. Naprawa zajęła mi dwa podejścia – i jeden błędny trop, który też tu opisuję, bo wiele mnie nauczył.
@@ -168,10 +171,10 @@ Wymagania według schematu płyty pokrewnej LA-J891P: N-MOSFET, Vds 30 V, Vgs ±
 
 | Nadruk na płycie | Układ | Rds(on) max przy 10 V | Vgs | Pasuje? |
 | --- | --- | --- | --- | --- |
-| PK5N2EA (oryginał w Acerze) | Niko-Sem, pojedynczy N-MOSFET 30 V | niesprawdzone | niesprawdzone | — |
+| PK5N2EA (oryginał w Acerze) | Niko-Sem, pojedynczy N-MOSFET 30 V | niesprawdzone | niesprawdzone | – |
 | 4C06N | onsemi NTMFS4C06N, pojedynczy N-MOSFET 30 V, 69 A | 4 mΩ | ±20 V | Tak – wybrany |
 | 4C10N | onsemi NTMFS4C10N, pojedynczy N-MOSFET 30 V, 46 A | 6,95 mΩ | ±20 V | Tak, ale grzałby się bardziej |
-| 4951NF | onsemi NTMFD4951NF, podwójny N-MOSFET | — | — | Nie: dwa tranzystory w obudowie, inny układ pinów |
+| 4951NF | onsemi NTMFD4951NF, podwójny N-MOSFET | – | – | Nie: dwa tranzystory w obudowie, inny układ pinów |
 
 Według karty katalogowej NTMFS4C06N ma Rds(on) maksymalnie 4,0 mΩ (typowo 3,2 mΩ) przy Vgs = 10 V, czyli mniej niż wymagane ok. 4,2–5 mΩ. Niższa Rds(on) oznacza mniejsze straty, więc to zapas, a nie niezgodność.
 
@@ -244,11 +247,11 @@ Potem dolutowałem kondensatory PCB1 i PCZ46 i powtórzyłem test pod obciążen
 
 | Pozycja | U mnie | Przy zakupie |
 | --- | --- | --- |
-| Laptop po zalaniu (giełda na Świebodzkim) | 200 zł | — |
+| Laptop po zalaniu (giełda na Świebodzkim) | 200 zł | – |
 | Tranzystor NTMFS4C06N | 0 zł – z płyty dawcy (MacBook Pro 15" kupiony na części za ok. 150 zł do innej naprawy) | ok. 3 zł (Farnell, grudzień 2026) |
 | Kondensatory PCB1 i PCZ46 | kilka zł | kilka zł + wysyłka |
 | Alkohol izopropylowy 1 l | z zapasu warsztatu | od ok. 25 zł (grudzień 2026) |
-| Topnik, KT5 | z zapasu warsztatu | — |
+| Topnik, KT5 | z zapasu warsztatu | – |
 
 ## Źródła i dalsza lektura
 

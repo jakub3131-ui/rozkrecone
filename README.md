@@ -27,6 +27,7 @@ src/
 │   ├── studia/<wpis>.md       # (folder powstaje przy pierwszym wpisie)
 │   ├── kod/<wpis>.md          # (folder powstaje przy pierwszym wpisie)
 │   ├── o-mnie.md
+│   ├── 404.mdx               # strona 404 z kategoriami i najnowszymi wpisami
 │   └── informacje.md          # zastrzeżenia, prywatność, linki afiliacyjne
 ├── assets/<kategoria>/<wpis>/ # zdjęcia do wpisów (optymalizowane przez Astro)
 ├── components/
@@ -35,7 +36,9 @@ src/
 │   ├── EntryMeta.astro        # kategoria, status, forma, daty, tagi; w Naprawach też urządzenie, trudność, czas, koszt
 │   ├── Hero.astro             # nadpisanie Starlight: hero strony głównej
 │   ├── CircuitPattern.astro   # tło hero: ścieżki płytki drukowanej (SVG liczone przy buildzie)
-│   ├── Landing.astro          # sekcje strony głównej: najnowsze wpisy i kafelki
+│   ├── Landing.astro          # sekcje strony głównej: kategorie, najnowsze wpisy i kafelki
+│   ├── CategoryTiles.astro    # kafelki kategorii z liczbą wpisów (strona główna i 404)
+│   ├── NotFound.astro         # treść strony 404
 │   └── LatestEntries.astro    # karty wpisów od najnowszego (wszystkie albo z jednej kategorii)
 ├── styles/custom.css          # motyw: kolory, typografia, karty, animacje
 ├── markdown/accessible-tables.mjs  # tabele przewijane w bok, dostępne z klawiatury

@@ -7,6 +7,9 @@ difficulty: średni
 tags: [xbox-360, konsola, raspberry-pi, diagnostyka, nand]
 status: zakończony
 format: opis
+head:
+  - tag: title
+    content: "Xbox 360 E nie startuje: opis naprawy | Rozkręcone"
 ---
 
 Xbox 360 E z zamontowanym wcześniej chipem X360ACE (modyfikacja RGH) przestał startować. Dioda chipa mrugała w pętli, a obraz się nie pojawiał. Konsola znów działa, ale po drodze zaliczyłem sporo ślepych uliczek.

@@ -1,0 +1,72 @@
+---
+/** Kafelki kategorii z liczbą wpisów (strona główna i 404). Kategoria bez opublikowanego wpisu jest pomijana. */
+import { CATEGORIES, CATEGORY_LABELS, type Category } from '../lib/entry-fields';
+import { getEntries } from '../lib/entries';
+
+const DESCRIPTIONS: Record<Category, string> = {
+	naprawy: 'Konsole i laptopy, od czyszczenia po płytę główną.',
+	elektronika: 'Stanowisko serwisowe i projekty z elektroniki.',
+	studia: 'Elektronika i Fotonika na Politechnice Wrocławskiej.',
+	kod: 'Skrypty i narzędzia, łącznie z tą stroną.',
+};
+
+const plural = new Intl.PluralRules('pl');
+const WORDS: Partial<Record<Intl.LDMLPluralRule, string>> = { one: 'wpis', few: 'wpisy', many: 'wpisów' };
+
+const categories = (
+	await Promise.all(CATEGORIES.map(async (id) => ({ id, count: (await getEntries(id)).length })))
+).filter(({ count }) => count > 0);
+---
+
+<ul class="categories">
+	{
+		categories.map(({ id, count }) => (
+			<li class="rk-card">
+				<h3>
+					<a href={`/${id}/`}>{CATEGORY_LABELS[id]}</a>
+				</h3>
+				<p>{DESCRIPTIONS[id]}</p>
+				<p class="count">
+					{count} {WORDS[plural.select(count)]}
+				</p>
+			</li>
+		))
+	}
+</ul>
+
+<style>
+	.categories {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+		gap: 1.25rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	/* Na telefonie niższe karty, żeby trzy kategorie mieściły się na jednym ekranie. */
+	@media (max-width: 40rem) {
+		.categories {
+			gap: 0.75rem;
+		}
+
+		.categories .rk-card {
+			gap: 0.25rem;
+			padding: 1.125rem 1.375rem;
+		}
+	}
+
+	h3 {
+		font-size: 1.5rem;
+	}
+
+	p {
+		color: var(--sl-color-gray-2);
+	}
+
+	.count {
+		margin-top: auto;
+		font-size: var(--sl-text-sm);
+		color: var(--sl-color-gray-3);
+	}
+</style>

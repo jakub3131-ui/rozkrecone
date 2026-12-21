@@ -6,16 +6,19 @@ updated: 2026-12-15
 tags: [raspberry-pi, warsztat, uart, spi, jtag, i2c]
 status: w toku
 format: opis
+head:
+  - tag: title
+    content: "Raspberry Pi 3 B+ jako stacja serwisowa | Rozkręcone"
 risk: true
 ---
 
 :::caution[Uwaga (ryzyko sprzętowe)]
-Piny GPIO w Raspberry Pi nie mają żadnego bufora zabezpieczającego i pracują wyłącznie w logice 3,3 V. Wszystko, co podpinasz, robisz na własną odpowiedzialność — podanie 5 V na linie sygnałowe, zwarcie dwóch źródeł zasilania albo brak wspólnej masy może uszkodzić zarówno Malinkę, jak i serwisowaną płytę.
+Piny GPIO w Raspberry Pi nie mają żadnego bufora zabezpieczającego i pracują wyłącznie w logice 3,3 V. Wszystko, co podpinasz, robisz na własną odpowiedzialność – podanie 5 V na linie sygnałowe, zwarcie dwóch źródeł zasilania albo brak wspólnej masy może uszkodzić zarówno Malinkę, jak i serwisowaną płytę.
 :::
 
 ## W skrócie
 
-Raspberry Pi 3 B+ postawione bez monitora (headless — dostęp po SSH i udział sieciowy Samba) robi u mnie na biurku za uniwersalny interfejs sprzętowy. Piny GPIO działają natywnie w logice 3,3 V i obsługują sprzętowe magistrale komunikacyjne, więc jedna płytka zastępuje osobne przejściówki USB-UART, programatory SPI, interfejsy JTAG i I²C:
+Raspberry Pi 3 B+ postawione bez monitora (headless – dostęp po SSH i udział sieciowy Samba) robi u mnie na biurku za uniwersalny interfejs sprzętowy. Piny GPIO działają natywnie w logice 3,3 V i obsługują sprzętowe magistrale komunikacyjne, więc jedna płytka zastępuje osobne przejściówki USB-UART, programatory SPI, interfejsy JTAG i I²C:
 
 - **UART (`/dev/ttyAMA0`):** komunikacja szeregowa z bootloaderami, mikrokontrolerami i układami zarządzającymi (np. SYSCON w PS3).
 - **SPI (`/dev/spidev0.0`):** odczyt i zapis pamięci Flash (kości BIOS/UEFI, pamięci szeregowe serii 25xx).
@@ -27,7 +30,7 @@ Raspberry Pi 3 B+ postawione bez monitora (headless — dostęp po SSH i udział
 Zamiast przepinać kilka różnych programatorów na USB i użerać się ze sterownikami, można wpiąć przewody DuPont prosto w GPIO, a zgrane wsady zapisywać od razu w udostępnionym folderze Samba na komputerze. Na takim stanowisku da się zrobić:
 
 - **Diagnostykę PS3 (YLOD) po UART:** Podpięcie pod układ SYSCON (płyty Mullion oraz Sherwood) pozwala odczytać wewnętrzny rejestr błędów (`errlog`) oraz czas pracy (`becount`). Dzięki temu widać, czy problem leży po stronie RSX (3034), czy np. zasilania/kondensatorów (1001/1002), zanim w ogóle ruszy się płytę hot-airem.
-- **Odczyt i zapis kości BIOS/UEFI po SPI:** Wsady z płyt głównych laptopów czy kart graficznych można zgrać klipsem SOIC-8 przez `flashrom` — bez wylutowywania kości, o ile układ zasilania płyty na to pozwala.
+- **Odczyt i zapis kości BIOS/UEFI po SPI:** Wsady z płyt głównych laptopów czy kart graficznych można zgrać klipsem SOIC-8 przez `flashrom` – bez wylutowywania kości, o ile układ zasilania płyty na to pozwala.
 - **Debugowanie przez JTAG (OpenOCD):** Można podglądać rejestry, zatrzymywać rdzeń i wgrywać firmware do mikrokontrolerów z poziomu konsoli.
 - **Odczyt pamięci EEPROM po I²C:** Można przeskanować magistralę (`i2cdetect`) i zgrać zawartość małych pamięci 24Cxx.
 
@@ -54,12 +57,12 @@ Koszt całości:
 
 ## Schemat połączeń (GPIO RPi 3 B+)
 
-Rozkład pinów jest dobrany tak, żeby magistrale nie wchodziły sobie w drogę — można mieć opisaną jedną wiązkę pod wszystkie interfejsy.
+Rozkład pinów jest dobrany tak, żeby magistrale nie wchodziły sobie w drogę – można mieć opisaną jedną wiązkę pod wszystkie interfejsy.
 
 | Interfejs | Sygnał | Pin fizyczny (Header 40-pin) | Numer BCM | Podłączenie po stronie celu |
 | --- | --- | --- | --- | --- |
 | Wspólny | GND | 6, 9, 14, 20, 25, 30, 34, 39 | GND | Masa płyty głównej (podpinana zawsze jako pierwsza) |
-| Zasilanie | 3,3 V | 1 lub 17 | 3V3 | Tylko gdy układ nie ma własnego zasilania (ograniczona wydajność — nie zasilaj z tego całej płyty) |
+| Zasilanie | 3,3 V | 1 lub 17 | 3V3 | Tylko gdy układ nie ma własnego zasilania (ograniczona wydajność – nie zasilaj z tego całej płyty) |
 | UART | TXD | 8 | GPIO 14 | RX urządzenia docelowego (na krzyż) |
 | UART | RXD | 10 | GPIO 15 | TX urządzenia docelowego (na krzyż) |
 | UART (tylko płyty Mullion) | DIAG | 6 (lub inny GND) | GND | DIAG na płycie PS3 zwarte do GND |
@@ -67,11 +70,11 @@ Rozkład pinów jest dobrany tak, żeby magistrale nie wchodziły sobie w drogę
 | I²C | SCL | 5 | GPIO 3 | SCL (linia zegara, na RPi jest pull-up 1,8 kΩ) |
 | SPI0 (SOIC-8) | CE0 (/CS) | 24 | GPIO 8 | Pin 1 kości SPI 25xx (/CS) |
 | SPI0 (SOIC-8) | MISO | 21 | GPIO 9 | Pin 2 kości SPI 25xx (DO / SO) |
-| SPI0 (SOIC-8) | /WP | — | — | Pin 3 (/WP) — na płycie zwykle już podciągnięty. W podstawce ZIF: przez rezystor 4,7–10 kΩ do VCC kości |
+| SPI0 (SOIC-8) | /WP | – | – | Pin 3 (/WP) – na płycie zwykle już podciągnięty. W podstawce ZIF: przez rezystor 4,7–10 kΩ do VCC kości |
 | SPI0 (SOIC-8) | GND | 6 (lub inny GND) | GND | Pin 4 (GND) kości SPI 25xx |
 | SPI0 (SOIC-8) | MOSI | 19 | GPIO 10 | Pin 5 kości SPI 25xx (DI / SI) |
 | SPI0 (SOIC-8) | SCLK | 23 | GPIO 11 | Pin 6 kości SPI 25xx (CLK / SCK) |
-| SPI0 (SOIC-8) | /HOLD | — | — | Pin 7 (/HOLD) — na płycie zwykle już podciągnięty. W podstawce ZIF: przez rezystor 4,7–10 kΩ do VCC kości |
+| SPI0 (SOIC-8) | /HOLD | – | – | Pin 7 (/HOLD) – na płycie zwykle już podciągnięty. W podstawce ZIF: przez rezystor 4,7–10 kΩ do VCC kości |
 | SPI0 (SOIC-8) | 3,3 V (Zasilanie) | 1 lub 17 | 3V3 | Pin 8 (VCC) kości SPI 25xx (tylko gdy kość nie jest zasilana z płyty) |
 | JTAG (OpenOCD) | TCK | 11 | GPIO 17 | TCK (zegar JTAG) |
 | JTAG (OpenOCD) | TMS | 13 | GPIO 27 | TMS (wybór trybu maszyny stanów JTAG) |
@@ -80,7 +83,7 @@ Rozkład pinów jest dobrany tak, żeby magistrale nie wchodziły sobie w drogę
 
 (Uwaga przy SPI SOIC-8: jeśli kość siedzi w podstawce ZIF, nie zostawiaj pinów 3 (/WP) i 7 (/HOLD) wiszących. Podciągnij je przez rezystor do VCC, bo inaczej `flashrom` może nie wykryć kości).
 
-**Kości SPI 1,8 V:** schemat powyżej dotyczy kości zasilanych napięciem 3,3 V. Przed podłączeniem sprawdź napięcie w karcie katalogowej po oznaczeniu kości — do kości 1,8 V potrzebny jest adapter 1,8 V (zobacz [Bezpieczeństwo sprzętu](#bezpieczeństwo-sprzętu)).
+**Kości SPI 1,8 V:** schemat powyżej dotyczy kości zasilanych napięciem 3,3 V. Przed podłączeniem sprawdź napięcie w karcie katalogowej po oznaczeniu kości – do kości 1,8 V potrzebny jest adapter 1,8 V (zobacz [Bezpieczeństwo sprzętu](#bezpieczeństwo-sprzętu)).
 
 ## Konfiguracja systemu
 
@@ -208,17 +211,17 @@ Przykład pojawi się po pierwszej naprawie z użyciem tego interfejsu.
 ## Bezpieczeństwo sprzętu
 
 - **Tylko 3,3 V:** Piny GPIO w RPi nie tolerują 5 V. Podanie 5 V na RXD, MISO czy TDO upali kontroler GPIO w SoC. Przy układach 5 V obowiązkowo dajesz konwerter poziomów logicznych.
-- **Uwaga na kości SPI 1,8 V:** Nie każda kość BIOS/UEFI pracuje na 3,3 V — są też wersje 1,8 V i podanie na nie 3,3 V może je uszkodzić. Przed podłączeniem odczytaj oznaczenie z obudowy kości i sprawdź napięcie w jej karcie katalogowej. Do kości 1,8 V potrzebny jest adapter 1,8 V, który obniża zarówno zasilanie, jak i poziomy linii sygnałowych.
+- **Uwaga na kości SPI 1,8 V:** Nie każda kość BIOS/UEFI pracuje na 3,3 V – są też wersje 1,8 V i podanie na nie 3,3 V może je uszkodzić. Przed podłączeniem odczytaj oznaczenie z obudowy kości i sprawdź napięcie w jej karcie katalogowej. Do kości 1,8 V potrzebny jest adapter 1,8 V, który obniża zarówno zasilanie, jak i poziomy linii sygnałowych.
 - **Masa (GND) zawsze pierwsza:** Najpierw spinasz masę Malinki z masą badanej płyty, dopiero potem linie sygnałowe.
 - **Zero dublowania zasilania 3,3 V:** Jeśli płyta ma podpięty własny zasilacz (np. tryb Standby w konsoli albo napięcie czuwania na płycie laptopa), nie podpinasz żadnego z pinów 3,3 V (piny 1 i 17) z Malinki, żeby nie zwierać dwóch różnych stabilizatorów.
-- **Ograniczona wydajność linii 3,3 V:** Pin 3,3 V nadaje się do zasilenia samej wylutowanej kości pamięci, nie całej płyty. Przy klipsie SOIC-8 na wlutowanej kości BIOS napięcie z RPi często zasila przy okazji mostek PCH/EC — jeśli napięcie przysiada i `flashrom` nie widzi kości, trzeba ją wylutować do podstawki ZIF.
+- **Ograniczona wydajność linii 3,3 V:** Pin 3,3 V nadaje się do zasilenia samej wylutowanej kości pamięci, nie całej płyty. Przy klipsie SOIC-8 na wlutowanej kości BIOS napięcie z RPi często zasila przy okazji mostek PCH/EC – jeśli napięcie przysiada i `flashrom` nie widzi kości, trzeba ją wylutować do podstawki ZIF.
 - **Nie przepinaj kabli pod napięciem:** Przed zmianą przewodów SPI/JTAG odłącz zasilanie celu.
 
 ## Typowe problemy
 
 | Objaw | Przyczyna | Co zrobić |
 | --- | --- | --- |
-| `flashrom` wywala `No EEPROM/flash device found` albo odczyt to same zera | Zamienione MOSI i MISO (najczęstsze), słaby styk klipsa SOIC-8, wiszące /WP (pin 3) i /HOLD (pin 7) w podstawce ZIF albo mostek PCH trzymający szynę SPI. | Sprawdź piny 19 i 21, popraw klips, w podstawce ZIF podciągnij piny 3 i 7 przez rezystor do VCC, zejdź z taktowaniem (`spispeed=500`), a jak nie ruszy — wylutuj kość. |
+| `flashrom` wywala `No EEPROM/flash device found` albo odczyt to same zera | Zamienione MOSI i MISO (najczęstsze), słaby styk klipsa SOIC-8, wiszące /WP (pin 3) i /HOLD (pin 7) w podstawce ZIF albo mostek PCH trzymający szynę SPI. | Sprawdź piny 19 i 21, popraw klips, w podstawce ZIF podciągnij piny 3 i 7 przez rezystor do VCC, zejdź z taktowaniem (`spispeed=500`), a jak nie ruszy – wylutuj kość. |
 | Inne sumy MD5/SHA256 przy dwóch kolejnych zrzutach SPI | Za długie przewody, zakłócenia na liniach lub za szybki zegar SPI. | Skróć przewody DuPont do max. 10–15 cm, skręć masę z SCLK i obniż `spispeed`. |
 | Krzaki na UART albo brak odpowiedzi z PS3 SYSCON | Aktywna konsola szeregowa Linuxa, zamienione TX z RX albo niezwarte DIAG do GND (na płytach Mullion). | Sprawdź brak `console=serial0` w `cmdline.txt`, zamień TX/RX miejscami i upewnij się, że lecisz po `/dev/ttyAMA0`. Na płytach Mullion zewrzyj DIAG do GND. |
 | OpenOCD zwraca `all zeroes` / `all ones` na łańcuchu JTAG | Brak 3,3 V na mikrokontrolerze, brak masy albo pomylone linie TCK/TMS/TDI/TDO. | Sprawdź multimetrem 3,3 V na VDD celu względem masy RPi i numery GPIO w `jtag.cfg`. |

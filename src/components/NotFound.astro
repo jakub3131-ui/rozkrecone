@@ -1,0 +1,30 @@
+---
+/** Treść strony 404: kategorie i najnowsze wpisy, żeby było dokąd pójść dalej. */
+import CategoryTiles from './CategoryTiles.astro';
+import LatestEntries from './LatestEntries.astro';
+---
+
+<div class="not-found not-content">
+	<section aria-labelledby="kategorie">
+		<h2 id="kategorie">Kategorie</h2>
+		<CategoryTiles />
+	</section>
+
+	<section aria-labelledby="najnowsze-wpisy">
+		<h2 id="najnowsze-wpisy">Najnowsze wpisy</h2>
+		<LatestEntries limit={3} />
+	</section>
+</div>
+
+<style>
+	.not-found {
+		display: grid;
+		gap: 3.5rem;
+		padding-block: 1rem 3rem;
+	}
+
+	h2 {
+		margin-bottom: 1.25rem;
+		font-size: var(--sl-text-h3);
+	}
+</style>
