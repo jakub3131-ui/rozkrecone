@@ -21,6 +21,8 @@ Na razie na stronie nie ma linków afiliacyjnych. Jeśli się pojawią, będą o
 
 Strona nie używa ciasteczek, nie ma analityki ani formularzy i nie zbiera danych osobowych. Hostingiem zajmuje się Cloudflare, którego serwery – jak każdy serwer WWW – technicznie przetwarzają adres IP i podstawowe dane o zapytaniu, żeby dostarczyć stronę i chronić ją przed atakami ([polityka prywatności Cloudflare](https://www.cloudflare.com/privacypolicy/)). Jeśli połączenie ze stroną się nie powiedzie, niektóre przeglądarki mogą wysłać do Cloudflare techniczny raport o błędzie. Przeglądarka może zapamiętać lokalnie wybrany motyw (jasny/ciemny), a do zamknięcia karty także stan menu bocznego – te informacje nie trafiają do mnie.
 
+Jeśli napiszesz na kontakt@rozkrecone.pl, Cloudflare (Email Routing) przekaże wiadomość do mojej skrzynki w Gmailu. Twój adres i treść wiadomości służą mi tylko do odpowiedzi.
+
 ## Prawa autorskie
 
 Kod strony jest dostępny na licencji MIT. Teksty i zdjęcia są moje – wszelkie prawa zastrzeżone; linkowanie i krótkie cytaty ze wskazaniem źródła są mile widziane (szczegóły: [LICENSE-content.md](https://github.com/jakub3131-ui/rozkrecone/blob/main/LICENSE-content.md)). Materiały innych autorów (np. ConsoleMods, PSDevWiki) tylko linkuję, nie kopiuję.
