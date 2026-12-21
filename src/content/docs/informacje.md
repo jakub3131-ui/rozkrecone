@@ -29,7 +29,7 @@ Kod strony jest dostępny na licencji MIT. Teksty i zdjęcia są moje – wszelk
 
 ## Pytania i dyskusje
 
-Pytania i propozycje tematów zbieram w [dyskusjach na GitHubie](https://github.com/jakub3131-ui/rozkrecone/discussions). To zewnętrzny serwis: do pisania potrzebne jest konto GitHub i obowiązuje tam [polityka prywatności GitHuba](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement). Zanim napiszesz, przeczytaj [przypięte zasady](https://github.com/jakub3131-ui/rozkrecone/discussions/1).
+Pytania i propozycje tematów możesz też zostawić w [dyskusjach na GitHubie](https://github.com/jakub3131-ui/rozkrecone/discussions). To zewnętrzny serwis: do pisania potrzebne jest konto GitHub i obowiązuje tam [polityka prywatności GitHuba](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement). Zanim napiszesz, przeczytaj [przypięte zasady](https://github.com/jakub3131-ui/rozkrecone/discussions/1).
 
 ## Kontakt
 

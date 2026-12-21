@@ -63,9 +63,9 @@ export default defineConfig({
 			description: 'Osobiste archiwum: naprawy, elektronika, studia i kod – to, co robię i co już zrobiłem.',
 			social: [
 				{
-					icon: 'github',
-					label: 'Dyskusje na GitHubie',
-					href: 'https://github.com/jakub3131-ui/rozkrecone/discussions',
+					icon: 'email',
+					label: 'Kontakt',
+					href: '/informacje/#kontakt',
 				},
 			],
 			// Jeden język, bez i18n: polski jako język główny (root).

@@ -2,7 +2,7 @@
 title: O mnie
 description: Kim jestem i czym jest Rozkręcone – moje archiwum napraw, elektroniki, studiów i kodu.
 date: 2026-12-15
-updated: 2026-12-20
+updated: 2026-12-21
 ---
 
 Cześć, jestem Jakub. Kończę studia inżynierskie na Elektronice i Fotonice na Politechnice Wrocławskiej, a po godzinach naprawiam konsole i laptopy. Zaczęło się od jednej zepsutej konsoli, a skończyło na biurku zawalonym płytami, przewodami i multimetrem. Najlepszy moment to ten, gdy sprzęt uznany za złom znowu się uruchamia.
@@ -18,4 +18,4 @@ Jedne wpisy to krótkie notatki, inne dłuższe opisy. Przy każdym widać, czy 
 
 Strona od kuchni: zbudowana w Astro i Starlight, hostowana na Cloudflare. Kod jest otwarty na [GitHubie](https://github.com/jakub3131-ui/rozkrecone).
 
-Masz pytanie albo uwagę do któregoś wpisu? Napisz w [dyskusjach](https://github.com/jakub3131-ui/rozkrecone/discussions).
+Masz pytanie albo uwagę do któregoś wpisu? Napisz na [kontakt@rozkrecone.pl](mailto:kontakt@rozkrecone.pl) albo w [dyskusjach](https://github.com/jakub3131-ui/rozkrecone/discussions).
