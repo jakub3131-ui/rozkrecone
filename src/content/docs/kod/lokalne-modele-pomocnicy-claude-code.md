@@ -2,6 +2,7 @@
 title: "Lokalne modele jako pomocnicy Claude Code: co się opłaca, a co nie"
 description: "Zestaw na MacBooku: local-llm, local-search, skill i subagenci. Wyniki testów z 20 grudnia 2026 i wnioski, kiedy lokalny model coś daje."
 date: 2026-12-20
+updated: 2026-12-21
 tags: [claude-code, ollama, local-llm, local-search, llm]
 status: w toku
 format: opis
@@ -27,6 +28,10 @@ Najważniejszy wniosek: lokalny model ma wskazywać, gdzie patrzeć, a nie podaw
 2. **Skill `local-delegate`** dla Claude Code – mówi Claude, kiedy delegować zadanie lokalnemu modelowi, a kiedy nie. Wnioski z testów są wpisane do skilla.
 3. **`local-search`** – wyszukiwanie po znaczeniu i po słowach w moich plikach (Qwen3-Embedding 0.6B + SQLite). Odpowiada w ułamku sekundy i podaje plik z numerem linii albo stronę PDF-a.
 4. **Czterech subagentów Claude Code** na tańszych modelach: redaktor wpisów (Sonnet), weryfikator faktów (Opus), kontrola przed publikacją (Haiku) i pomocnik diagnostyki płyt (Sonnet).
+
+![Wynik polecenia local-llm stats w terminalu: 50 wywołań, 599 906 tokenów wejściowych, 45 782 wyjściowe, łącznie 110,6 minuty](../../../assets/kod/lokalne-modele-pomocnicy-claude-code/local-llm-stats.png)
+
+_Statystyki `local-llm stats` z 21 grudnia 2026._
 
 ## Modele i szybkość
 
