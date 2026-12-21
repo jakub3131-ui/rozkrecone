@@ -67,6 +67,7 @@ To repo jest publiczne. Jest w nim **tylko to, co jest lub ma być opublikowane 
 
 - Szkice, oryginały zdjęć, dokumenty i notatki trzymamy wyłącznie w katalogu `szkice/`.
   Jest on w `.gitignore` i nigdy nie trafia do repo.
+  Szkice mają kopię zapasową w osobnym, prywatnym repo.
 - Nic nie trafia do repo bez przejrzenia i wyraźnej zgody autora strony.
 - `draft: true` ukrywa wpis tylko na stronie. Jego tekst i zdjęcia w repo nadal widzi każdy.
 
