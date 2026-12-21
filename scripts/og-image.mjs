@@ -1,5 +1,7 @@
 /**
- * Generuje domyślny obrazek podglądu linku (og:image) – public/og.png, 1200×630.
+ * Generuje domyślny obrazek podglądu linku (og:image) – public/og.png, 1200×630 –
+ * i ikonę dla iPhone'a – public/apple-touch-icon.png, 180×180.
+ * Obrazki poszczególnych wpisów powstają przy buildzie: src/og/entry-image.ts.
  * Kolory i ścieżki płytki jak w motywie (src/styles/custom.css, CircuitPattern.astro),
  * gwiazdka z favicony. Uruchom po zmianie nazwy, hasła albo kolorów: npm run og-image
  */
@@ -81,3 +83,11 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" 
 await sharp(Buffer.from(svg)).png({ compressionLevel: 9 }).toFile(OUT);
 const meta = await sharp(OUT).metadata();
 console.log(`✓ ${OUT}: ${meta.width}×${meta.height}`);
+
+const ICON = 'public/apple-touch-icon.png';
+const icon = `<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180" viewBox="0 0 180 180">
+	<rect width="180" height="180" fill="${BG}"/>
+	<g transform="translate(33 33) scale(0.890625)" fill="${ACCENT_HIGH}">${starPaths}</g>
+</svg>`;
+await sharp(Buffer.from(icon)).png({ compressionLevel: 9 }).toFile(ICON);
+console.log(`✓ ${ICON}: 180×180`);

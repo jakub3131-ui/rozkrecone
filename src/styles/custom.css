@@ -167,6 +167,59 @@ starlight-theme-select label {
 	line-height: 1.55;
 }
 
+/*
+ * Szeroka tabela na telefonie: krótkie kolumny zostają obok siebie, a ostatnia (zwykle
+ * najdłuższy opis) schodzi pod nie na pełną szerokość. Krótkie wartości
+ * stoją w jednym rzędzie (`table-stack-3`, `table-stack-4`), dłuższe po dwie.
+ */
+@media screen and (max-width: 40rem) {
+	.table-stack-3 {
+		--columns: 3;
+	}
+
+	.table-stack-4 {
+		--columns: 4;
+	}
+
+	.sl-markdown-content .table-stack :is(table, thead, tbody) {
+		display: block;
+		margin: 0;
+	}
+
+	.sl-markdown-content .table-stack tr {
+		display: grid;
+		grid-template-columns: repeat(var(--columns, 2), minmax(0, 1fr));
+		gap: 0.25rem 0.75rem;
+		margin: 0;
+		padding-block: 0.75rem;
+		border-bottom: 1px solid var(--sl-color-hairline);
+	}
+
+	.sl-markdown-content .table-stack :is(th, td) {
+		margin: 0;
+		padding: 0;
+		border: 0;
+		overflow-wrap: break-word;
+	}
+
+	.sl-markdown-content .table-stack :is(th, td):last-child {
+		grid-column: 1 / -1;
+	}
+
+	.sl-markdown-content .table-stack td:first-child {
+		font-weight: 600;
+		color: var(--sl-color-white);
+	}
+
+	.sl-markdown-content .table-stack :is(th, td):last-child {
+		color: var(--sl-color-gray-3);
+	}
+
+	.sl-markdown-content .table-stack td:empty {
+		display: none;
+	}
+}
+
 @media print {
 	.sl-markdown-content .table-scroll {
 		overflow: visible;

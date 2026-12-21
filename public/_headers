@@ -1,0 +1,8 @@
+# Nagłówki plików statycznych (Cloudflare Workers Static Assets). Cache plików z _astro/: worker/index.js.
+
+# HSTS na tydzień, celowo bez includeSubDomains i preload.
+/*
+  Strict-Transport-Security: max-age=604800
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: DENY

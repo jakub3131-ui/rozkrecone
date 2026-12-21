@@ -2,7 +2,7 @@
 title: "Własna domena dla strony na Cloudflare"
 description: "Podpinanie domeny rozkrecone.pl do strony na Cloudflare: DNS, przekierowania, poczta, Search Console, statystyki i błąd certyfikatu na Wi-Fi."
 date: 2026-12-21
-tags: [cloudflare, dns, domena, astro, search-console]
+tags: [cloudflare, dns, domena, astro, claude-code]
 status: zakończony
 format: opis
 ---

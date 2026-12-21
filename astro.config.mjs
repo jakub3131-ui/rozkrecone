@@ -1,6 +1,7 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import { satteri } from '@astrojs/markdown-satteri';
+import sitemap from '@astrojs/sitemap';
 import starlight from '@astrojs/starlight';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -50,6 +51,30 @@ function categoryGroups() {
 	}).filter((g) => g !== null);
 }
 
+/** Data ostatniej zmiany każdej strony (`updated` albo `date`) do sitemapy; lista wpisów ma datę najnowszego. */
+function lastModified() {
+	/** @type {Map<string, string>} */
+	const dates = new Map();
+	/** @param {string} path @param {string} date */
+	const add = (path, date) => {
+		if (date > (dates.get(path) ?? '')) dates.set(path, date);
+	};
+	for (const file of readdirSync(DOCS_DIR, { recursive: true }).map(String)) {
+		if (!/\.mdx?$/.test(file)) continue;
+		const fm = frontmatter(join(DOCS_DIR, file));
+		const date = (fm.match(/^updated:\s*["']?([\d-]+)/m) ?? fm.match(/^date:\s*["']?([\d-]+)/m))?.[1];
+		if (!date || /^draft:\s*true\s*$/m.test(fm)) continue;
+		const slug = file.replace(/\\/g, '/').replace(/\.mdx?$/, '');
+		add(`/${slug}/`, date);
+		if (slug.includes('/')) {
+			add(`/${slug.split('/')[0]}/`, date);
+			add('/', date);
+		}
+	}
+	return dates;
+}
+const LAST_MODIFIED = lastModified();
+
 // https://astro.build/config
 export default defineConfig({
 	site: SITE_URL,
@@ -60,6 +85,13 @@ export default defineConfig({
 		processor: satteri({ hastPlugins: [accessibleTables] }),
 	},
 	integrations: [
+		// Przed Starlight, który bez tego doda własną sitemapę, bez dat.
+		sitemap({
+			serialize(item) {
+				const date = LAST_MODIFIED.get(new URL(item.url).pathname);
+				return date ? { ...item, lastmod: date } : item;
+			},
+		}),
 		starlight({
 			title: 'Rozkręcone',
 			description: 'Osobiste archiwum: naprawy, elektronika, studia i kod – to, co robię i co już zrobiłem.',
@@ -69,19 +101,22 @@ export default defineConfig({
 					label: 'Kontakt',
 					href: '/informacje/#kontakt',
 				},
+				{ icon: 'rss', label: 'RSS', href: '/rss.xml' },
 			],
 			// Jeden język, bez i18n: polski jako język główny (root).
 			locales: {
 				root: { label: 'Polski', lang: 'pl' },
 			},
 			head: [
-				// Domyślny obrazek podglądu linku dla wszystkich stron (generuje: npm run og-image).
+				// Domyślny obrazek podglądu linku (generuje: npm run og-image). Wpisy mają własne: src/lib/seo.ts.
 				{ tag: 'meta', attrs: { property: 'og:image', content: `${SITE_URL}/og.png` } },
 				{ tag: 'meta', attrs: { property: 'og:image:width', content: '1200' } },
 				{ tag: 'meta', attrs: { property: 'og:image:height', content: '630' } },
 				{ tag: 'meta', attrs: { property: 'og:image:alt', content: OG_IMAGE_ALT } },
 				{ tag: 'meta', attrs: { name: 'twitter:image', content: `${SITE_URL}/og.png` } },
 				{ tag: 'meta', attrs: { name: 'twitter:image:alt', content: OG_IMAGE_ALT } },
+				{ tag: 'link', attrs: { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' } },
+				{ tag: 'link', attrs: { rel: 'alternate', type: 'application/rss+xml', title: 'Rozkręcone', href: '/rss.xml' } },
 				// Blokada indeksowania do czasu startu – przełącznik w site.config.ts.
 				...(ALLOW_INDEXING
 					? []

@@ -4,7 +4,7 @@ description: "Xbox 360 E (płyta Corona) z chipem X360ACE przestał startować. 
 date: 2026-12-21
 device: Xbox 360 E (Corona 16 MB)
 difficulty: średni
-tags: [xbox-360, konsola, raspberry-pi, diagnostyka, nand]
+tags: [konsola, xbox-360, diagnostyka, raspberry-pi, nand]
 status: zakończony
 format: opis
 head:

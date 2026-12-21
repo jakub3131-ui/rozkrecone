@@ -29,6 +29,7 @@ src/
 │   ├── o-mnie.md
 │   ├── 404.mdx               # strona 404 z kategoriami i najnowszymi wpisami
 │   └── informacje.md          # zastrzeżenia, prywatność, linki afiliacyjne
+├── content/i18n/pl.json       # polskie napisy wyszukiwarki
 ├── assets/<kategoria>/<wpis>/ # zdjęcia do wpisów (optymalizowane przez Astro)
 ├── components/
 │   ├── MarkdownContent.astro  # nadpisanie Starlight: metryczka (każdy wpis) + zastrzeżenie (Naprawy i wpisy z risk: true)
@@ -41,16 +42,22 @@ src/
 │   ├── NotFound.astro         # treść strony 404
 │   └── LatestEntries.astro    # karty wpisów od najnowszego (wszystkie albo z jednej kategorii)
 ├── styles/custom.css          # motyw: kolory, typografia, karty, animacje
-├── markdown/accessible-tables.mjs  # tabele przewijane w bok, dostępne z klawiatury
+├── markdown/accessible-tables.mjs  # tabele przewijane w bok, dostępne z klawiatury; szerokie piętrowe na telefonie
 ├── pages/[kategoria].astro    # strony kategorii, np. /naprawy/ – lista wpisów od najnowszego
 ├── pages/robots.txt.ts        # generuje robots.txt
+├── pages/rss.xml.ts           # kanał RSS
+├── pages/og/[...id].png.ts    # obrazki podglądu wpisów, np. /og/naprawy/<wpis>.png
+├── og/                        # rysowanie tych obrazków i font Inter (licencja OFL)
 ├── lib/entry-fields.ts        # kategorie, statusy, formy, pola wymagane
+├── lib/seo.ts                 # og:image wpisów, og:type, dane strukturalne JSON-LD
 ├── lib/entries.ts             # pobieranie wpisów, kategoria z id, formatowanie dat
 ├── content.config.ts          # schemat frontmattera (rozszerzenie schematu Starlight)
 └── routeData.ts               # sprawdza, czy każdy wpis leży w kategorii i ma komplet pól
 public/_redirects              # przekierowania 301 ze starych adresów (ścieżki)
-worker/index.js                # przekierowanie www i *.workers.dev na rozkrecone.pl
+worker/index.js                # przekierowanie www i *.workers.dev na rozkrecone.pl, cache plików z _astro/
+public/_headers                # nagłówki bezpieczeństwa (HSTS i inne)
 public/og.png                  # domyślny obrazek podglądu linku (og:image), 1200×630
+public/apple-touch-icon.png    # ikona dla iPhone'a (też z npm run og-image)
 scripts/og-image.mjs           # generuje public/og.png (npm run og-image) – po zmianie nazwy, hasła albo kolorów
 scripts/images.mjs             # wspólne dla strip-exif i check-exif: gdzie są zdjęcia i jak je znaleźć
 scripts/strip-exif.mjs         # czyszczenie metadanych ze zdjęć
@@ -113,6 +120,8 @@ To repo jest publiczne. Jest w nim **tylko to, co jest lub ma być opublikowane 
    nie ma narzuconego szablonu.
    Tabele pisz zwykłym Markdownem. Na wąskim ekranie same przewijają się w bok, także z klawiatury,
    a ich nazwa dla czytników ekranu pochodzi z najbliższego nagłówka powyżej.
+   Tagi: małe litery, słowa z `-`, najpierw te już używane w innych wpisach (np. `diagnostyka`, `raspberry-pi`,
+   `claude-code`). Bez nazw własnych skryptów i bez powtarzania nazwy kategorii.
 4. Ramki z zastrzeżeniem **nie dopisuj** – wstawia się automatycznie na każdym wpisie w `naprawy/`.
    W innych kategoriach włącza ją `risk: true` we frontmatterze. Dodaj to pole, gdy wpis opisuje podłączenia
    albo przeróbki, które mogą uszkodzić sprzęt. W Naprawach nie jest potrzebne.

@@ -7,7 +7,7 @@ device: Acer Predator Helios 300 PH315-53
 difficulty: trudny
 time: 2–3 dni
 cost: 200 zł za laptop i kilka zł za części
-tags: [laptop, acer, zalanie, zasilanie, mosfet, hot-air]
+tags: [laptop, acer, diagnostyka, zalanie, zasilanie, lutowanie]
 status: zakończony
 format: opis
 head:

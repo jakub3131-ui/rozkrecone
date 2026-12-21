@@ -3,7 +3,7 @@ title: "Lokalne modele jako pomocnicy Claude Code: co się opłaca, a co nie"
 description: "Zestaw na MacBooku: local-llm, local-search, skill i subagenci. Wyniki testów z 20 grudnia 2026 i wnioski, kiedy lokalny model coś daje."
 date: 2026-12-20
 updated: 2026-12-21
-tags: [claude-code, ollama, local-llm, local-search, llm]
+tags: [claude-code, llm, ollama]
 status: w toku
 format: opis
 head:
