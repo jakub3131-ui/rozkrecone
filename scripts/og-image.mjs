@@ -1,11 +1,12 @@
 /**
  * Generuje domyślny obrazek podglądu linku (og:image) – public/og.png, 1200×630 –
- * i ikonę dla iPhone'a – public/apple-touch-icon.png, 180×180.
+ * ikonę dla iPhone'a – public/apple-touch-icon.png, 180×180 – i favicony dla Google:
+ * public/favicon-192.png i public/favicon.ico (48×48). SVG nie ma na liście formatów Google.
  * Obrazki poszczególnych wpisów powstają przy buildzie: src/og/entry-image.ts.
  * Kolory i ścieżki płytki jak w motywie (src/styles/custom.css, CircuitPattern.astro),
  * gwiazdka z favicony. Uruchom po zmianie nazwy, hasła albo kolorów: npm run og-image
  */
-import { readFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import sharp from 'sharp';
 
 const W = 1200;
@@ -91,3 +92,26 @@ const icon = `<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180" v
 </svg>`;
 await sharp(Buffer.from(icon)).png({ compressionLevel: 9 }).toFile(ICON);
 console.log(`✓ ${ICON}: 180×180`);
+
+/** Ta sama ikona w innym rozmiarze, renderowana z wektora, a nie skalowana z PNG. */
+const iconPng = (size) =>
+	sharp(Buffer.from(icon.replace('width="180" height="180"', `width="${size}" height="${size}"`)))
+		.png({ compressionLevel: 9 })
+		.toBuffer();
+
+writeFileSync('public/favicon-192.png', await iconPng(192));
+console.log('✓ public/favicon-192.png: 192×192');
+
+// ICO z jednym obrazem PNG: nagłówek (6 B), wpis katalogu (16 B), dane.
+const png48 = await iconPng(48);
+const header = Buffer.alloc(22);
+header.writeUInt16LE(1, 2); // typ: ikona
+header.writeUInt16LE(1, 4); // liczba obrazów
+header.writeUInt8(48, 6);
+header.writeUInt8(48, 7);
+header.writeUInt16LE(1, 10); // płaszczyzny
+header.writeUInt16LE(32, 12); // bity na piksel
+header.writeUInt32LE(png48.length, 14);
+header.writeUInt32LE(header.length, 18); // początek danych
+writeFileSync('public/favicon.ico', Buffer.concat([header, png48]));
+console.log('✓ public/favicon.ico: 48×48');

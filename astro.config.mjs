@@ -115,6 +115,8 @@ export default defineConfig({
 				{ tag: 'meta', attrs: { property: 'og:image:alt', content: OG_IMAGE_ALT } },
 				{ tag: 'meta', attrs: { name: 'twitter:image', content: `${SITE_URL}/og.png` } },
 				{ tag: 'meta', attrs: { name: 'twitter:image:alt', content: OG_IMAGE_ALT } },
+				// Favicona dla Google, które nie wymienia SVG wśród obsługiwanych formatów (generuje: npm run og-image).
+				{ tag: 'link', attrs: { rel: 'icon', type: 'image/png', sizes: '192x192', href: '/favicon-192.png' } },
 				{ tag: 'link', attrs: { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' } },
 				{ tag: 'link', attrs: { rel: 'alternate', type: 'application/rss+xml', title: 'Rozkręcone', href: '/rss.xml' } },
 				// Blokada indeksowania do czasu startu – przełącznik w site.config.ts.
